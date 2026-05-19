@@ -1315,6 +1315,40 @@ h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
   .chapters-grid { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
 
   /* ── Practice page ── */
+  .bottom-action-bar {
+    left: 0 !important;
+    bottom: 62px !important;
+    padding: 10px 16px !important;
+    gap: 12px !important;
+  }
+  .bottom-action-bar .btn {
+    min-width: 0 !important;
+  }
+  #btn-prev, #btn-next {
+    font-size: 0 !important; 
+    padding: 0 !important;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #btn-prev::before {
+    content: "←";
+    font-size: 20px;
+    line-height: 1;
+  }
+  #btn-next::before {
+    content: "→";
+    font-size: 20px;
+    line-height: 1;
+  }
+  #btn-check {
+    flex: 1;
+    font-size: 14px !important;
+    padding: 0 16px !important;
+    height: 48px;
+  }
   .practice-layout { flex-direction: column !important; }
   .question-panel { max-height: none !important; overflow: visible !important; }
   .options-grid { grid-template-columns: 1fr !important; }
