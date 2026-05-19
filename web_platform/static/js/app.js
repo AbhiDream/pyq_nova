@@ -671,7 +671,7 @@ const Practice = {
 
   const imgHtml = q.image_url
   ? `<div class="question-figure-container">
-      <img src="${q.image_url}"
+      <img src="${q.image_url}" alt="Question Figure" class="question-figure" onerror="this.style.display='none'">
      </div>`
   : '';
 
