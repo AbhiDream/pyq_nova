@@ -204,7 +204,14 @@
 @media (max-width: 900px) {
   .d-hero-new { flex-direction: column; text-align: center; gap: 40px; padding: 40px 20px; }
   .d-practice-grid { grid-template-columns: 1fr; }
+  #d-trending-grid { grid-template-columns: 1fr !important; }
 }
+.tr-skeleton {
+  background: linear-gradient(90deg,rgba(255,255,255,0.04) 25%,rgba(255,255,255,0.08) 50%,rgba(255,255,255,0.04) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
 </style>
 {% endblock %}
 
@@ -274,6 +281,14 @@
     <div class="d-heatmap" id="d-heatmap"></div>
   </div>
 
+  <!-- Trending Topics -->
+  <h2 class="d-section-title" style="margin-top:40px;">🔥 Trending Topics</h2>
+  <div id="d-trending-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px;">
+    <div style="height:100px;border-radius:16px;background:var(--d-card);border:1px solid var(--d-border);" class="tr-skeleton"></div>
+    <div style="height:100px;border-radius:16px;background:var(--d-card);border:1px solid var(--d-border);" class="tr-skeleton"></div>
+    <div style="height:100px;border-radius:16px;background:var(--d-card);border:1px solid var(--d-border);" class="tr-skeleton"></div>
+  </div>
+
 </div>
 {% endblock %}
 
@@ -323,6 +338,37 @@
 })();
 
 Progress.recordToday();
+
+async function loadTrendingSummary() {
+  try {
+    const r = await fetch('/api/trends/summary');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    const subjectColors = { physics:'#60A5FA', chemistry:'#40e56c', biology:'#FF6B35' };
+    const subjectIcons  = { physics:'⚛️', chemistry:'🧪', biology:'🌿' };
+    let cards = [];
+    for (const [subj, sdata] of Object.entries(data.subjects || {})) {
+      const topChap = (sdata.top_chapters || [])[0];
+      if (!topChap) continue;
+      const color = subjectColors[subj] || '#adc7ff';
+      cards.push(`
+        <div style="background:var(--d-card);border:1px solid var(--d-border);border-radius:16px;padding:18px;">
+          <div style="font-size:10px;font-weight:700;color:var(--d-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">${subjectIcons[subj]} ${subj}</div>
+          <div style="font-size:14px;font-weight:700;color:var(--d-text);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${topChap}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:11px;font-weight:600;color:#40e56c;background:rgba(64,229,108,0.1);padding:2px 8px;border-radius:20px;">🔥 Rising</span>
+            <a href="/trends" style="font-size:11px;color:${color};text-decoration:none;font-weight:600;">See trends →</a>
+          </div>
+        </div>`);
+    }
+    const el = document.getElementById('d-trending-grid');
+    if (el && cards.length) el.innerHTML = cards.join('');
+  } catch(e) {
+    const el = document.getElementById('d-trending-grid');
+    if (el) el.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--d-muted);font-size:13px;padding:20px;">Could not load trends. <a href="/trends" style="color:#40e56c;">Open Trends →</a></div>';
+  }
+}
+loadTrendingSummary();
 
 if (window.lucide) lucide.createIcons();
 </script>

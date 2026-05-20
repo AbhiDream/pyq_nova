@@ -79,6 +79,11 @@
       <span class="nav-text">Practice</span>
     </a>
 
+    <a href="/trends" class="nav-item {% if request.url.path == '/trends' %}active{% endif %}" id="nav-trends">
+      <i data-lucide="trending-up"></i>
+      <span class="nav-text">Trends</span>
+    </a>
+
     <a href="/notebooks" class="nav-item {% if request.url.path == '/notebooks' %}active{% endif %}">
       <i data-lucide="bookmark"></i>
       <span class="nav-text">Notebooks</span>

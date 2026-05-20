@@ -15,7 +15,7 @@ from config import (
     SUBJECT_META, TOTAL_QUESTIONS, SECRET_KEY,
 )
 from database import create_pool, close_pool, db_cursor
-from routers import subjects, chapters, questions, analyze, notebooks, auth, progress
+from routers import subjects, chapters, questions, analyze, notebooks, auth, progress, trends
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s | %(name)s | %(message)s")
 logger = logging.getLogger("pyqnova")
@@ -23,8 +23,23 @@ logger = logging.getLogger("pyqnova")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    import os, time
     logger.info("PYQNova starting — creating DB pool...")
     create_pool()
+    # Auto-compute trends if missing or older than 24 hours
+    trends_file = os.path.join(os.path.dirname(__file__), "data", "trends.json")
+    needs_compute = (
+        not os.path.exists(trends_file) or
+        (time.time() - os.path.getmtime(trends_file)) > 86400
+    )
+    if needs_compute:
+        logger.info("Trends data missing/stale — computing now...")
+        try:
+            from scripts.compute_trends import compute
+            compute()
+            logger.info("Trends computed successfully.")
+        except Exception as e:
+            logger.error(f"Trend computation failed: {e}")
     logger.info("PYQNova ready!")
     yield
     logger.info("PYQNova shutting down...")
@@ -58,6 +73,13 @@ app.include_router(analyze.router)
 app.include_router(notebooks.router)
 app.include_router(auth.router)
 app.include_router(progress.router)
+app.include_router(trends.router)
+
+@app.get("/trends")
+def trends_page(request: Request):
+    if not request.session.get("user"):
+        return RedirectResponse(url="/login")
+    return templates.TemplateResponse("trends.html", {"request": request, "user": request.session.get("user")})
 
 @app.get("/notebooks")
 def notebooks_page(request: Request):
