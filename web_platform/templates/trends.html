@@ -156,7 +156,7 @@
         <span class="lbl-badge lbl-highpri">⭐ High Priority</span>
         <span style="font-size:11px;color:var(--tr-muted);margin:auto 0;">HIGH priority + FALLING</span>
         &nbsp;&nbsp;
-        <span class="lbl-badge lbl-gaining">📈 Gaining Importance</span>
+        <span class="lbl-badge lbl-gaining">📊 Medium-High Weightage</span>
         <span style="font-size:11px;color:var(--tr-muted);margin:auto 0;">MEDIUM priority + RISING</span>
         &nbsp;&nbsp;
         <span class="lbl-badge lbl-skip">💀 Skip for Now</span>
@@ -248,12 +248,12 @@ function timeAgo(iso) {
 }
 
 function labelClass(label) {
-  if (label.includes('Must Do'))    return 'lbl-mustdo';
-  if (label.includes('High Prior')) return 'lbl-highpri';
-  if (label.includes('Gaining'))    return 'lbl-gaining';
-  if (label.includes('Skip'))       return 'lbl-skip';
-  if (label.includes('Was Imp'))    return 'lbl-was';
-  if (label.includes('Watch'))      return 'lbl-watch';
+  if (label.includes('Must Do'))         return 'lbl-mustdo';
+  if (label.includes('High Prior'))      return 'lbl-highpri';
+  if (label.includes('Medium-High'))     return 'lbl-gaining';
+  if (label.includes('Skip'))            return 'lbl-skip';
+  if (label.includes('Was Imp'))         return 'lbl-was';
+  if (label.includes('Watch'))           return 'lbl-watch';
   return 'lbl-standard';
 }
 
@@ -381,15 +381,15 @@ function sortChapters(key, btn) {
   }
 }
 
-const GROUP_ORDER = ['Must Do','High Priority','Gaining Importance','Watch Out','Standard','Was Important','Skip for Now'];
+const GROUP_ORDER = ['Must Do','High Priority','Medium-High Weightage','Watch Out','Standard','Was Important','Skip for Now'];
 const GROUP_LABEL_MAP = {
-  'Must Do':           {cls:'lbl-mustdo', badge:'🔥 Must Do'},
-  'High Priority':     {cls:'lbl-highpri',badge:'⭐ High Priority'},
-  'Gaining Importance':{cls:'lbl-gaining',badge:'📈 Gaining Importance'},
-  'Watch Out':         {cls:'lbl-watch',  badge:'👀 Watch Out'},
-  'Standard':          {cls:'lbl-standard',badge:'→ Standard'},
-  'Was Important':     {cls:'lbl-was',    badge:'⚠️ Was Important'},
-  'Skip for Now':      {cls:'lbl-skip',   badge:'💀 Skip for Now'},
+  'Must Do':              {cls:'lbl-mustdo',  badge:'🔥 Must Do'},
+  'High Priority':        {cls:'lbl-highpri', badge:'⭐ High Priority'},
+  'Medium-High Weightage':{cls:'lbl-gaining', badge:'📊 Medium-High Weightage'},
+  'Watch Out':            {cls:'lbl-watch',   badge:'👀 Watch Out'},
+  'Standard':             {cls:'lbl-standard',badge:'→ Standard'},
+  'Was Important':        {cls:'lbl-was',     badge:'⚠️ Was Important'},
+  'Skip for Now':         {cls:'lbl-skip',    badge:'💀 Skip for Now'},
 };
 
 function groupKey(label) {

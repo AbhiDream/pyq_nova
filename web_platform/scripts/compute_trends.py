@@ -99,8 +99,8 @@ def classify_chapter(year_wise, total_q, subj_total, num_chapters):
 
     # ── FIX 1: Subject-relative priority thresholds ──────────────────────────
     expected_avg     = 100.0 / max(num_chapters, 1)
-    high_threshold   = round(expected_avg * 1.4, 4)
-    medium_threshold = round(expected_avg * 0.7, 4)
+    high_threshold   = round(expected_avg * 1.25, 4)
+    medium_threshold = round(expected_avg * 0.65, 4)
 
     weightage_pct = round(total_q / subj_total * 100, 2) if subj_total else 0.0
 
@@ -144,7 +144,7 @@ def classify_chapter(year_wise, total_q, subj_total, num_chapters):
     elif priority == "HIGH"   and trend == "DEAD":
         label = "\u26a0\ufe0f Was Important"
     elif priority == "MEDIUM" and trend == "RISING":
-        label = "\U0001f4c8 Gaining Importance"
+        label = "\U0001f4ca Medium-High Weightage"
     elif priority == "MEDIUM" and trend == "STABLE":
         label = "\u2192 Standard"
     elif priority == "LOW"    and trend == "DEAD":
