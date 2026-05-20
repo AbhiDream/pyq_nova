@@ -83,75 +83,87 @@ def build_year_wise(rows):
     return yw
 
 
-def classify_chapter(year_wise, total_q, subj_total):
-    """Multi-metric composite scoring (0-100)."""
+def classify_chapter(year_wise, total_q, subj_total, num_chapters):
+    """
+    Multi-metric composite scoring (0-100) with subject-relative thresholds.
+
+    FIX 1: Priority thresholds are relative to chapter count, not fixed.
+    FIX 2: RISING threshold relaxed to recency_score >= 0.50 AND last_3yr >= 2.
+    FIX 3: HIGH+STABLE+appeared_recently also earns 'Must Do'.
+    FIX 4: M1 uses relative_weightage normalised against high_threshold.
+    """
     last_3yr  = sum(year_wise.get(str(y), 0) for y in LAST_3_YRS)
     prev_3yr  = sum(year_wise.get(str(y), 0) for y in PREV_3_YRS)
     appeared_recently = any(year_wise.get(str(y), 0) > 0 for y in RECENT_BONUS)
     years_with_q = sum(1 for v in year_wise.values() if v > 0)
 
-    # M1 — Absolute Weightage (50 pts max)
+    # ── FIX 1: Subject-relative priority thresholds ──────────────────────────
+    expected_avg     = 100.0 / max(num_chapters, 1)
+    high_threshold   = round(expected_avg * 1.4, 4)
+    medium_threshold = round(expected_avg * 0.7, 4)
+
     weightage_pct = round(total_q / subj_total * 100, 2) if subj_total else 0.0
-    m1 = weightage_pct * 5.0
 
-    # M2 — Recency Score (25 pts max)
-    total_recent  = last_3yr + prev_3yr
-    recency_score = round(last_3yr / max(total_recent, 1), 4) if total_recent > 0 else 0.0
-    m2 = recency_score * 25.0
-
-    # M3 — Consistency (20 pts max)
-    consistency = round(years_with_q / TOTAL_YEARS, 4)
-    m3 = consistency * 20.0
-
-    # M4 — Recency Bonus (5 pts)
-    m4 = 5.0 if appeared_recently else 0.0
-
-    composite_score = round(m1 + m2 + m3 + m4, 2)
-
-    # Priority tier
-    if weightage_pct >= 7.0:
+    if weightage_pct >= high_threshold:
         priority = "HIGH"
-    elif weightage_pct >= 3.5:
+    elif weightage_pct >= medium_threshold:
         priority = "MEDIUM"
     else:
         priority = "LOW"
 
-    # Trend direction (strict rules)
+    # ── FIX 2: Relaxed recency thresholds ────────────────────────────────────
+    total_recent  = last_3yr + prev_3yr
+    recency_score = round(last_3yr / max(total_recent, 1), 4) if total_recent > 0 else 0.0
+
     if not appeared_recently:
         trend = "DEAD"
-    elif recency_score >= 0.65 and last_3yr >= 3:
+    elif recency_score >= 0.50 and last_3yr >= 2:
         trend = "RISING"
-    elif recency_score <= 0.35 and appeared_recently:
+    elif recency_score <= 0.30 and appeared_recently:
         trend = "FALLING"
     else:
         trend = "STABLE"
 
-    # Combined label
+    # ── FIX 4: Relative weightage in composite score ──────────────────────────
+    relative_weightage = min((weightage_pct / max(high_threshold, 0.01)) * 100, 100)
+    m1 = relative_weightage * 0.50
+    m2 = recency_score * 25.0
+    m3 = round(years_with_q / TOTAL_YEARS, 4) * 20.0
+    m4 = 5.0 if appeared_recently else 0.0
+    consistency = round(years_with_q / TOTAL_YEARS, 4)
+
+    composite_score = round(m1 + m2 + m3 + m4, 2)
+
+    # ── FIX 3: Expanded Must Do conditions ───────────────────────────────────
     if   priority == "HIGH"   and trend == "RISING":
-        label = "🔥 Must Do"
-    elif priority == "HIGH"   and trend in ("STABLE", "FALLING"):
-        label = "⭐ High Priority"
+        label = "\U0001f525 Must Do"
+    elif priority == "HIGH"   and trend == "STABLE" and appeared_recently:
+        label = "\U0001f525 Must Do"
+    elif priority == "HIGH"   and trend == "FALLING":
+        label = "\u2b50 High Priority"
     elif priority == "HIGH"   and trend == "DEAD":
-        label = "⚠️ Was Important"
+        label = "\u26a0\ufe0f Was Important"
     elif priority == "MEDIUM" and trend == "RISING":
-        label = "📈 Gaining Importance"
+        label = "\U0001f4c8 Gaining Importance"
     elif priority == "MEDIUM" and trend == "STABLE":
-        label = "→ Standard"
+        label = "\u2192 Standard"
     elif priority == "LOW"    and trend == "DEAD":
-        label = "💀 Skip for Now"
+        label = "\U0001f480 Skip for Now"
     elif priority == "LOW"    and trend == "RISING":
-        label = "👀 Watch Out"
+        label = "\U0001f440 Watch Out"
     else:
-        label = "→ Standard"
+        label = "\u2192 Standard"
 
     return {
         "weightage_pct":     weightage_pct,
+        "high_threshold":    high_threshold,
+        "medium_threshold":  medium_threshold,
         "recency_score":     recency_score,
         "consistency":       consistency,
         "composite_score":   composite_score,
         "priority":          priority,
         "trend":             trend,
-        "trend_direction":   trend.lower(),   # backward compat
+        "trend_direction":   trend.lower(),
         "label":             label,
         "appeared_recently": appeared_recently,
         "last_3yr_count":    last_3yr,
@@ -197,6 +209,8 @@ def compute():
                 if yr and YEAR_START <= int(yr) <= YEAR_END:
                     subj_yw[str(int(yr))] += 1
 
+        num_chapters = len(chap_dict)  # subject-relative threshold input
+
         chapters_out = {}
         for chap_name, rows in chap_dict.items():
             total_q   = len(rows)
@@ -209,7 +223,7 @@ def compute():
             avg_per_year = round(total_q / span, 2)
             keywords = extract_keywords([r["question_text"] or "" for r in rows])
 
-            clf = classify_chapter(year_wise, total_q, subj_total)
+            clf = classify_chapter(year_wise, total_q, subj_total, num_chapters)
 
             # legacy 5yr fields kept for router compatibility
             recent_5yr = sum(year_wise.get(str(y), 0) for y in range(2022, 2027))
@@ -232,11 +246,11 @@ def compute():
                 overall_top     = clf["composite_score"]
                 overall_hottest = f"{chap_name} ({subj_key.title()})"
 
-        must_do    = [n for n, d in chapters_out.items() if d["label"] == "🔥 Must Do"]
+        must_do    = [n for n, d in chapters_out.items() if "Must Do" in d["label"]]
         top_score  = sorted(chapters_out, key=lambda c: chapters_out[c]["composite_score"], reverse=True)[:5]
         top_recent = sorted(chapters_out, key=lambda c: chapters_out[c]["recent_5yr_count"], reverse=True)[:5]
 
-        print(f"Computing trends for {subj_key.title()}... {len(chapters_out)} chapters done")
+        print(f"Computing trends for {subj_key.title()}... {len(chapters_out)} chapters done  |  Must Do: {len(must_do)}")
 
         subjects_out[subj_key] = {
             "total":            subj_total,
