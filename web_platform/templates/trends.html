@@ -4,67 +4,79 @@
 
 {% block head %}
 <style>
-:root{--tr-bg:#0b1326;--tr-surface:#131b2e;--tr-card:#171f33;--tr-border:rgba(255,255,255,0.07);--tr-teal:#40e56c;--tr-coral:#FF6B35;--tr-amber:#FBBF24;--tr-text:#dae2fd;--tr-muted:#8b909f;}
+:root{--tr-bg:#0b1326;--tr-surface:#131b2e;--tr-card:#171f33;--tr-border:rgba(255,255,255,0.07);--tr-teal:#40e56c;--tr-coral:#FF6B35;--tr-amber:#FBBF24;--tr-violet:#c0c1ff;--tr-text:#dae2fd;--tr-muted:#8b909f;}
 *{box-sizing:border-box;}
 .tr-shell{min-height:100vh;background:var(--tr-bg);padding:0 32px 60px;font-family:'Plus Jakarta Sans',sans-serif;}
-.tr-topbar{display:flex;align-items:flex-start;justify-content:space-between;padding:28px 0 24px;gap:16px;}
+.tr-topbar{display:flex;align-items:flex-start;justify-content:space-between;padding:28px 0 20px;gap:16px;flex-wrap:wrap;}
 .tr-title{font-size:26px;font-weight:800;color:var(--tr-text);margin:0;}
 .tr-subtitle{font-size:13px;color:var(--tr-muted);margin:4px 0 0;}
-.tr-topbar-right{display:flex;align-items:center;gap:10px;}
-.tr-last-updated{font-size:12px;color:var(--tr-muted);}
-.btn-refresh{background:rgba(64,229,108,0.12);color:var(--tr-teal);border:1px solid rgba(64,229,108,0.25);border-radius:10px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;}
-.btn-refresh:hover{background:rgba(64,229,108,0.2);}
-.tr-tabs{display:flex;gap:8px;margin-bottom:24px;}
+.btn-refresh{background:rgba(64,229,108,0.12);color:var(--tr-teal);border:1px solid rgba(64,229,108,0.25);border-radius:10px;padding:8px 18px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;}
+.btn-refresh:hover{background:rgba(64,229,108,0.22);}
+.tr-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
 .tr-tab{padding:9px 22px;border-radius:10px;border:1px solid var(--tr-border);background:var(--tr-card);color:var(--tr-muted);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;}
 .tr-tab.active{background:rgba(64,229,108,0.12);color:var(--tr-teal);border-color:rgba(64,229,108,0.3);}
-.tr-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+.tr-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px;}
 .tr-stat-card{background:var(--tr-card);border:1px solid var(--tr-border);border-radius:16px;padding:20px;}
 .tr-stat-label{font-size:11px;font-weight:600;color:var(--tr-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
-.tr-stat-value{font-size:26px;font-weight:800;color:var(--tr-text);}
+.tr-stat-value{font-size:24px;font-weight:800;color:var(--tr-text);}
 .tr-stat-sub{font-size:12px;color:var(--tr-muted);margin-top:2px;}
-.tr-body{display:grid;grid-template-columns:60% 40%;gap:20px;}
+.tr-body{display:grid;grid-template-columns:60% 1fr;gap:20px;}
 .tr-panel{background:var(--tr-card);border:1px solid var(--tr-border);border-radius:18px;padding:20px;}
 .tr-panel-title{font-size:14px;font-weight:700;color:var(--tr-text);margin:0 0 14px;}
-.tr-search{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--tr-border);border-radius:10px;padding:8px 14px;color:var(--tr-text);font-size:13px;font-family:inherit;outline:none;margin-bottom:12px;}
+.tr-controls{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.tr-search{flex:1;min-width:160px;background:rgba(255,255,255,0.04);border:1px solid var(--tr-border);border-radius:10px;padding:8px 14px;color:var(--tr-text);font-size:13px;font-family:inherit;outline:none;}
 .tr-search::placeholder{color:var(--tr-muted);}
-.tr-sort-row{display:flex;gap:6px;margin-bottom:12px;}
-.tr-sort-btn{padding:5px 12px;border-radius:8px;border:1px solid var(--tr-border);background:transparent;color:var(--tr-muted);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;}
+.tr-sort-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.tr-sort-btn{padding:5px 11px;border-radius:8px;border:1px solid var(--tr-border);background:transparent;color:var(--tr-muted);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;}
 .tr-sort-btn.active{background:rgba(255,255,255,0.07);color:var(--tr-text);}
-.tr-chapter-list{max-height:560px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;}
+.tr-chapter-list{max-height:580px;overflow-y:auto;display:flex;flex-direction:column;gap:3px;}
 .tr-chapter-list::-webkit-scrollbar{width:4px;}
 .tr-chapter-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:4px;}
-.tr-chap-item{padding:12px 14px;border-radius:12px;cursor:pointer;transition:background .15s;border:1px solid transparent;}
+.tr-chap-item{padding:13px 14px;border-radius:12px;cursor:pointer;transition:background .15s;border:1px solid transparent;}
 .tr-chap-item:hover{background:rgba(255,255,255,0.04);}
 .tr-chap-item.active{background:rgba(64,229,108,0.07);border-color:rgba(64,229,108,0.2);}
-.tr-chap-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
-.tr-chap-icon{font-size:14px;width:20px;text-align:center;}
+.tr-chap-row1{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
 .tr-chap-name{font-size:13px;font-weight:700;color:var(--tr-text);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.tr-chap-count{font-size:13px;font-weight:700;color:var(--tr-muted);}
-.tr-chap-meta{display:flex;align-items:center;gap:10px;}
-.tr-trend-badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;}
-.rising{color:var(--tr-teal);background:rgba(64,229,108,0.1);}
-.falling{color:var(--tr-coral);background:rgba(255,107,53,0.1);}
-.stable{color:var(--tr-amber);background:rgba(251,191,36,0.1);}
-.tr-chap-bar-wrap{flex:1;height:4px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;}
-.tr-chap-bar{height:100%;border-radius:4px;background:var(--tr-teal);transition:width .4s;}
-.tr-chap-wt{font-size:11px;color:var(--tr-muted);}
+.tr-chap-count{font-size:12px;font-weight:700;color:var(--tr-muted);white-space:nowrap;}
+/* Label badges */
+.lbl-badge{font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap;}
+.lbl-mustdo   {color:#40e56c;background:rgba(64,229,108,0.12);border:1px solid rgba(64,229,108,0.2);}
+.lbl-highpri  {color:#60A5FA;background:rgba(96,165,250,0.12);border:1px solid rgba(96,165,250,0.2);}
+.lbl-gaining  {color:#86efac;background:rgba(134,239,172,0.10);border:1px solid rgba(134,239,172,0.15);}
+.lbl-skip     {color:#f87171;background:rgba(248,113,113,0.10);border:1px solid rgba(248,113,113,0.15);}
+.lbl-was      {color:#FBBF24;background:rgba(251,191,36,0.10);border:1px solid rgba(251,191,36,0.15);}
+.lbl-watch    {color:#c0c1ff;background:rgba(192,193,255,0.10);border:1px solid rgba(192,193,255,0.15);}
+.lbl-standard {color:#8b909f;background:rgba(139,144,159,0.10);border:1px solid rgba(139,144,159,0.12);}
+/* Score bar */
+.tr-score-wrap{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.tr-score-bar-bg{flex:1;height:5px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;}
+.tr-score-bar{height:100%;border-radius:4px;transition:width .4s;}
+.tr-score-val{font-size:10px;color:var(--tr-muted);font-weight:600;width:28px;text-align:right;}
+/* 3yr comparison */
+.tr-3yr-row{display:flex;align-items:center;gap:6px;}
+.tr-3yr-label{font-size:10px;color:var(--tr-muted);font-weight:600;width:46px;}
+.tr-3yr-bg{flex:1;height:3px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;}
+.tr-3yr-fill{height:100%;border-radius:3px;}
+.tr-3yr-num{font-size:10px;color:var(--tr-muted);width:18px;text-align:right;}
+/* Right panel */
 .tr-right-panel{display:flex;flex-direction:column;gap:16px;}
-.tr-chart-wrap{position:relative;height:240px;}
+.tr-chart-wrap{position:relative;height:230px;}
 .tr-detail-panel{background:var(--tr-card);border:1px solid var(--tr-border);border-radius:18px;padding:20px;}
-.tr-detail-title{font-size:15px;font-weight:800;color:var(--tr-text);margin:0 0 12px;}
-.tr-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.tr-detail-title{font-size:15px;font-weight:800;color:var(--tr-text);margin:0 0 4px;}
+.tr-detail-lbl{margin:0 0 14px;}
+.tr-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
 .tr-detail-item{background:rgba(255,255,255,0.03);border-radius:10px;padding:10px 12px;}
-.tr-detail-item-label{font-size:10px;font-weight:600;color:var(--tr-muted);text-transform:uppercase;letter-spacing:.05em;}
-.tr-detail-item-value{font-size:16px;font-weight:800;color:var(--tr-text);margin-top:2px;}
+.tr-di-label{font-size:10px;font-weight:600;color:var(--tr-muted);text-transform:uppercase;letter-spacing:.05em;}
+.tr-di-value{font-size:16px;font-weight:800;color:var(--tr-text);margin-top:2px;}
 .tr-keywords{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
 .tr-keyword{background:rgba(192,193,255,0.1);color:#c0c1ff;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;}
 .tr-practice-link{display:block;text-align:center;background:rgba(64,229,108,0.12);color:var(--tr-teal);border:1px solid rgba(64,229,108,0.2);border-radius:10px;padding:10px;font-size:13px;font-weight:700;text-decoration:none;transition:all .2s;}
-.tr-practice-link:hover{background:rgba(64,229,108,0.2);}
-.tr-skeleton{background:linear-gradient(90deg,rgba(255,255,255,0.04) 25%,rgba(255,255,255,0.08) 50%,rgba(255,255,255,0.04) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:8px;}
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.tr-practice-link:hover{background:rgba(64,229,108,0.22);}
 .tr-empty{text-align:center;padding:40px;color:var(--tr-muted);font-size:14px;}
-@media(max-width:900px){.tr-body{grid-template-columns:1fr;}.tr-stats-row{grid-template-columns:1fr 1fr;}.tr-shell{padding:0 16px 60px;}}
-@media(max-width:600px){.tr-stats-row{grid-template-columns:1fr;}}
+.tr-placeholder{display:flex;align-items:center;justify-content:center;height:200px;color:var(--tr-muted);font-size:13px;text-align:center;flex-direction:column;gap:8px;}
+.tr-placeholder span{font-size:28px;}
+@media(max-width:960px){.tr-body{grid-template-columns:1fr;}.tr-stats-row{grid-template-columns:1fr 1fr;}.tr-shell{padding:0 16px 60px;}}
+@media(max-width:560px){.tr-stats-row{grid-template-columns:1fr;}}
 </style>
 {% endblock %}
 
@@ -76,47 +88,55 @@
       <h1 class="tr-title">Trend Analysis 📊</h1>
       <p class="tr-subtitle">NEET 2005–2026 · 6521 questions · <span id="tr-last-updated">Loading...</span></p>
     </div>
-    <div class="tr-topbar-right">
-      <button class="btn-refresh" id="btn-refresh" onclick="refreshTrends()">⟳ Refresh</button>
-    </div>
+    <button class="btn-refresh" id="btn-refresh" onclick="refreshTrends()">⟳ Refresh Data</button>
   </div>
 
-  <div class="tr-tabs" id="tr-tabs">
-    <button class="tr-tab active" data-subject="physics" onclick="switchSubject('physics',this)">⚛️ Physics</button>
-    <button class="tr-tab" data-subject="chemistry" onclick="switchSubject('chemistry',this)">🧪 Chemistry</button>
-    <button class="tr-tab" data-subject="biology" onclick="switchSubject('biology',this)">🌿 Biology</button>
+  <div class="tr-tabs">
+    <button class="tr-tab active" data-subject="physics"   onclick="switchSubject('physics',this)">⚛️ Physics</button>
+    <button class="tr-tab"        data-subject="chemistry" onclick="switchSubject('chemistry',this)">🧪 Chemistry</button>
+    <button class="tr-tab"        data-subject="biology"   onclick="switchSubject('biology',this)">🌿 Biology</button>
   </div>
 
-  <div class="tr-stats-row" id="tr-stats-row">
-    <div class="tr-stat-card"><div class="tr-stat-label">Total Questions</div><div class="tr-stat-value" id="stat-total">—</div><div class="tr-stat-sub" id="stat-total-sub">in this subject</div></div>
-    <div class="tr-stat-card"><div class="tr-stat-label">🔥 Hottest Chapter</div><div class="tr-stat-value" style="font-size:15px;padding-top:4px;" id="stat-hot">—</div><div class="tr-stat-sub">highest rising trend</div></div>
-    <div class="tr-stat-card"><div class="tr-stat-label">Rising Chapters</div><div class="tr-stat-value" id="stat-rising">—</div><div class="tr-stat-sub">gaining momentum</div></div>
+  <div class="tr-stats-row">
+    <div class="tr-stat-card"><div class="tr-stat-label">Total Questions</div><div class="tr-stat-value" id="stat-total">—</div><div class="tr-stat-sub">in this subject</div></div>
+    <div class="tr-stat-card"><div class="tr-stat-label">🔥 Must Do Chapters</div><div class="tr-stat-value" id="stat-mustdo">—</div><div class="tr-stat-sub">high priority + rising</div></div>
+    <div class="tr-stat-card"><div class="tr-stat-label">📈 Rising Chapters</div><div class="tr-stat-value" id="stat-rising">—</div><div class="tr-stat-sub">gaining momentum recently</div></div>
   </div>
 
   <div class="tr-body">
+    <!-- LEFT: Chapter List -->
     <div class="tr-panel">
-      <div class="tr-panel-title">Chapters</div>
-      <input class="tr-search" id="tr-search" placeholder="🔍  Search chapters..." oninput="filterChapters()">
+      <div class="tr-panel-title">Chapters <span id="chap-count" style="color:var(--tr-muted);font-weight:400;font-size:12px;"></span></div>
+      <div class="tr-controls">
+        <input class="tr-search" id="tr-search" placeholder="🔍  Search chapters..." oninput="filterChapters()">
+      </div>
       <div class="tr-sort-row">
-        <button class="tr-sort-btn active" onclick="sortChapters('recent',this)">Recent 5yr ↓</button>
-        <button class="tr-sort-btn" onclick="sortChapters('total',this)">Total ↓</button>
-        <button class="tr-sort-btn" onclick="sortChapters('trend',this)">Trend</button>
-        <button class="tr-sort-btn" onclick="sortChapters('alpha',this)">A–Z</button>
+        <button class="tr-sort-btn active" id="sort-score"   onclick="sortChapters('score',this)">Priority Score ↓</button>
+        <button class="tr-sort-btn"        id="sort-recent"  onclick="sortChapters('recent',this)">Recent 5yr</button>
+        <button class="tr-sort-btn"        id="sort-total"   onclick="sortChapters('total',this)">Total Qs</button>
+        <button class="tr-sort-btn"        id="sort-alpha"   onclick="sortChapters('alpha',this)">A–Z</button>
       </div>
       <div class="tr-chapter-list" id="tr-chapter-list">
         <div class="tr-empty">Loading chapters…</div>
       </div>
     </div>
 
+    <!-- RIGHT: Chart + Detail -->
     <div class="tr-right-panel">
       <div class="tr-panel">
         <div class="tr-panel-title" id="tr-chart-title">Year-wise Trend</div>
-        <div class="tr-chart-wrap"><canvas id="tr-year-chart"></canvas></div>
+        <div class="tr-chart-wrap">
+          <canvas id="tr-year-chart"></canvas>
+          <div class="tr-placeholder" id="tr-chart-placeholder">
+            <span>📊</span>Click a chapter to see its year-wise trend
+          </div>
+        </div>
       </div>
       <div class="tr-detail-panel" id="tr-detail-panel" style="display:none;">
-        <div class="tr-detail-title" id="tr-detail-name">Chapter Detail</div>
+        <div class="tr-detail-title" id="tr-detail-name"></div>
+        <div class="tr-detail-lbl"  id="tr-detail-lbl"></div>
         <div class="tr-detail-grid" id="tr-detail-grid"></div>
-        <div style="font-size:11px;font-weight:600;color:var(--tr-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;">Hot Keywords</div>
+        <div style="font-size:10px;font-weight:700;color:var(--tr-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">Hot Keywords</div>
         <div class="tr-keywords" id="tr-keywords"></div>
         <a class="tr-practice-link" id="tr-practice-link" href="#">Practice this chapter →</a>
       </div>
@@ -133,25 +153,42 @@ let _subjectData    = null;
 let _chapters       = [];
 let _activeChap     = null;
 let _yearChart      = null;
-let _sortKey        = 'recent';
+let _sortKey        = 'score';
 
-const TREND_ICON  = { rising:'↑', falling:'↓', stable:'→' };
-const TREND_CLASS = { rising:'rising', falling:'falling', stable:'stable' };
+function timeAgo(iso) {
+  if (!iso) return '';
+  const m = Math.floor((Date.now() - new Date(iso)) / 60000);
+  if (m < 1) return 'just now';
+  if (m < 60) return m + 'm ago';
+  return Math.floor(m / 60) + 'h ago';
+}
 
-function timeAgo(isoStr) {
-  if (!isoStr) return '';
-  const diff = Math.floor((Date.now() - new Date(isoStr)) / 60000);
-  if (diff < 1) return 'just now';
-  if (diff < 60) return diff + 'm ago';
-  return Math.floor(diff/60) + 'h ago';
+function labelClass(label) {
+  if (label.includes('Must Do'))    return 'lbl-mustdo';
+  if (label.includes('High Prior')) return 'lbl-highpri';
+  if (label.includes('Gaining'))    return 'lbl-gaining';
+  if (label.includes('Skip'))       return 'lbl-skip';
+  if (label.includes('Was Imp'))    return 'lbl-was';
+  if (label.includes('Watch'))      return 'lbl-watch';
+  return 'lbl-standard';
+}
+
+function scoreColor(score) {
+  if (score >= 70) return '#40e56c';
+  if (score >= 50) return '#60A5FA';
+  if (score >= 35) return '#FBBF24';
+  return '#8b909f';
 }
 
 async function loadSubject(subj) {
   _currentSubject = subj;
   _subjectData    = null;
   _chapters       = [];
+  _activeChap     = null;
   document.getElementById('tr-chapter-list').innerHTML = '<div class="tr-empty">Loading…</div>';
   document.getElementById('tr-detail-panel').style.display = 'none';
+  document.getElementById('tr-chart-placeholder').style.display = 'flex';
+  if (_yearChart) { _yearChart.destroy(); _yearChart = null; }
 
   try {
     const r = await fetch('/api/trends/' + subj);
@@ -160,68 +197,82 @@ async function loadSubject(subj) {
     _subjectData = data;
     document.getElementById('tr-last-updated').textContent = 'Updated ' + timeAgo(data.generated_at);
 
-    // Build chapters array
-    const chaps = data.chapters || {};
-    _chapters = Object.entries(chaps).map(([name, d]) => ({ name, ...d }));
-
+    _chapters = Object.entries(data.chapters || {}).map(([name, d]) => ({ name, ...d }));
     updateStats();
     renderChapterList();
 
-    // Draw subject year-wise chart
+    // Subject-level chart
     const yw = data.year_wise || {};
-    drawYearChart(Object.keys(yw), Object.values(yw), 'All Chapters · ' + subj.charAt(0).toUpperCase()+subj.slice(1));
+    const labels = Object.keys(yw).sort();
+    drawYearChart(labels, labels.map(y => yw[y] || 0), subj.charAt(0).toUpperCase()+subj.slice(1) + ' · All Chapters');
   } catch(e) {
-    document.getElementById('tr-chapter-list').innerHTML = '<div class="tr-empty">Failed to load data. <a href="#" onclick="loadSubject(\''+subj+'\')">Retry</a></div>';
-    console.error(e);
+    document.getElementById('tr-chapter-list').innerHTML =
+      '<div class="tr-empty">Failed to load. <a href="#" onclick="loadSubject(\''+subj+'\')">Retry</a></div>';
   }
 }
 
 function updateStats() {
-  if (!_subjectData) return;
-  document.getElementById('stat-total').textContent = (_subjectData.total || 0).toLocaleString();
-  const rising = _chapters.filter(c => c.trend_direction === 'rising').length;
-  document.getElementById('stat-rising').textContent = rising;
-
-  // Hottest: rising with highest recent
-  const hot = _chapters.filter(c => c.trend_direction === 'rising').sort((a,b) => b.recent_5yr_count - a.recent_5yr_count)[0];
-  document.getElementById('stat-hot').textContent = hot ? hot.name : '—';
+  document.getElementById('stat-total').textContent   = (_subjectData.total||0).toLocaleString();
+  document.getElementById('stat-mustdo').textContent  = _chapters.filter(c => c.label && c.label.includes('Must Do')).length;
+  document.getElementById('stat-rising').textContent  = _chapters.filter(c => c.trend === 'RISING').length;
 }
 
-function getSortedChapters(query) {
+function getSorted(query) {
   let list = _chapters.filter(c => !query || c.name.toLowerCase().includes(query.toLowerCase()));
-  if (_sortKey === 'recent')  list.sort((a,b) => b.recent_5yr_count - a.recent_5yr_count);
-  if (_sortKey === 'total')   list.sort((a,b) => b.total_questions - a.total_questions);
-  if (_sortKey === 'alpha')   list.sort((a,b) => a.name.localeCompare(b.name));
-  if (_sortKey === 'trend')   list.sort((a,b) => {
-    const order = { rising:0, stable:1, falling:2 };
-    return (order[a.trend_direction]||1) - (order[b.trend_direction]||1);
-  });
+  if (_sortKey === 'score')  list.sort((a,b) => (b.composite_score||0) - (a.composite_score||0));
+  if (_sortKey === 'recent') list.sort((a,b) => (b.recent_5yr_count||0) - (a.recent_5yr_count||0));
+  if (_sortKey === 'total')  list.sort((a,b) => (b.total_questions||0) - (a.total_questions||0));
+  if (_sortKey === 'alpha')  list.sort((a,b) => a.name.localeCompare(b.name));
   return list;
 }
 
 function renderChapterList() {
-  const query   = document.getElementById('tr-search').value;
-  const list    = getSortedChapters(query);
-  const maxQ    = Math.max(..._chapters.map(c => c.total_questions), 1);
-  const el      = document.getElementById('tr-chapter-list');
+  const query  = document.getElementById('tr-search').value;
+  const list   = getSorted(query);
+  const max3yr = Math.max(..._chapters.map(c => (c.last_3yr_count||0) + (c.prev_3yr_count||0)), 1);
+  const el     = document.getElementById('tr-chapter-list');
+  document.getElementById('chap-count').textContent = list.length ? `(${list.length})` : '';
 
-  if (!list.length) { el.innerHTML = '<div class="tr-empty">No chapters found.</div>'; return; }
+  if (!list.length) { el.innerHTML = '<div class="tr-empty">No chapters match your search.</div>'; return; }
 
   el.innerHTML = list.map(c => {
-    const pct     = Math.round((c.total_questions / maxQ) * 100);
-    const icon    = c.trend_direction === 'rising' ? '🔥' : c.trend_direction === 'falling' ? '📉' : '⚡';
-    const isActive = _activeChap && _activeChap.name === c.name;
+    const score  = c.composite_score || 0;
+    const scol   = scoreColor(score);
+    const lclass = labelClass(c.label || '');
+    const isAct  = _activeChap && _activeChap.name === c.name;
+
+    const l3 = c.last_3yr_count || 0;
+    const p3 = c.prev_3yr_count || 0;
+    const tot3 = l3 + p3;
+    const l3pct = tot3 > 0 ? Math.round(l3/max3yr*100) : 0;
+    const p3pct = tot3 > 0 ? Math.round(p3/max3yr*100) : 0;
+
     return `
-    <div class="tr-chap-item${isActive?' active':''}" onclick="selectChapter(${JSON.stringify(c.name)})">
-      <div class="tr-chap-top">
-        <span class="tr-chap-icon">${icon}</span>
+    <div class="tr-chap-item${isAct?' active':''}" onclick="selectChapter(${JSON.stringify(c.name)})">
+      <div class="tr-chap-row1">
         <span class="tr-chap-name">${c.name}</span>
         <span class="tr-chap-count">${c.total_questions} Qs</span>
       </div>
-      <div class="tr-chap-meta">
-        <span class="tr-trend-badge ${TREND_CLASS[c.trend_direction]}">${TREND_ICON[c.trend_direction]} ${c.trend_direction}</span>
-        <div class="tr-chap-bar-wrap"><div class="tr-chap-bar" style="width:${pct}%"></div></div>
-        <span class="tr-chap-wt">${c.recent_5yr_count} recent · ${c.weightage_pct}%</span>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span class="lbl-badge ${lclass}">${c.label || '→ Standard'}</span>
+        <span style="font-size:10px;color:var(--tr-muted);">${c.weightage_pct}%</span>
+      </div>
+      <div class="tr-score-wrap">
+        <span style="font-size:10px;color:var(--tr-muted);font-weight:600;width:38px;">Score</span>
+        <div class="tr-score-bar-bg">
+          <div class="tr-score-bar" style="width:${score}%;background:${scol};"></div>
+        </div>
+        <span class="tr-score-val">${score}</span>
+      </div>
+      <div class="tr-3yr-row" style="margin-bottom:3px;">
+        <span class="tr-3yr-label">Last 4yr</span>
+        <div class="tr-3yr-bg"><div class="tr-3yr-fill" style="width:${l3pct}%;background:#40e56c;"></div></div>
+        <span class="tr-3yr-num">${l3}</span>
+      </div>
+      <div class="tr-3yr-row">
+        <span class="tr-3yr-label">Prev 3yr</span>
+        <div class="tr-3yr-bg"><div class="tr-3yr-fill" style="width:${p3pct}%;background:#60A5FA;"></div></div>
+        <span class="tr-3yr-num">${p3}</span>
       </div>
     </div>`;
   }).join('');
@@ -239,7 +290,6 @@ function sortChapters(key, btn) {
 function switchSubject(subj, btn) {
   document.querySelectorAll('.tr-tab').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  _activeChap = null;
   loadSubject(subj);
 }
 
@@ -248,28 +298,39 @@ function selectChapter(name) {
   const chap = _subjectData.chapters[name];
   if (!chap) return;
   _activeChap = { name, ...chap };
-
-  // Update chapter list highlight
   renderChapterList();
 
-  // Draw year chart for this chapter
-  const yw = chap.year_wise || {};
+  // Year chart
+  const yw    = chap.year_wise || {};
   const years = Object.keys(yw).sort();
   drawYearChart(years, years.map(y => yw[y] || 0), name);
-  document.getElementById('tr-chart-title').textContent = name + ' · Year-wise';
+  document.getElementById('tr-chart-title').textContent = name;
 
-  // Show detail panel
+  // Detail panel
   const panel = document.getElementById('tr-detail-panel');
   panel.style.display = 'block';
   document.getElementById('tr-detail-name').textContent = name;
+  const lc = labelClass(chap.label || '');
+  document.getElementById('tr-detail-lbl').innerHTML =
+    `<span class="lbl-badge ${lc}" style="font-size:12px;padding:4px 12px;">${chap.label || '→ Standard'}</span>`;
+
+  const trendIcon = { RISING:'↑', FALLING:'↓', STABLE:'→', DEAD:'✗' };
+  const trendCol  = { RISING:'#40e56c', FALLING:'#FF6B35', STABLE:'#FBBF24', DEAD:'#8b909f' };
+  const t = chap.trend || 'STABLE';
+  const sc = chap.composite_score || 0;
+  const scol = scoreColor(sc);
 
   document.getElementById('tr-detail-grid').innerHTML = `
-    <div class="tr-detail-item"><div class="tr-detail-item-label">Total Qs</div><div class="tr-detail-item-value">${chap.total_questions}</div></div>
-    <div class="tr-detail-item"><div class="tr-detail-item-label">Recent 5yr</div><div class="tr-detail-item-value">${chap.recent_5yr_count}</div></div>
-    <div class="tr-detail-item"><div class="tr-detail-item-label">Peak Year</div><div class="tr-detail-item-value">${chap.peak_year}</div></div>
-    <div class="tr-detail-item"><div class="tr-detail-item-label">Avg / Year</div><div class="tr-detail-item-value">${chap.avg_per_year}</div></div>
-    <div class="tr-detail-item"><div class="tr-detail-item-label">Trend</div><div class="tr-detail-item-value" style="font-size:13px;" class="${TREND_CLASS[chap.trend_direction]}">${TREND_ICON[chap.trend_direction]} ${chap.trend_direction}</div></div>
-    <div class="tr-detail-item"><div class="tr-detail-item-label">Weightage</div><div class="tr-detail-item-value">${chap.weightage_pct}%</div></div>
+    <div class="tr-detail-item"><div class="tr-di-label">Priority Score</div>
+      <div class="tr-di-value" style="color:${scol}">${sc}<span style="font-size:11px;color:var(--tr-muted)">/100</span></div></div>
+    <div class="tr-detail-item"><div class="tr-di-label">Weightage</div><div class="tr-di-value">${chap.weightage_pct}%</div></div>
+    <div class="tr-detail-item"><div class="tr-di-label">Trend</div>
+      <div class="tr-di-value" style="color:${trendCol[t]||'#aaa'}">${trendIcon[t]||'→'} ${t}</div></div>
+    <div class="tr-detail-item"><div class="tr-di-label">Peak Year</div><div class="tr-di-value">${chap.peak_year}</div></div>
+    <div class="tr-detail-item"><div class="tr-di-label">Last 4yr</div><div class="tr-di-value" style="color:#40e56c">${chap.last_3yr_count||0}</div></div>
+    <div class="tr-detail-item"><div class="tr-di-label">Prev 3yr</div><div class="tr-di-value" style="color:#60A5FA">${chap.prev_3yr_count||0}</div></div>
+    <div class="tr-detail-item"><div class="tr-di-label">Consistency</div><div class="tr-di-value">${Math.round((chap.consistency||0)*100)}%</div></div>
+    <div class="tr-detail-item"><div class="tr-di-label">Avg / Year</div><div class="tr-di-value">${chap.avg_per_year}</div></div>
   `;
 
   const kw = chap.hot_keywords || [];
@@ -277,22 +338,13 @@ function selectChapter(name) {
     ? kw.map(k => `<span class="tr-keyword">${k}</span>`).join('')
     : '<span style="color:var(--tr-muted);font-size:12px;">No keywords found</span>';
 
-  const slug = name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g,'');
   document.getElementById('tr-practice-link').href = '/subject/' + _currentSubject;
 }
 
 function drawYearChart(labels, data, label) {
+  document.getElementById('tr-chart-placeholder').style.display = 'none';
   const ctx = document.getElementById('tr-year-chart').getContext('2d');
   if (_yearChart) _yearChart.destroy();
-
-  const maxVal = Math.max(...data, 1);
-  const colors = data.map(v => {
-    const idx  = labels.indexOf(String(labels[data.indexOf(v)]));
-    const yr   = parseInt(labels[idx]);
-    if (yr >= 2022) return 'rgba(64,229,108,0.8)';
-    return 'rgba(64,229,108,0.3)';
-  });
-
   _yearChart = new Chart(ctx, {
     type: 'bar',
     data: {
@@ -300,18 +352,17 @@ function drawYearChart(labels, data, label) {
       datasets: [{
         label,
         data,
-        backgroundColor: labels.map(y => parseInt(y) >= 2022 ? 'rgba(64,229,108,0.8)' : 'rgba(64,229,108,0.25)'),
+        backgroundColor: labels.map(y => parseInt(y) >= 2023 ? 'rgba(64,229,108,0.85)' : 'rgba(64,229,108,0.22)'),
         borderRadius: 4,
         borderSkipped: false,
       }]
     },
     options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.raw + ' questions' } } },
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{display:false}, tooltip:{callbacks:{label:c=>c.raw+' questions'}} },
       scales: {
-        x: { ticks: { color: '#8b909f', font: { size: 9 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
-        y: { ticks: { color: '#8b909f', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.06)' }, beginAtZero: true }
+        x:{ticks:{color:'#8b909f',font:{size:9}},grid:{color:'rgba(255,255,255,0.04)'}},
+        y:{ticks:{color:'#8b909f',font:{size:10}},grid:{color:'rgba(255,255,255,0.06)'},beginAtZero:true}
       }
     }
   });
@@ -322,19 +373,18 @@ async function refreshTrends() {
   btn.textContent = '⟳ Refreshing…';
   btn.disabled = true;
   try {
-    const r = await fetch('/api/trends/refresh', { method: 'POST' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const r = await fetch('/api/trends/refresh', {method:'POST'});
+    if (!r.ok) throw new Error();
     await loadSubject(_currentSubject);
     btn.textContent = '✓ Done';
-    setTimeout(() => { btn.textContent = '⟳ Refresh'; btn.disabled = false; }, 2000);
-  } catch(e) {
+    setTimeout(() => { btn.textContent = '⟳ Refresh Data'; btn.disabled = false; }, 2000);
+  } catch {
     btn.textContent = '✗ Failed';
     btn.disabled = false;
-    setTimeout(() => { btn.textContent = '⟳ Refresh'; }, 2000);
+    setTimeout(() => { btn.textContent = '⟳ Refresh Data'; }, 2000);
   }
 }
 
-// Init
 loadSubject('physics');
 </script>
 {% endblock %}
