@@ -77,6 +77,33 @@
 .tr-placeholder span{font-size:28px;}
 @media(max-width:960px){.tr-body{grid-template-columns:1fr;}.tr-stats-row{grid-template-columns:1fr 1fr;}.tr-shell{padding:0 16px 60px;}}
 @media(max-width:560px){.tr-stats-row{grid-template-columns:1fr;}}
+/* Scoring explainer */
+.tr-explainer{background:rgba(64,229,108,0.05);border:1px solid rgba(64,229,108,0.15);border-radius:14px;padding:14px 18px;margin-bottom:20px;}
+.tr-explainer-hdr{display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.tr-explainer-title{font-size:13px;font-weight:700;color:var(--tr-teal);}
+.tr-explainer-body{margin-top:12px;display:none;}
+.tr-explainer-body.open{display:block;}
+.tr-metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px;}
+.tr-metric-card{background:rgba(255,255,255,0.03);border-radius:10px;padding:10px;}
+.tr-metric-name{font-size:10px;font-weight:700;color:var(--tr-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+.tr-metric-pts{font-size:18px;font-weight:800;color:var(--tr-text);}
+.tr-metric-desc{font-size:10px;color:var(--tr-muted);margin-top:3px;line-height:1.4;}
+.tr-label-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+/* Score breakdown in detail panel */
+.tr-breakdown{background:rgba(255,255,255,0.02);border:1px solid var(--tr-border);border-radius:12px;padding:14px;margin-bottom:14px;}
+.tr-breakdown-title{font-size:10px;font-weight:700;color:var(--tr-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;}
+.tr-bk-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.tr-bk-label{font-size:11px;color:var(--tr-muted);width:120px;flex-shrink:0;}
+.tr-bk-bar-bg{flex:1;height:6px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;}
+.tr-bk-bar{height:100%;border-radius:4px;transition:width .5s;}
+.tr-bk-pts{font-size:11px;font-weight:700;color:var(--tr-text);width:36px;text-align:right;}
+/* Groups view */
+.tr-group-section{margin-top:10px;}
+.tr-group-block{margin-bottom:16px;}
+.tr-group-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.tr-group-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.tr-group-chip{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:all .2s;}
+.tr-group-chip:hover{opacity:.8;}
 </style>
 {% endblock %}
 
@@ -89,6 +116,56 @@
       <p class="tr-subtitle">NEET 2005–2026 · 6521 questions · <span id="tr-last-updated">Loading...</span></p>
     </div>
     <button class="btn-refresh" id="btn-refresh" onclick="refreshTrends()">⟳ Refresh Data</button>
+  </div>
+
+  <!-- How We Score explainer -->
+  <div class="tr-explainer">
+    <div class="tr-explainer-hdr" onclick="this.nextElementSibling.classList.toggle('open')">
+      <span class="tr-explainer-title">ℹ️ How We Score &amp; Label Each Chapter</span>
+      <span style="font-size:12px;color:var(--tr-muted);">Click to expand ▾</span>
+    </div>
+    <div class="tr-explainer-body">
+      <div class="tr-metric-row">
+        <div class="tr-metric-card">
+          <div class="tr-metric-name">M1 · Weightage</div>
+          <div class="tr-metric-pts">50 pts</div>
+          <div class="tr-metric-desc">Chapter questions ÷ subject total × 100, normalised against subject avg. Heavy chapters score high.</div>
+        </div>
+        <div class="tr-metric-card">
+          <div class="tr-metric-name">M2 · Recency</div>
+          <div class="tr-metric-pts">25 pts</div>
+          <div class="tr-metric-desc">Last 4yr questions ÷ (last 4yr + prev 3yr). Chapters asked more recently score higher.</div>
+        </div>
+        <div class="tr-metric-card">
+          <div class="tr-metric-name">M3 · Consistency</div>
+          <div class="tr-metric-pts">20 pts</div>
+          <div class="tr-metric-desc">Years with ≥1 question ÷ 22 total years. Asked every year = max points.</div>
+        </div>
+        <div class="tr-metric-card">
+          <div class="tr-metric-name">M4 · Recent Bonus</div>
+          <div class="tr-metric-pts">5 pts</div>
+          <div class="tr-metric-desc">+5 if chapter appeared in 2024, 2025 or 2026. Zero otherwise.</div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--tr-muted);margin-bottom:8px;"><strong style="color:var(--tr-text);">Priority tier</strong> uses subject-relative thresholds (not fixed %). Biology has 38 chapters → avg is 2.6%, HIGH = ≥3.7%. Physics has 25 chapters → HIGH = ≥5.6%.</div>
+      <div style="font-size:11px;color:var(--tr-muted);margin-bottom:10px;"><strong style="color:var(--tr-text);">Trend</strong>: RISING if recency ≥ 0.50 &amp; last-4yr ≥ 2 questions. DEAD if not asked in 2024/25/26. FALLING if recency ≤ 0.30.</div>
+      <div class="tr-label-legend">
+        <span class="lbl-badge lbl-mustdo">🔥 Must Do</span>
+        <span style="font-size:11px;color:var(--tr-muted);margin:auto 0;">HIGH priority + RISING or STABLE + appeared recently</span>
+        &nbsp;&nbsp;
+        <span class="lbl-badge lbl-highpri">⭐ High Priority</span>
+        <span style="font-size:11px;color:var(--tr-muted);margin:auto 0;">HIGH priority + FALLING</span>
+        &nbsp;&nbsp;
+        <span class="lbl-badge lbl-gaining">📈 Gaining Importance</span>
+        <span style="font-size:11px;color:var(--tr-muted);margin:auto 0;">MEDIUM priority + RISING</span>
+        &nbsp;&nbsp;
+        <span class="lbl-badge lbl-skip">💀 Skip for Now</span>
+        <span style="font-size:11px;color:var(--tr-muted);margin:auto 0;">LOW priority + DEAD</span>
+        &nbsp;&nbsp;
+        <span class="lbl-badge lbl-watch">👀 Watch Out</span>
+        <span style="font-size:11px;color:var(--tr-muted);margin:auto 0;">LOW priority + RISING</span>
+      </div>
+    </div>
   </div>
 
   <div class="tr-tabs">
@@ -111,14 +188,16 @@
         <input class="tr-search" id="tr-search" placeholder="🔍  Search chapters..." oninput="filterChapters()">
       </div>
       <div class="tr-sort-row">
-        <button class="tr-sort-btn active" id="sort-score"   onclick="sortChapters('score',this)">Priority Score ↓</button>
-        <button class="tr-sort-btn"        id="sort-recent"  onclick="sortChapters('recent',this)">Recent 5yr</button>
-        <button class="tr-sort-btn"        id="sort-total"   onclick="sortChapters('total',this)">Total Qs</button>
-        <button class="tr-sort-btn"        id="sort-alpha"   onclick="sortChapters('alpha',this)">A–Z</button>
+        <button class="tr-sort-btn active" id="sort-score"  onclick="sortChapters('score',this)">Priority Score ↓</button>
+        <button class="tr-sort-btn"        id="sort-recent" onclick="sortChapters('recent',this)">Recent 5yr</button>
+        <button class="tr-sort-btn"        id="sort-total"  onclick="sortChapters('total',this)">Total Qs</button>
+        <button class="tr-sort-btn"        id="sort-alpha"  onclick="sortChapters('alpha',this)">A–Z</button>
+        <button class="tr-sort-btn"        id="sort-groups" onclick="sortChapters('groups',this)">By Category</button>
       </div>
       <div class="tr-chapter-list" id="tr-chapter-list">
         <div class="tr-empty">Loading chapters…</div>
       </div>
+      <div class="tr-group-section" id="tr-group-section" style="display:none;"></div>
     </div>
 
     <!-- RIGHT: Chart + Detail -->
@@ -135,6 +214,11 @@
       <div class="tr-detail-panel" id="tr-detail-panel" style="display:none;">
         <div class="tr-detail-title" id="tr-detail-name"></div>
         <div class="tr-detail-lbl"  id="tr-detail-lbl"></div>
+        <!-- Score Breakdown -->
+        <div class="tr-breakdown">
+          <div class="tr-breakdown-title">Score Breakdown (how we calculated this)</div>
+          <div id="tr-breakdown-body"></div>
+        </div>
         <div class="tr-detail-grid" id="tr-detail-grid"></div>
         <div style="font-size:10px;font-weight:700;color:var(--tr-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">Hot Keywords</div>
         <div class="tr-keywords" id="tr-keywords"></div>
@@ -284,7 +368,60 @@ function sortChapters(key, btn) {
   _sortKey = key;
   document.querySelectorAll('.tr-sort-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  renderChapterList();
+  const listEl  = document.getElementById('tr-chapter-list');
+  const groupEl = document.getElementById('tr-group-section');
+  if (key === 'groups') {
+    listEl.style.display  = 'none';
+    groupEl.style.display = 'block';
+    renderGroups();
+  } else {
+    listEl.style.display  = 'flex';
+    groupEl.style.display = 'none';
+    renderChapterList();
+  }
+}
+
+const GROUP_ORDER = ['Must Do','High Priority','Gaining Importance','Watch Out','Standard','Was Important','Skip for Now'];
+const GROUP_LABEL_MAP = {
+  'Must Do':           {cls:'lbl-mustdo', badge:'🔥 Must Do'},
+  'High Priority':     {cls:'lbl-highpri',badge:'⭐ High Priority'},
+  'Gaining Importance':{cls:'lbl-gaining',badge:'📈 Gaining Importance'},
+  'Watch Out':         {cls:'lbl-watch',  badge:'👀 Watch Out'},
+  'Standard':          {cls:'lbl-standard',badge:'→ Standard'},
+  'Was Important':     {cls:'lbl-was',    badge:'⚠️ Was Important'},
+  'Skip for Now':      {cls:'lbl-skip',   badge:'💀 Skip for Now'},
+};
+
+function groupKey(label) {
+  for (const k of GROUP_ORDER) { if (label && label.includes(k)) return k; }
+  return 'Standard';
+}
+
+function renderGroups() {
+  const el = document.getElementById('tr-group-section');
+  const grouped = {};
+  for (const c of _chapters) {
+    const k = groupKey(c.label || '');
+    if (!grouped[k]) grouped[k] = [];
+    grouped[k].push(c);
+  }
+  let html = '';
+  for (const key of GROUP_ORDER) {
+    const list = grouped[key];
+    if (!list || !list.length) continue;
+    const { cls, badge } = GROUP_LABEL_MAP[key];
+    html += `<div class="tr-group-block">
+      <div class="tr-group-hdr">
+        <span class="lbl-badge ${cls}">${badge}</span>
+        <span style="font-size:12px;color:var(--tr-muted);">${list.length} chapter${list.length>1?'s':''}</span>
+      </div>
+      <div class="tr-group-chips">`;
+    for (const c of list.sort((a,b)=>(b.composite_score||0)-(a.composite_score||0))) {
+      html += `<span class="tr-group-chip ${cls}" onclick="selectChapter(${JSON.stringify(c.name)});document.getElementById('sort-score').click();">${c.name} <span style="opacity:.6;font-size:10px;">${c.weightage_pct}%</span></span>`;
+    }
+    html += '</div></div>';
+  }
+  el.innerHTML = html || '<div class="tr-empty">No data</div>';
 }
 
 function switchSubject(subj, btn) {
@@ -319,6 +456,39 @@ function selectChapter(name) {
   const t = chap.trend || 'STABLE';
   const sc = chap.composite_score || 0;
   const scol = scoreColor(sc);
+
+  // Score breakdown
+  const ht = chap.high_threshold || 1;
+  const relWt = Math.min((chap.weightage_pct / ht) * 100, 100);
+  const m1 = relWt * 0.50;
+  const m2 = (chap.recency_score || 0) * 25;
+  const m3 = (chap.consistency || 0) * 20;
+  const m4 = chap.appeared_recently ? 5 : 0;
+  const total = chap.composite_score || 0;
+  const mkBar = (val, max, col) =>
+    `<div class="tr-bk-bar-bg"><div class="tr-bk-bar" style="width:${Math.round(val/max*100)}%;background:${col};"></div></div>`;
+  document.getElementById('tr-breakdown-body').innerHTML = `
+    <div class="tr-bk-row">
+      <span class="tr-bk-label">M1 Weightage (50pt)</span>${mkBar(m1,50,'#40e56c')}<span class="tr-bk-pts">${m1.toFixed(1)}</span>
+    </div>
+    <div style="font-size:10px;color:var(--tr-muted);margin:-3px 0 6px 128px;">wt ${chap.weightage_pct}% vs threshold ${ht.toFixed(1)}%</div>
+    <div class="tr-bk-row">
+      <span class="tr-bk-label">M2 Recency (25pt)</span>${mkBar(m2,25,'#60A5FA')}<span class="tr-bk-pts">${m2.toFixed(1)}</span>
+    </div>
+    <div style="font-size:10px;color:var(--tr-muted);margin:-3px 0 6px 128px;">last-4yr ${chap.last_3yr_count||0} vs prev-3yr ${chap.prev_3yr_count||0} → score ${((chap.recency_score||0)*100).toFixed(0)}%</div>
+    <div class="tr-bk-row">
+      <span class="tr-bk-label">M3 Consistency (20pt)</span>${mkBar(m3,20,'#FBBF24')}<span class="tr-bk-pts">${m3.toFixed(1)}</span>
+    </div>
+    <div style="font-size:10px;color:var(--tr-muted);margin:-3px 0 6px 128px;">${Math.round((chap.consistency||0)*22)} of 22 years had questions</div>
+    <div class="tr-bk-row">
+      <span class="tr-bk-label">M4 Recency Bonus (5pt)</span>${mkBar(m4,5,'#c0c1ff')}<span class="tr-bk-pts">${m4.toFixed(1)}</span>
+    </div>
+    <div style="font-size:10px;color:var(--tr-muted);margin:-3px 0 8px 128px;">${chap.appeared_recently?'appeared in 2024/25/26 ✓':'NOT asked in 2024/25/26'}</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--tr-border);">
+      <span style="font-size:11px;font-weight:700;color:var(--tr-muted);">M1 + M2 + M3 + M4</span>
+      <span style="font-size:16px;font-weight:800;color:${scol}">${total} / 100</span>
+    </div>
+  `;
 
   document.getElementById('tr-detail-grid').innerHTML = `
     <div class="tr-detail-item"><div class="tr-di-label">Priority Score</div>
