@@ -229,7 +229,9 @@
         <div class="tr-chart-wrap">
           <canvas id="tr-year-chart"></canvas>
           <div class="tr-placeholder" id="tr-chart-placeholder">
-            <span>📊</span>Click any chapter for deep analysis
+            <span>📊</span>
+            <span style="font-size:13px;font-weight:600;">Click any chapter on the left to see its NEET trend</span>
+            <span style="font-size:11px;">Year-wise questions, era comparison, exam insights &amp; more</span>
           </div>
         </div>
         <!-- Subtitle + insight pills -->
@@ -332,34 +334,13 @@ async function loadSubject(subj) {
     updateStats();
     renderChapterList();
 
-    // Subject-level chart
-    const yw = data.year_wise || {};
-    const labels = Object.keys(yw).sort();
-    const vals   = labels.map(y => yw[y] || 0);
-    drawYearChart(labels, vals, subj.charAt(0).toUpperCase()+subj.slice(1) + ' · All Chapters');
-    document.getElementById('tr-chart-title').textContent = subj.charAt(0).toUpperCase()+subj.slice(1)+' · All Chapters';
-    document.getElementById('tr-chart-mode-label').textContent = 'Subject overview';
-    document.getElementById('tr-heatmap-wrap').style.display = 'none';
-    document.getElementById('tr-analysis-row').style.display = 'none';
+    // Draw chapter distribution donut (always visible)
     drawSubjectDistribution(data.chapters || {});
 
-    // Subject insight strip
-    const peakY = labels[vals.indexOf(Math.max(...vals))];
-    const peakV = Math.max(...vals);
-    const latestY = labels[labels.length-1];
-    const latestV = vals[vals.length-1];
-    const prevV   = vals[vals.length-2] || 1;
-    const change  = Math.round((latestV - prevV) / prevV * 100);
-    const trend5  = vals.slice(-5).reduce((a,b)=>a+b,0);
-    document.getElementById('tr-chart-subtitle').textContent =
-      `Each bar = total NEET questions asked in ${subj} that year, across all chapters. The purple line is the 3-year moving average.`;
-    document.getElementById('tr-chart-subtitle').style.display = 'block';
-    document.getElementById('tr-insight-strip').innerHTML = [
-      `<div class="tr-is-pill"><span>🏆 Peak year</span>${peakY} · ${peakV} questions</div>`,
-      `<div class="tr-is-pill"><span>📅 ${latestY}</span>${latestV} questions (${change>=0?'+':''}${change}% vs prev)</div>`,
-      `<div class="tr-is-pill"><span>⚡ Last 5yr total</span>${trend5} questions</div>`,
-    ].join('');
-    document.getElementById('tr-insight-strip').style.display = 'flex';
+    // Auto-select the top chapter by composite score
+    const topChap = _chapters.reduce((best, c) =>
+      (c.composite_score||0) > (best.composite_score||0) ? c : best, _chapters[0]);
+    if (topChap) selectChapter(topChap.name);
   } catch(e) {
     document.getElementById('tr-chapter-list').innerHTML =
       '<div class="tr-empty">Failed to load. <a href="#" onclick="loadSubject(\''+subj+'\')">Retry</a></div>';
@@ -515,7 +496,7 @@ function selectChapter(name) {
   drawYearChart(years, years.map(y => yw[y] || 0), name);
   document.getElementById('tr-chart-title').textContent = name;
   document.getElementById('tr-chart-mode-label').textContent = `${chap.total_questions} questions · 2005–2026`;
-  document.getElementById('tr-subj-dist-wrap').style.display = 'none';
+  document.getElementById('tr-subj-dist-wrap').style.display = 'block'; // keep distribution visible
   drawHeatmap(yw);
   drawEraChart(ywNum);
   renderInsights(chap, yw);
