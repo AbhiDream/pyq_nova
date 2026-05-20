@@ -60,7 +60,21 @@
 .tr-3yr-num{font-size:10px;color:var(--tr-muted);width:18px;text-align:right;}
 /* Right panel */
 .tr-right-panel{display:flex;flex-direction:column;gap:16px;}
-.tr-chart-wrap{position:relative;height:230px;}
+.tr-chart-wrap{position:relative;height:220px;}
+.tr-analysis-row{display:grid;grid-template-columns:200px 1fr;gap:12px;margin-top:12px;}
+.tr-donut-wrap{position:relative;height:190px;}
+.tr-insights-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start;}
+.tr-insight-card{background:rgba(255,255,255,0.03);border-radius:10px;padding:9px 12px;}
+.tr-ic-label{font-size:9px;font-weight:700;color:var(--tr-muted);text-transform:uppercase;letter-spacing:.06em;}
+.tr-ic-value{font-size:15px;font-weight:800;color:var(--tr-text);margin-top:2px;}
+.tr-ic-sub{font-size:10px;color:var(--tr-muted);margin-top:1px;}
+.tr-heatmap-strip{display:grid;grid-template-columns:repeat(22,1fr);gap:3px;margin-top:10px;}
+.tr-heat-cell{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,0.05);}
+.tr-heat-cell.h1{background:rgba(64,229,108,0.25);}
+.tr-heat-cell.h2{background:rgba(64,229,108,0.55);}
+.tr-heat-cell.h3{background:rgba(64,229,108,0.80);}
+.tr-heat-cell.h4{background:#40e56c;}
+.tr-heat-cell.h0{background:rgba(248,113,113,0.20);border:1px solid rgba(248,113,113,0.3);}
 .tr-detail-panel{background:var(--tr-card);border:1px solid var(--tr-border);border-radius:18px;padding:20px;}
 .tr-detail-title{font-size:15px;font-weight:800;color:var(--tr-text);margin:0 0 4px;}
 .tr-detail-lbl{margin:0 0 14px;}
@@ -200,15 +214,41 @@
       <div class="tr-group-section" id="tr-group-section" style="display:none;"></div>
     </div>
 
-    <!-- RIGHT: Chart + Detail -->
+    <!-- RIGHT: Full Analytics Panel -->
     <div class="tr-right-panel">
       <div class="tr-panel">
-        <div class="tr-panel-title" id="tr-chart-title">Year-wise Trend</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div class="tr-panel-title" id="tr-chart-title" style="margin:0;">Year-wise Trend</div>
+          <span id="tr-chart-mode-label" style="font-size:11px;color:var(--tr-muted);"></span>
+        </div>
+        <!-- Main year chart -->
         <div class="tr-chart-wrap">
           <canvas id="tr-year-chart"></canvas>
           <div class="tr-placeholder" id="tr-chart-placeholder">
-            <span>📊</span>Click a chapter to see its year-wise trend
+            <span>📊</span>Click any chapter for deep analysis
           </div>
+        </div>
+        <!-- Year heatmap strip -->
+        <div id="tr-heatmap-wrap" style="display:none;margin-top:8px;">
+          <div style="font-size:10px;color:var(--tr-muted);font-weight:600;margin-bottom:5px;">Exam Heatmap 2005–2026 <span style="color:#f87171;">■</span> skipped year  <span style="color:#40e56c;">■</span> asked</div>
+          <div class="tr-heatmap-strip" id="tr-heatmap-strip"></div>
+          <div id="tr-heatmap-years" style="display:grid;grid-template-columns:repeat(22,1fr);gap:3px;margin-top:2px;"></div>
+        </div>
+        <!-- Era donut + insights row -->
+        <div class="tr-analysis-row" id="tr-analysis-row" style="display:none;">
+          <div>
+            <div style="font-size:10px;color:var(--tr-muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Era Distribution</div>
+            <div class="tr-donut-wrap"><canvas id="tr-era-chart"></canvas></div>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--tr-muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Exam Insights</div>
+            <div class="tr-insights-grid" id="tr-insights-grid"></div>
+          </div>
+        </div>
+        <!-- Subject distribution (shown on subject view) -->
+        <div id="tr-subj-dist-wrap" style="display:none;margin-top:12px;">
+          <div style="font-size:10px;color:var(--tr-muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">Chapter Distribution (Top 8)</div>
+          <div style="height:200px;position:relative;"><canvas id="tr-subj-dist-chart"></canvas></div>
         </div>
       </div>
       <div class="tr-detail-panel" id="tr-detail-panel" style="display:none;">
@@ -289,6 +329,11 @@ async function loadSubject(subj) {
     const yw = data.year_wise || {};
     const labels = Object.keys(yw).sort();
     drawYearChart(labels, labels.map(y => yw[y] || 0), subj.charAt(0).toUpperCase()+subj.slice(1) + ' · All Chapters');
+    document.getElementById('tr-chart-title').textContent = subj.charAt(0).toUpperCase()+subj.slice(1)+' · All Chapters';
+    document.getElementById('tr-chart-mode-label').textContent = 'Subject overview';
+    document.getElementById('tr-heatmap-wrap').style.display = 'none';
+    document.getElementById('tr-analysis-row').style.display = 'none';
+    drawSubjectDistribution(data.chapters || {});
   } catch(e) {
     document.getElementById('tr-chapter-list').innerHTML =
       '<div class="tr-empty">Failed to load. <a href="#" onclick="loadSubject(\''+subj+'\')">Retry</a></div>';
@@ -437,11 +482,17 @@ function selectChapter(name) {
   _activeChap = { name, ...chap };
   renderChapterList();
 
-  // Year chart
+  // Year chart + analytics
   const yw    = chap.year_wise || {};
   const years = Object.keys(yw).sort();
+  const ywNum = {}; years.forEach(y => ywNum[parseInt(y)] = yw[y]||0);
   drawYearChart(years, years.map(y => yw[y] || 0), name);
   document.getElementById('tr-chart-title').textContent = name;
+  document.getElementById('tr-chart-mode-label').textContent = `${chap.total_questions} questions · 2005–2026`;
+  document.getElementById('tr-subj-dist-wrap').style.display = 'none';
+  drawHeatmap(yw);
+  drawEraChart(ywNum);
+  renderInsights(chap, yw);
 
   // Detail panel
   const panel = document.getElementById('tr-detail-panel');
@@ -511,28 +562,183 @@ function selectChapter(name) {
   document.getElementById('tr-practice-link').href = '/subject/' + _currentSubject;
 }
 
-function drawYearChart(labels, data, label) {
+let _eraChart  = null;
+let _distChart = null;
+
+function drawYearChart(labels, data, chapName) {
   document.getElementById('tr-chart-placeholder').style.display = 'none';
   const ctx = document.getElementById('tr-year-chart').getContext('2d');
   if (_yearChart) _yearChart.destroy();
+
+  // Moving average trend line (window=3)
+  const trend = data.map((_, i) => {
+    const slice = data.slice(Math.max(0,i-1), i+2);
+    return Math.round(slice.reduce((a,b)=>a+b,0)/slice.length * 10) / 10;
+  });
+
   _yearChart = new Chart(ctx, {
     type: 'bar',
     data: {
       labels,
-      datasets: [{
-        label,
-        data,
-        backgroundColor: labels.map(y => parseInt(y) >= 2023 ? 'rgba(64,229,108,0.85)' : 'rgba(64,229,108,0.22)'),
-        borderRadius: 4,
-        borderSkipped: false,
-      }]
+      datasets: [
+        {
+          type: 'bar',
+          label: 'Questions',
+          data,
+          backgroundColor: labels.map(y => {
+            const yr = parseInt(y);
+            if (yr >= 2023) return 'rgba(64,229,108,0.85)';
+            if (yr >= 2018) return 'rgba(64,229,108,0.45)';
+            return 'rgba(64,229,108,0.20)';
+          }),
+          borderRadius: 4,
+          borderSkipped: false,
+          order: 2,
+        },
+        {
+          type: 'line',
+          label: 'Trend',
+          data: trend,
+          borderColor: 'rgba(192,193,255,0.8)',
+          borderWidth: 2,
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          tension: 0.4,
+          fill: false,
+          order: 1,
+        }
+      ]
     },
     options: {
       responsive: true, maintainAspectRatio: false,
-      plugins: { legend:{display:false}, tooltip:{callbacks:{label:c=>c.raw+' questions'}} },
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          display: true,
+          labels: { color: '#8b909f', font:{size:10}, boxWidth:12,
+            filter: item => item.text !== 'Questions' || true }
+        },
+        tooltip: { callbacks: {
+          label: c => c.dataset.label === 'Trend' ? `Avg trend: ${c.raw}` : `${c.raw} questions`
+        }}
+      },
       scales: {
-        x:{ticks:{color:'#8b909f',font:{size:9}},grid:{color:'rgba(255,255,255,0.04)'}},
-        y:{ticks:{color:'#8b909f',font:{size:10}},grid:{color:'rgba(255,255,255,0.06)'},beginAtZero:true}
+        x: { ticks:{color:'#8b909f',font:{size:9},maxRotation:45}, grid:{color:'rgba(255,255,255,0.04)'} },
+        y: { ticks:{color:'#8b909f',font:{size:10}}, grid:{color:'rgba(255,255,255,0.06)'}, beginAtZero:true }
+      }
+    }
+  });
+}
+
+function drawHeatmap(yearWise) {
+  const wrap = document.getElementById('tr-heatmap-wrap');
+  const strip = document.getElementById('tr-heatmap-strip');
+  const yrs   = document.getElementById('tr-heatmap-years');
+  const max   = Math.max(...Object.values(yearWise), 1);
+  wrap.style.display = 'block';
+  strip.innerHTML = Object.keys(yearWise).sort().map(y => {
+    const v = yearWise[y] || 0;
+    const cls = v === 0 ? 'h0' : v <= max*0.25 ? 'h1' : v <= max*0.5 ? 'h2' : v <= max*0.75 ? 'h3' : 'h4';
+    return `<div class="tr-heat-cell ${cls}" title="${y}: ${v} Q"></div>`;
+  }).join('');
+  yrs.innerHTML = Object.keys(yearWise).sort().map(y =>
+    `<div style="font-size:8px;color:var(--tr-muted);text-align:center;transform:rotate(-45deg);transform-origin:top center;">${y.slice(2)}</div>`
+  ).join('');
+}
+
+function drawEraChart(yearWise) {
+  const era1 = [2005,2006,2007,2008,2009,2010,2011,2012,2013,2014].reduce((s,y)=>s+(yearWise[y]||0),0);
+  const era2 = [2015,2016,2017,2018,2019,2020].reduce((s,y)=>s+(yearWise[y]||0),0);
+  const era3 = [2021,2022,2023,2024,2025,2026].reduce((s,y)=>s+(yearWise[y]||0),0);
+  document.getElementById('tr-analysis-row').style.display = 'grid';
+  const ctx = document.getElementById('tr-era-chart').getContext('2d');
+  if (_eraChart) _eraChart.destroy();
+  _eraChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['2005-2014','2015-2020','2021-2026'],
+      datasets: [{ data:[era1,era2,era3],
+        backgroundColor:['rgba(96,165,250,0.7)','rgba(251,191,36,0.7)','rgba(64,229,108,0.8)'],
+        borderColor:['#60A5FA','#FBBF24','#40e56c'], borderWidth:2, hoverOffset:6 }]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false, cutout:'62%',
+      plugins:{ legend:{ position:'bottom', labels:{color:'#8b909f',font:{size:9},boxWidth:10,padding:6} },
+        tooltip:{ callbacks:{ label: c => `${c.label}: ${c.raw} questions (${Math.round(c.raw/(era1+era2+era3)*100)}%)` } }
+      }
+    }
+  });
+}
+
+function renderInsights(chap, yearWise) {
+  const yw      = yearWise;
+  const years   = Object.keys(yw).sort();
+  const vals    = years.map(y => yw[y]||0);
+  const droughtYrs = years.filter(y => yw[y]===0).length;
+  const lastAsked  = [...years].reverse().find(y => yw[y] > 0) || '—';
+  const streak5    = [2022,2023,2024,2025,2026].filter(y => (yw[y]||0) > 0).length;
+  const streak3    = [2024,2025,2026].filter(y => (yw[y]||0) > 0).length;
+  const total_q    = chap.total_questions || 0;
+  const avg_yr     = chap.avg_per_year || 0;
+  const prediction = streak3 >= 2 ? '🔥 Very Likely' : streak5 >= 3 ? '✅ Likely' : droughtYrs > 10 ? '❌ Unlikely' : '⚠️ Moderate';
+  document.getElementById('tr-insights-grid').innerHTML = `
+    <div class="tr-insight-card">
+      <div class="tr-ic-label">Peak Year</div>
+      <div class="tr-ic-value">${chap.peak_year}</div>
+      <div class="tr-ic-sub">${chap.peak_year_count} questions</div>
+    </div>
+    <div class="tr-insight-card">
+      <div class="tr-ic-label">Last Asked</div>
+      <div class="tr-ic-value">${lastAsked}</div>
+      <div class="tr-ic-sub">most recent year</div>
+    </div>
+    <div class="tr-insight-card">
+      <div class="tr-ic-label">Hot Streak</div>
+      <div class="tr-ic-value" style="color:#40e56c">${streak5}/5</div>
+      <div class="tr-ic-sub">of last 5 years</div>
+    </div>
+    <div class="tr-insight-card">
+      <div class="tr-ic-label">Skipped Years</div>
+      <div class="tr-ic-value" style="color:${droughtYrs>8?'#f87171':'#FBBF24'}">${droughtYrs}</div>
+      <div class="tr-ic-sub">of 22 years had 0 Qs</div>
+    </div>
+    <div class="tr-insight-card">
+      <div class="tr-ic-label">Avg / Year</div>
+      <div class="tr-ic-value">${avg_yr}</div>
+      <div class="tr-ic-sub">over active span</div>
+    </div>
+    <div class="tr-insight-card" style="grid-column:1/-1;">
+      <div class="tr-ic-label">2027 Prediction</div>
+      <div class="tr-ic-value" style="font-size:13px;">${prediction}</div>
+      <div class="tr-ic-sub">based on streak & recency</div>
+    </div>
+  `;
+}
+
+function drawSubjectDistribution(chapters) {
+  document.getElementById('tr-subj-dist-wrap').style.display = 'block';
+  document.getElementById('tr-analysis-row').style.display = 'none';
+  document.getElementById('tr-heatmap-wrap').style.display = 'none';
+
+  const sorted = Object.entries(chapters)
+    .sort((a,b)=>b[1].total_questions - a[1].total_questions);
+  const top8   = sorted.slice(0,8);
+  const others = sorted.slice(8).reduce((s,[,d])=>s+d.total_questions, 0);
+  const labels = [...top8.map(([n])=>n.length>20?n.slice(0,20)+'…':n), ...(others>0?['Others']:[]) ];
+  const data   = [...top8.map(([,d])=>d.total_questions), ...(others>0?[others]:[]) ];
+  const colors = ['#40e56c','#60A5FA','#FBBF24','#c0c1ff','#FF6B35','#34D399','#f87171','#a78bfa','#8b909f'];
+
+  const ctx = document.getElementById('tr-subj-dist-chart').getContext('2d');
+  if (_distChart) _distChart.destroy();
+  _distChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: { labels, datasets:[{ data, backgroundColor:colors.slice(0,data.length),
+      borderColor:'rgba(255,255,255,0.06)', borderWidth:2, hoverOffset:8 }] },
+    options: {
+      responsive:true, maintainAspectRatio:false, cutout:'55%',
+      plugins:{
+        legend:{ position:'right', labels:{color:'#8b909f',font:{size:10},boxWidth:10,padding:8} },
+        tooltip:{ callbacks:{ label: c => `${c.label}: ${c.raw} Qs (${Math.round(c.raw/data.reduce((a,b)=>a+b,0)*100)}%)` } }
       }
     }
   });
