@@ -61,6 +61,10 @@
 /* Right panel */
 .tr-right-panel{display:flex;flex-direction:column;gap:16px;}
 .tr-chart-wrap{position:relative;height:220px;}
+.tr-chart-subtitle{font-size:11px;color:var(--tr-muted);margin:-8px 0 10px;line-height:1.5;}
+.tr-insight-strip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.tr-is-pill{background:rgba(255,255,255,0.04);border:1px solid var(--tr-border);border-radius:8px;padding:5px 11px;font-size:11px;color:var(--tr-text);white-space:nowrap;}
+.tr-is-pill span{color:var(--tr-muted);margin-right:3px;}
 .tr-analysis-row{display:grid;grid-template-columns:200px 1fr;gap:12px;margin-top:12px;}
 .tr-donut-wrap{position:relative;height:190px;}
 .tr-insights-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start;}
@@ -228,6 +232,9 @@
             <span>📊</span>Click any chapter for deep analysis
           </div>
         </div>
+        <!-- Subtitle + insight pills -->
+        <p class="tr-chart-subtitle" id="tr-chart-subtitle" style="display:none;"></p>
+        <div class="tr-insight-strip" id="tr-insight-strip" style="display:none;"></div>
         <!-- Year heatmap strip -->
         <div id="tr-heatmap-wrap" style="display:none;margin-top:8px;">
           <div style="font-size:10px;color:var(--tr-muted);font-weight:600;margin-bottom:5px;">Exam Heatmap 2005–2026 <span style="color:#f87171;">■</span> skipped year  <span style="color:#40e56c;">■</span> asked</div>
@@ -328,12 +335,31 @@ async function loadSubject(subj) {
     // Subject-level chart
     const yw = data.year_wise || {};
     const labels = Object.keys(yw).sort();
-    drawYearChart(labels, labels.map(y => yw[y] || 0), subj.charAt(0).toUpperCase()+subj.slice(1) + ' · All Chapters');
+    const vals   = labels.map(y => yw[y] || 0);
+    drawYearChart(labels, vals, subj.charAt(0).toUpperCase()+subj.slice(1) + ' · All Chapters');
     document.getElementById('tr-chart-title').textContent = subj.charAt(0).toUpperCase()+subj.slice(1)+' · All Chapters';
     document.getElementById('tr-chart-mode-label').textContent = 'Subject overview';
     document.getElementById('tr-heatmap-wrap').style.display = 'none';
     document.getElementById('tr-analysis-row').style.display = 'none';
     drawSubjectDistribution(data.chapters || {});
+
+    // Subject insight strip
+    const peakY = labels[vals.indexOf(Math.max(...vals))];
+    const peakV = Math.max(...vals);
+    const latestY = labels[labels.length-1];
+    const latestV = vals[vals.length-1];
+    const prevV   = vals[vals.length-2] || 1;
+    const change  = Math.round((latestV - prevV) / prevV * 100);
+    const trend5  = vals.slice(-5).reduce((a,b)=>a+b,0);
+    document.getElementById('tr-chart-subtitle').textContent =
+      `Each bar = total NEET questions asked in ${subj} that year, across all chapters. The purple line is the 3-year moving average.`;
+    document.getElementById('tr-chart-subtitle').style.display = 'block';
+    document.getElementById('tr-insight-strip').innerHTML = [
+      `<div class="tr-is-pill"><span>🏆 Peak year</span>${peakY} · ${peakV} questions</div>`,
+      `<div class="tr-is-pill"><span>📅 ${latestY}</span>${latestV} questions (${change>=0?'+':''}${change}% vs prev)</div>`,
+      `<div class="tr-is-pill"><span>⚡ Last 5yr total</span>${trend5} questions</div>`,
+    ].join('');
+    document.getElementById('tr-insight-strip').style.display = 'flex';
   } catch(e) {
     document.getElementById('tr-chapter-list').innerHTML =
       '<div class="tr-empty">Failed to load. <a href="#" onclick="loadSubject(\''+subj+'\')">Retry</a></div>';
@@ -493,6 +519,22 @@ function selectChapter(name) {
   drawHeatmap(yw);
   drawEraChart(ywNum);
   renderInsights(chap, yw);
+
+  // Chapter subtitle + insight pills
+  const l3 = chap.last_3yr_count || 0;
+  const p3 = chap.prev_3yr_count || 0;
+  const recPct = p3 > 0 ? Math.round((l3-p3)/p3*100) : (l3>0?100:0);
+  const streak3 = [2024,2025,2026].filter(y => (yw[String(y)]||0) > 0).length;
+  document.getElementById('tr-chart-subtitle').textContent =
+    `Each bar = how many NEET questions were asked from "${name}" in that year. Brighter green = more recent. Purple line = 3-yr average.`;
+  document.getElementById('tr-chart-subtitle').style.display = 'block';
+  document.getElementById('tr-insight-strip').innerHTML = [
+    `<div class="tr-is-pill"><span>📅 Last 4yr</span>${l3} questions</div>`,
+    `<div class="tr-is-pill"><span>vs Prev 3yr</span>${p3} questions (${recPct>=0?'+':''}${recPct}%)</div>`,
+    `<div class="tr-is-pill"><span>🔥 Recent streak</span>${streak3}/3 years (2024-26)</div>`,
+    `<div class="tr-is-pill"><span>🏆 Peak</span>${chap.peak_year} · ${chap.peak_year_count} Qs</div>`,
+  ].join('');
+  document.getElementById('tr-insight-strip').style.display = 'flex';
 
   // Detail panel
   const panel = document.getElementById('tr-detail-panel');
