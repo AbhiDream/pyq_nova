@@ -376,28 +376,25 @@ function renderChapterList() {
     const scol   = scoreColor(score);
     const lclass = labelClass(c.label || '');
     const isAct  = _activeChap && _activeChap.name === c.name;
-
     const l3 = c.last_3yr_count || 0;
     const p3 = c.prev_3yr_count || 0;
     const tot3 = l3 + p3;
     const l3pct = tot3 > 0 ? Math.round(l3/max3yr*100) : 0;
     const p3pct = tot3 > 0 ? Math.round(p3/max3yr*100) : 0;
-
+    // Use data-chap-name — NO inline onclick (avoids quote-escaping bugs)
     return `
-    <div class="tr-chap-item${isAct?' active':''}" data-chap-name="${c.name.replace(/"/g,'&quot;')}" onclick="selectChapter(${JSON.stringify(c.name)})">
+    <div class="tr-chap-item${isAct?' active':''}" data-chap-name="${c.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">
       <div class="tr-chap-row1">
         <span class="tr-chap-name">${c.name}</span>
         <span class="tr-chap-count">${c.total_questions} Qs</span>
       </div>
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-        <span class="lbl-badge ${lclass}">${c.label || '→ Standard'}</span>
+        <span class="lbl-badge ${lclass}">${c.label || '\u2192 Standard'}</span>
         <span style="font-size:10px;color:var(--tr-muted);">${c.weightage_pct}%</span>
       </div>
       <div class="tr-score-wrap">
         <span style="font-size:10px;color:var(--tr-muted);font-weight:600;width:38px;">Score</span>
-        <div class="tr-score-bar-bg">
-          <div class="tr-score-bar" style="width:${score}%;background:${scol};"></div>
-        </div>
+        <div class="tr-score-bar-bg"><div class="tr-score-bar" style="width:${score}%;background:${scol};"></div></div>
         <span class="tr-score-val">${score}</span>
       </div>
       <div class="tr-3yr-row" style="margin-bottom:3px;">
@@ -412,6 +409,13 @@ function renderChapterList() {
       </div>
     </div>`;
   }).join('');
+
+  // ── Event delegation: ONE listener on the container ──
+  el.onclick = null;
+  el.addEventListener('click', function handler(e) {
+    const item = e.target.closest('.tr-chap-item');
+    if (item && item.dataset.chapName) selectChapter(item.dataset.chapName);
+  }, { once: false });
 }
 
 function filterChapters() { renderChapterList(); }
