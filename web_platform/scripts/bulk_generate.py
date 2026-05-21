@@ -1,5 +1,5 @@
 """
-bulk_generate.py — PYQNova AI Question Bank Generator
+bulk_generate.py -- PYQNova AI Question Bank Generator
 Generates NEET-style MCQs using Gemini 1.5 Pro and stores them in PostgreSQL.
 Resumable: skips chapters already marked complete.
 Usage:
@@ -11,11 +11,22 @@ Usage:
 
 import os, sys, json, time, re, argparse, logging
 import psycopg2, psycopg2.extras
-import google.generativeai as genai
 from datetime import datetime
 from dotenv import load_dotenv
 
+# Force UTF-8 output on Windows
+if sys.stdout.encoding != 'utf-8':
+    sys.stdout.reconfigure(encoding='utf-8')
+
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', '.env'))
+
+try:
+    from google import genai as genai_new
+    from google.genai import types as genai_types
+    USE_NEW_SDK = True
+except ImportError:
+    import google.generativeai as genai_old
+    USE_NEW_SDK = False
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s | %(message)s")
 logger = logging.getLogger("bulk_gen")
@@ -32,12 +43,12 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 TARGET_COUNTS = {
     "🔥 Must Do":               {"total": 150, "high_prob": 50, "concept": 60, "advanced": 40},
     "⭐ High Priority":         {"total": 100, "high_prob": 35, "concept": 40, "advanced": 25},
-    "📊 Medium-High Weightage": {"total": 75,  "high_prob": 25, "concept": 30, "advanced": 20},
-    "📈 Gaining Importance":    {"total": 75,  "high_prob": 25, "concept": 30, "advanced": 20},
+    "[STAT] Medium-High Weightage": {"total": 75,  "high_prob": 25, "concept": 30, "advanced": 20},
+    "[PROG] Gaining Importance":    {"total": 75,  "high_prob": 25, "concept": 30, "advanced": 20},
     "-> Standard":              {"total": 60,  "high_prob": 20, "concept": 25, "advanced": 15},
     "→ Standard":               {"total": 60,  "high_prob": 20, "concept": 25, "advanced": 15},
     "👀 Watch Out":             {"total": 50,  "high_prob": 20, "concept": 20, "advanced": 10},
-    "⚠️ Was Important":        {"total": 50,  "high_prob": 15, "concept": 25, "advanced": 10},
+    "[WARN]️ Was Important":        {"total": 50,  "high_prob": 15, "concept": 25, "advanced": 10},
     "💀 Skip for Now":          {"total": 30,  "high_prob": 10, "concept": 15, "advanced": 5},
     "DEFAULT":                  {"total": 60,  "high_prob": 20, "concept": 25, "advanced": 15},
 }
@@ -64,9 +75,9 @@ Only for students aiming for 360/360.
 
 PRIORITY_ORDER = {
     "🔥 Must Do": 0, "⭐ High Priority": 1,
-    "📊 Medium-High Weightage": 2, "📈 Gaining Importance": 2,
+    "[STAT] Medium-High Weightage": 2, "[PROG] Gaining Importance": 2,
     "→ Standard": 3, "-> Standard": 3,
-    "👀 Watch Out": 4, "⚠️ Was Important": 5, "💀 Skip for Now": 6,
+    "👀 Watch Out": 4, "[WARN]️ Was Important": 5, "💀 Skip for Now": 6,
 }
 
 # ─── Database Setup ─────────────────────────────────────────────────────────────
@@ -218,15 +229,27 @@ Generate exactly {count} questions. Return ONLY the JSON. No text before or afte
 def call_gemini(prompt, model, retries=3):
     for attempt in range(retries):
         try:
-            response = model.generate_content(
-                prompt,
-                generation_config={
-                    "temperature": 0.75,
-                    "top_p": 0.92,
-                    "max_output_tokens": 8192,
-                }
-            )
-            return response.text
+            if USE_NEW_SDK:
+                response = model.models.generate_content(
+                    model="gemini-1.5-pro",
+                    contents=prompt,
+                    config=genai_types.GenerateContentConfig(
+                        temperature=0.75,
+                        top_p=0.92,
+                        max_output_tokens=8192,
+                    )
+                )
+                return response.text
+            else:
+                response = model.generate_content(
+                    prompt,
+                    generation_config={
+                        "temperature": 0.75,
+                        "top_p": 0.92,
+                        "max_output_tokens": 8192,
+                    }
+                )
+                return response.text
         except Exception as e:
             if attempt < retries - 1:
                 wait = (attempt + 1) * 15
@@ -361,7 +384,7 @@ def generate_chapter(conn, model, subject, chapter, chapter_data, batch_id, forc
             )
             row = cur.fetchone()
             if row and row[0]:
-                print(f"  ✅ Already complete — skipping")
+                print(f"  [OK] Already complete -- skipping")
                 return
 
     label = chapter_data.get("label", "DEFAULT")
@@ -376,7 +399,7 @@ def generate_chapter(conn, model, subject, chapter, chapter_data, batch_id, forc
 
     bucket_counts = {}
     for bucket_type, count in buckets:
-        print(f"  🔄 {bucket_type} — generating {count} questions...")
+        print(f"  [...] {bucket_type} -- generating {count} questions...")
         try:
             prompt = build_prompt(subject, chapter, chapter_data, bucket_type, count, examples)
             raw = call_gemini(prompt, model)
@@ -385,19 +408,19 @@ def generate_chapter(conn, model, subject, chapter, chapter_data, batch_id, forc
                 save_questions(conn, questions)
                 bucket_counts[bucket_type] = len(questions)
                 img_count = sum(1 for q in questions if q["requires_image"])
-                print(f"  ✅ Saved {len(questions)}/{count}  (needs image: {img_count})")
+                print(f"  [OK] Saved {len(questions)}/{count}  (needs image: {img_count})")
             else:
-                print(f"  ❌ Parse failed for {bucket_type}")
+                print(f"  [ERR] Parse failed for {bucket_type}")
                 bucket_counts[bucket_type] = 0
         except Exception as e:
-            print(f"  ❌ Error in {bucket_type}: {e}")
+            print(f"  [ERR] Error in {bucket_type}: {e}")
             bucket_counts[bucket_type] = 0
 
         time.sleep(4)  # Rate limit
 
     update_coverage(conn, subject, chapter, chapter_data, targets, bucket_counts)
     total = sum(bucket_counts.values())
-    print(f"  📊 Chapter total: {total} questions | HP:{bucket_counts.get('high_probability',0)} CB:{bucket_counts.get('concept_builder',0)} ADV:{bucket_counts.get('advanced',0)}")
+    print(f"  [STAT] Chapter total: {total} questions | HP:{bucket_counts.get('high_probability',0)} CB:{bucket_counts.get('concept_builder',0)} ADV:{bucket_counts.get('advanced',0)}")
 
 
 # ─── Main ────────────────────────────────────────────────────────────────────────
@@ -409,16 +432,20 @@ def main():
     parser.add_argument("--subject", type=str, default=None, help="Only one subject (physics/chemistry/biology)")
     args = parser.parse_args()
 
-    print("🚀 PYQNova AI Question Bank Generator")
+    print("[*] PYQNova AI Question Bank Generator")
     print("=" * 55)
 
     if not GEMINI_API_KEY:
-        print("❌ GEMINI_API_KEY not set in .env — aborting.")
+        print("[ERROR] GEMINI_API_KEY not set in .env -- aborting.")
         sys.exit(1)
 
-    genai.configure(api_key=GEMINI_API_KEY)
-    model = genai.GenerativeModel("gemini-1.5-pro")
-    print("✅ Gemini 1.5 Pro initialized")
+    if USE_NEW_SDK:
+        model = genai_new.Client(api_key=GEMINI_API_KEY)
+        print("[OK] Gemini 1.5 Pro initialized (new SDK)")
+    else:
+        genai_old.configure(api_key=GEMINI_API_KEY)
+        model = genai_old.GenerativeModel("gemini-1.5-pro")
+        print("[OK] Gemini 1.5 Pro initialized (legacy SDK)")
 
     conn = psycopg2.connect(**DB_PARAMS)
     create_tables(conn)
@@ -451,19 +478,19 @@ def main():
 
     if args.test:
         all_chapters = all_chapters[:1]
-        print(f"🧪 TEST MODE — running 1 chapter only")
+        print(f"[TEST] TEST MODE -- running 1 chapter only")
 
     batch_id = datetime.now().strftime("%Y%m%d_%H%M")
     total = len(all_chapters)
-    print(f"📊 Chapters to process: {total}")
-    print(f"🏷️  Batch: {batch_id}\n")
+    print(f"[STAT] Chapters to process: {total}")
+    print(f"[TAG]️  Batch: {batch_id}\n")
 
     for idx, ch in enumerate(all_chapters, 1):
         print(f"\n[{idx}/{total}] {ch['subject'].upper()} → {ch['chapter']} ({ch['label']})")
         try:
             generate_chapter(conn, model, ch["subject"], ch["chapter"], ch["data"], batch_id, force=args.force)
         except Exception as e:
-            print(f"  ❌ FATAL ERROR: {e} — skipping chapter")
+            print(f"  [ERR] FATAL ERROR: {e} -- skipping chapter")
             continue
 
         # Progress summary every 10 chapters
@@ -474,13 +501,13 @@ def main():
                     FROM ai_chapter_coverage WHERE is_complete = TRUE
                     GROUP BY subject
                 """)
-                print(f"\n📈 PROGRESS:")
+                print(f"\n[PROG] PROGRESS:")
                 for r in cur.fetchall():
                     print(f"   {r[0]}: {r[1]} chapters done, {r[2]} questions")
 
     # Final summary
     print("\n" + "=" * 55)
-    print("✅ GENERATION COMPLETE!")
+    print("[OK] GENERATION COMPLETE!")
     with conn.cursor() as cur:
         cur.execute("""
             SELECT subject,
