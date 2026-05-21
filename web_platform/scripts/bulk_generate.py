@@ -191,6 +191,10 @@ STRICT REQUIREMENTS:
 4. Correct answer must be scientifically accurate and indisputable.
 5. Solutions must be step-by-step and provide rich explanations referencing NCERT conventions.
 6. Use correct LaTeX syntax for mathematical/scientific expressions. Example: $E = mc^2$.
+7. For Physics/Chemistry: Maintain a solid mix of conceptual theory questions and numerical problems in appropriate proportions for the bucket type.
+8. For Biology: Questions should be heavily fact-oriented and text-book specific — directly traceable to NCERT lines, diagrams descriptions, or examples.
+9. Avoid questions requiring external diagrams unless you set requires_image to true with a detailed image_description.
+10. CRITICAL JSON RULE: You MUST escape all inner double quotes using backslash (\\") and all LaTeX backslashes using double backslash (\\\\) inside your JSON string values. Never break the JSON structure. The entire response must be parseable by Python's json.loads() without any modification.
 
 IMAGE SEGREGATION PROTOCOL:
 - If a question inherently becomes much better or more realistic with a diagram, circuit, or biological structure:
@@ -231,12 +235,12 @@ def call_gemini(prompt, model, retries=3):
         try:
             if USE_NEW_SDK:
                 response = model.models.generate_content(
-                    model="gemini-1.5-pro",
+                    model="gemini-1.5-flash",
                     contents=prompt,
                     config=genai_types.GenerateContentConfig(
                         temperature=0.75,
                         top_p=0.92,
-                        max_output_tokens=8192,
+                        max_output_tokens=65536,
                     )
                 )
                 return response.text
@@ -246,7 +250,7 @@ def call_gemini(prompt, model, retries=3):
                     generation_config={
                         "temperature": 0.75,
                         "top_p": 0.92,
-                        "max_output_tokens": 8192,
+                        "max_output_tokens": 65536,
                     }
                 )
                 return response.text
@@ -259,23 +263,109 @@ def call_gemini(prompt, model, retries=3):
                 raise
 
 
+def fix_latex_escaping(text):
+    """Fix unescaped LaTeX backslashes inside JSON string values.
+    Handles \\uparrow, \\downarrow, \\frac, \\alpha etc.
+    """
+    result = []
+    in_string = False
+    i = 0
+    while i < len(text):
+        c = text[i]
+        if c == '"' and (i == 0 or text[i-1] != '\\'):
+            in_string = not in_string
+            result.append(c)
+        elif in_string and c == '\\':
+            next_c = text[i+1] if i + 1 < len(text) else ''
+            if next_c in ('"', '\\', '/', 'n', 'r', 't', 'b', 'f'):
+                # Standard JSON escape — keep
+                result.append(c)
+            elif next_c == 'u':
+                # Only valid \uXXXX if followed by 4 hex digits
+                hex_seq = text[i+2:i+6] if i + 6 <= len(text) else ''
+                if len(hex_seq) == 4 and all(h in '0123456789abcdefABCDEF' for h in hex_seq):
+                    result.append(c)  # valid unicode escape
+                else:
+                    result.append('\\\\')  # LaTeX \uparrow etc
+            else:
+                # LaTeX: \frac, \alpha, \downarrow, \text etc
+                result.append('\\\\')
+        else:
+            result.append(c)
+        i += 1
+    return ''.join(result)
+
+
+def extract_question_objects(text):
+    """Last-resort: extract individual question JSON objects via regex."""
+    pattern = r'\{[^{}]*"question_text"[^{}]*"options"[^{}]*"correct_answer"[^{}]*\}'
+    matches = re.findall(pattern, text, re.DOTALL)
+    questions = []
+    for m in matches:
+        try:
+            q = json.loads(m)
+            questions.append(q)
+        except Exception:
+            try:
+                q = json.loads(fix_latex_escaping(m))
+                questions.append(q)
+            except Exception:
+                pass
+    return questions
+
+
 def parse_questions(raw_text, subject, chapter, bucket, batch_id):
     try:
-        # Strip markdown fences if present
+        # Strategy 1: Strip markdown fences
         clean = re.sub(r'```json\s*', '', raw_text)
         clean = re.sub(r'```\s*', '', clean).strip()
 
-        # Try direct parse
+        data = None
+
+        # Strategy 2: Direct JSON parse
         try:
             data = json.loads(clean)
         except json.JSONDecodeError:
-            match = re.search(r'\{[\s\S]*\}', clean)
-            if not match:
-                logger.error("No JSON found in response")
-                return []
-            data = json.loads(match.group())
+            pass
 
-        raw_qs = data.get("questions", [])
+        # Strategy 3: Fix LaTeX escaping then parse
+        if data is None:
+            try:
+                data = json.loads(fix_latex_escaping(clean))
+            except json.JSONDecodeError:
+                pass
+
+        # Strategy 4: Extract outermost {...} block then fix + parse
+        if data is None:
+            match = re.search(r'\{[\s\S]*\}', clean)
+            if match:
+                block = match.group()
+                try:
+                    data = json.loads(block)
+                except json.JSONDecodeError:
+                    try:
+                        data = json.loads(fix_latex_escaping(block))
+                    except json.JSONDecodeError:
+                        pass
+
+        # Strategy 5: Extract individual question objects (last resort)
+        if data is None:
+            raw_qs = extract_question_objects(clean)
+            logger.warning(f"  [WARN] Full JSON failed — recovered {len(raw_qs)} question(s) via object extraction")
+        else:
+            raw_qs = data.get("questions", [])
+
+        if not raw_qs:
+            # Dump raw response for debugging
+            dump_path = f"parse_fail_{subject}_{bucket}.txt"
+            try:
+                with open(dump_path, 'w', encoding='utf-8') as f:
+                    f.write(raw_text)  # full response
+                logger.error(f"  [ERR] All parse strategies failed. Raw response dumped to: {dump_path}")
+            except Exception:
+                logger.error(f"  [ERR] All parse strategies failed. First 300 chars: {repr(raw_text[:300])}")
+            return []
+
         valid = []
         for q in raw_qs:
             # Required fields
@@ -398,23 +488,39 @@ def generate_chapter(conn, model, subject, chapter, chapter_data, batch_id, forc
     ]
 
     bucket_counts = {}
+    BATCH_SIZE = 10  # Max questions per API call to avoid truncation
     for bucket_type, count in buckets:
-        print(f"  [...] {bucket_type} -- generating {count} questions...")
+        print(f"  [...] {bucket_type} -- generating {count} questions in batches of {BATCH_SIZE}...")
+        all_questions = []
+        remaining = count
+        batch_num = 0
         try:
-            prompt = build_prompt(subject, chapter, chapter_data, bucket_type, count, examples)
-            raw = call_gemini(prompt, model)
-            questions = parse_questions(raw, subject, chapter, bucket_type, batch_id)
-            if questions:
-                save_questions(conn, questions)
-                bucket_counts[bucket_type] = len(questions)
-                img_count = sum(1 for q in questions if q["requires_image"])
-                print(f"  [OK] Saved {len(questions)}/{count}  (needs image: {img_count})")
+            while remaining > 0:
+                batch_count = min(BATCH_SIZE, remaining)
+                batch_num += 1
+                print(f"      Batch {batch_num}: requesting {batch_count} questions...")
+                prompt = build_prompt(subject, chapter, chapter_data, bucket_type, batch_count, examples)
+                raw = call_gemini(prompt, model)
+                questions = parse_questions(raw, subject, chapter, bucket_type, batch_id)
+                if questions:
+                    all_questions.extend(questions)
+                    remaining -= len(questions)
+                    print(f"      Batch {batch_num}: got {len(questions)} questions ({len(all_questions)}/{count} total)")
+                else:
+                    print(f"      Batch {batch_num}: parse failed — skipping batch")
+                    remaining -= batch_count  # avoid infinite loop
+                time.sleep(3)
+            if all_questions:
+                save_questions(conn, all_questions)
+                bucket_counts[bucket_type] = len(all_questions)
+                img_count = sum(1 for q in all_questions if q["requires_image"])
+                print(f"  [OK] Saved {len(all_questions)}/{count} (needs image: {img_count})")
             else:
-                print(f"  [ERR] Parse failed for {bucket_type}")
+                print(f"  [ERR] Parse failed for all batches in {bucket_type}")
                 bucket_counts[bucket_type] = 0
         except Exception as e:
             print(f"  [ERR] Error in {bucket_type}: {e}")
-            bucket_counts[bucket_type] = 0
+            bucket_counts[bucket_type] = len(all_questions)  # save whatever we got
 
         time.sleep(4)  # Rate limit
 
@@ -444,7 +550,7 @@ def main():
         print("[OK] Gemini 1.5 Pro initialized (new SDK)")
     else:
         genai_old.configure(api_key=GEMINI_API_KEY)
-        model = genai_old.GenerativeModel("gemini-1.5-pro")
+        model = genai_old.GenerativeModel("gemini-1.5-flash")
         print("[OK] Gemini 1.5 Pro initialized (legacy SDK)")
 
     conn = psycopg2.connect(**DB_PARAMS)
