@@ -384,7 +384,7 @@ function renderChapterList() {
     const p3pct = tot3 > 0 ? Math.round(p3/max3yr*100) : 0;
 
     return `
-    <div class="tr-chap-item${isAct?' active':''}" onclick="selectChapter(${JSON.stringify(c.name)})">
+    <div class="tr-chap-item${isAct?' active':''}" data-chap-name="${c.name.replace(/"/g,'&quot;')}" onclick="selectChapter(${JSON.stringify(c.name)})">
       <div class="tr-chap-row1">
         <span class="tr-chap-name">${c.name}</span>
         <span class="tr-chap-count">${c.total_questions} Qs</span>
@@ -487,7 +487,14 @@ function selectChapter(name) {
   const chap = _subjectData.chapters[name];
   if (!chap) return;
   _activeChap = { name, ...chap };
-  renderChapterList();
+
+  // Highlight active chapter without full re-render
+  document.querySelectorAll('.tr-chap-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.chapName === name);
+  });
+  // Scroll selected item into view
+  const activeEl = document.querySelector('.tr-chap-item.active');
+  if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 
   // Year chart + analytics
   const yw    = chap.year_wise || {};
