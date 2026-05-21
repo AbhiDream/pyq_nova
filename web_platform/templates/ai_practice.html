@@ -1,0 +1,374 @@
+{% extends "base.html" %}
+{% block title %}AI Practice Bank{% endblock %}
+{% block page_id %}ai_practice{% endblock %}
+
+{% block head %}
+<style>
+:root{--ai-teal:#40e56c;--ai-blue:#60A5FA;--ai-amber:#FBBF24;--ai-red:#f87171;--ai-violet:#c0c1ff;}
+.ai-shell{display:grid;grid-template-columns:1fr 1fr;gap:0;height:calc(100vh - 40px);overflow:hidden;}
+.ai-left{overflow-y:auto;padding:24px;border-right:1px solid var(--border);}
+.ai-right{overflow-y:auto;padding:24px;background:var(--bg);}
+.ai-header{margin-bottom:20px;}
+.ai-header h1{font-size:22px;font-weight:800;color:var(--text);margin:0;}
+.ai-header p{font-size:12px;color:var(--muted);margin:4px 0 0;}
+.ai-stats-row{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;}
+.ai-stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;flex:1;min-width:100px;}
+.ai-stat-val{font-size:20px;font-weight:800;color:var(--ai-teal);}
+.ai-stat-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+.ai-tabs{display:flex;gap:8px;margin-bottom:16px;}
+.ai-tab{padding:8px 20px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
+.ai-tab.active{background:var(--ai-teal);color:#000;border-color:var(--ai-teal);}
+.ch-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;transition:border-color .2s;}
+.ch-card:hover,.ch-card.active{border-color:var(--ai-teal);}
+.ch-card.active{background:rgba(64,229,108,0.05);}
+.ch-name{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.ch-meta{font-size:11px;color:var(--muted);margin-bottom:10px;}
+.ch-buckets{display:flex;gap:6px;margin-bottom:10px;}
+.bkt-btn{flex:1;padding:6px 4px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,0.03);font-size:11px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s;}
+.bkt-btn:hover{border-color:var(--ai-teal);color:var(--ai-teal);}
+.bkt-btn.hp{color:var(--ai-teal);}
+.bkt-btn.cb{color:var(--ai-blue);}
+.bkt-btn.adv{color:var(--ai-red);}
+.bkt-all{width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:12px;cursor:pointer;transition:all .2s;}
+.bkt-all:hover{border-color:var(--ai-teal);color:var(--ai-teal);}
+.lbl-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;display:inline-block;margin-bottom:6px;}
+.lbl-mustdo{background:rgba(64,229,108,.15);color:var(--ai-teal);}
+.lbl-highpri{background:rgba(96,165,250,.15);color:var(--ai-blue);}
+.lbl-medium{background:rgba(251,191,36,.15);color:var(--ai-amber);}
+.lbl-standard{background:rgba(139,144,159,.15);color:var(--muted);}
+.lbl-skip{background:rgba(248,113,113,.15);color:var(--ai-red);}
+.not-ready{font-size:10px;color:var(--muted);font-style:italic;}
+/* Practice panel */
+.practice-header{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.diff-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.diff-easy{background:rgba(64,229,108,.15);color:var(--ai-teal);}
+.diff-medium{background:rgba(251,191,36,.15);color:var(--ai-amber);}
+.diff-hard{background:rgba(248,113,113,.15);color:var(--ai-red);}
+.ai-badge{background:rgba(192,193,255,.15);color:var(--ai-violet);font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.q-concept{font-size:11px;color:var(--muted);margin-bottom:12px;}
+.q-text{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:16px;}
+.option-btn{display:block;width:100%;text-align:left;padding:12px 16px;margin-bottom:8px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.02);color:var(--text);font-size:13px;cursor:pointer;transition:all .2s;}
+.option-btn:hover:not([disabled]){border-color:var(--ai-teal);}
+.option-btn.selected{border-color:var(--ai-teal);background:rgba(64,229,108,.08);}
+.option-btn.correct{border-color:var(--ai-teal)!important;background:rgba(64,229,108,.15)!important;color:var(--ai-teal);}
+.option-btn.wrong{border-color:var(--ai-red)!important;background:rgba(248,113,113,.1)!important;color:var(--ai-red);}
+.option-btn.dimmed{opacity:.4;}
+.check-btn{width:100%;padding:12px;border-radius:10px;border:none;background:var(--ai-teal);color:#000;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px;transition:opacity .2s;}
+.check-btn:hover{opacity:.85;}
+.solution-panel{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:12px;display:none;}
+.solution-panel.show{display:block;}
+.solution-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;}
+.solution-text{font-size:13px;color:var(--text);line-height:1.7;}
+.nav-row{display:flex;align-items:center;justify-content:space-between;margin-top:16px;}
+.nav-btn{padding:8px 20px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:13px;cursor:pointer;transition:all .2s;}
+.nav-btn:hover{border-color:var(--ai-teal);}
+.q-progress{font-size:12px;color:var(--muted);}
+.pills{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px;}
+.pill{width:24px;height:24px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,.03);font-size:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);}
+.pill.current{border-color:var(--ai-teal);color:var(--ai-teal);}
+.pill.answered{background:rgba(64,229,108,.15);border-color:var(--ai-teal);color:var(--ai-teal);}
+.pill.wrong-ans{background:rgba(248,113,113,.15);border-color:var(--ai-red);color:var(--ai-red);}
+.completion-panel{text-align:center;padding:32px 24px;}
+.completion-panel h2{font-size:24px;font-weight:800;color:var(--text);margin-bottom:8px;}
+.score-big{font-size:48px;font-weight:800;color:var(--ai-teal);margin:16px 0;}
+.score-bar-bg{height:8px;background:rgba(255,255,255,.06);border-radius:4px;margin:16px 0;}
+.score-bar-fill{height:100%;border-radius:4px;background:var(--ai-teal);transition:width .6s;}
+.diff-breakdown{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:16px 0;}
+.diff-item{background:var(--surface);border-radius:10px;padding:10px;}
+.diff-item-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;}
+.diff-item-val{font-size:16px;font-weight:700;color:var(--text);}
+.completion-btns{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap;}
+.comp-btn{padding:10px 24px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
+.comp-btn:hover,.comp-btn.primary{border-color:var(--ai-teal);color:var(--ai-teal);}
+.placeholder-msg{display:flex;flex-direction:column;align-items:center;justify-content:center;height:60vh;color:var(--muted);text-align:center;gap:12px;}
+.placeholder-msg span{font-size:40px;}
+.img-notice{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);border-radius:8px;padding:8px 12px;font-size:11px;color:var(--ai-amber);margin-bottom:12px;}
+@media(max-width:900px){.ai-shell{grid-template-columns:1fr;}.ai-right{border-top:1px solid var(--border);}}
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="padding:20px 28px 8px;">
+  <div class="ai-header">
+    <h1>✨ AI Practice Bank</h1>
+    <p>Chapter-wise AI-generated NEET questions · 3 difficulty buckets · Instantly available</p>
+  </div>
+  <div class="ai-stats-row">
+    <div class="ai-stat"><div class="ai-stat-val" id="s-total">—</div><div class="ai-stat-lbl">Total Questions</div></div>
+    <div class="ai-stat"><div class="ai-stat-val" id="s-chapters">—</div><div class="ai-stat-lbl">Chapters Ready</div></div>
+    <div class="ai-stat"><div class="ai-stat-val" id="s-hp">—</div><div class="ai-stat-lbl">High Prob Qs</div></div>
+    <div class="ai-stat"><div class="ai-stat-val" id="s-adv">—</div><div class="ai-stat-lbl">Advanced Qs</div></div>
+  </div>
+  <div class="ai-tabs">
+    <button class="ai-tab active" onclick="AIBank.switchSubject('biology',this)">🌿 Biology</button>
+    <button class="ai-tab" onclick="AIBank.switchSubject('physics',this)">⚛️ Physics</button>
+    <button class="ai-tab" onclick="AIBank.switchSubject('chemistry',this)">🧪 Chemistry</button>
+  </div>
+</div>
+
+<div class="ai-shell">
+  <!-- LEFT: Chapter list -->
+  <div class="ai-left" id="ai-chapter-list">
+    <div class="placeholder-msg"><span>📚</span><p>Loading chapters...</p></div>
+  </div>
+  <!-- RIGHT: Practice panel -->
+  <div class="ai-right" id="ai-practice-panel">
+    <div class="placeholder-msg">
+      <span>🎯</span>
+      <p style="font-size:15px;font-weight:600;color:var(--text);">Select a chapter and bucket to start</p>
+      <p style="font-size:12px;">Choose 🎯 High Probability for exam focus, 📚 Concepts for foundation, 🧠 Advanced for challenge</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const AIBank = {
+  subject:'biology', chapters:[], activeChapter:null, activeBucket:'all',
+  questions:[], currentIdx:0, answered:false, selected:null,
+  answerMap:{}, // idx -> {selected, correct}
+  scores:{correct:0,total:0,easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}},
+
+  async init(){
+    await this.loadStats();
+    await this.loadChapters('biology');
+  },
+
+  async loadStats(){
+    try{
+      const d=await fetch('/api/ai/stats').then(r=>r.json());
+      document.getElementById('s-total').textContent=(d.total_questions||0).toLocaleString();
+      document.getElementById('s-chapters').textContent=d.chapters_complete||0;
+      document.getElementById('s-hp').textContent=(d.by_bucket?.high_probability||0).toLocaleString();
+      document.getElementById('s-adv').textContent=(d.by_bucket?.advanced||0).toLocaleString();
+    }catch(e){}
+  },
+
+  async loadChapters(subj){
+    this.subject=subj;
+    const el=document.getElementById('ai-chapter-list');
+    el.innerHTML='<div class="placeholder-msg"><span>⏳</span><p>Loading...</p></div>';
+    try{
+      const d=await fetch(`/api/ai/chapters/${subj}`).then(r=>r.json());
+      this.chapters=d.chapters||[];
+      this.renderChapters();
+    }catch(e){
+      el.innerHTML='<div class="placeholder-msg"><span>❌</span><p>Failed to load chapters</p></div>';
+    }
+  },
+
+  switchSubject(subj,btn){
+    document.querySelectorAll('.ai-tab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    this.activeChapter=null;
+    this.loadChapters(subj);
+  },
+
+  labelClass(lbl){
+    if(!lbl) return 'lbl-standard';
+    if(lbl.includes('Must')) return 'lbl-mustdo';
+    if(lbl.includes('High')) return 'lbl-highpri';
+    if(lbl.includes('Medium')||lbl.includes('Gaining')) return 'lbl-medium';
+    if(lbl.includes('Skip')) return 'lbl-skip';
+    return 'lbl-standard';
+  },
+
+  renderChapters(){
+    const el=document.getElementById('ai-chapter-list');
+    if(!this.chapters.length){el.innerHTML='<div class="placeholder-msg"><span>📭</span><p>No chapters found</p></div>';return;}
+    el.innerHTML=this.chapters.map((c,i)=>`
+      <div class="ch-card${this.activeChapter===c.name?' active':''}" data-ch="${c.name.replace(/"/g,'&quot;')}" data-idx="${i}">
+        <span class="lbl-badge ${this.labelClass(c.label)}">${c.label||'Standard'}</span>
+        <div class="ch-name">${c.name}</div>
+        <div class="ch-meta">${c.weightage_pct}% weightage · ${c.pyq_count} PYQs · ${c.ai_count} AI Qs</div>
+        ${c.is_ready?`
+        <div class="ch-buckets">
+          <div class="bkt-btn hp" data-ch="${c.name.replace(/"/g,'&quot;')}" data-bkt="high_probability">🎯 HP<br>${c.bucket_counts.high_probability}</div>
+          <div class="bkt-btn cb" data-ch="${c.name.replace(/"/g,'&quot;')}" data-bkt="concept_builder">📚 CB<br>${c.bucket_counts.concept_builder}</div>
+          <div class="bkt-btn adv" data-ch="${c.name.replace(/"/g,'&quot;')}" data-bkt="advanced">🧠 Adv<br>${c.bucket_counts.advanced}</div>
+        </div>
+        <div class="bkt-all" data-ch="${c.name.replace(/"/g,'&quot;')}" data-bkt="all">▶ Practice All (${c.ai_count} Qs)</div>
+        `:`<div class="not-ready">⏳ Questions not generated yet</div>`}
+      </div>`).join('');
+
+    // Event delegation
+    el.onclick=null;
+    el.addEventListener('click',e=>{
+      const bktEl=e.target.closest('[data-bkt]');
+      if(bktEl){this.openBucket(bktEl.dataset.ch,bktEl.dataset.bkt);return;}
+    });
+  },
+
+  async openBucket(chapter,bucket){
+    this.activeChapter=chapter; this.activeBucket=bucket;
+    this.currentIdx=0; this.answered=false; this.selected=null;
+    this.answerMap={}; this.resetScores();
+    // Highlight active card
+    document.querySelectorAll('.ch-card').forEach(c=>c.classList.toggle('active',c.dataset.ch===chapter));
+    const panel=document.getElementById('ai-practice-panel');
+    panel.innerHTML='<div class="placeholder-msg"><span>⏳</span><p>Loading questions...</p></div>';
+    const slug=chapter.toLowerCase().replace(/ /g,'-');
+    try{
+      const d=await fetch(`/api/ai/questions/${this.subject}/${slug}?bucket=${bucket}&limit=200`).then(r=>r.json());
+      this.questions=d.questions||[];
+      if(!this.questions.length){
+        panel.innerHTML='<div class="placeholder-msg"><span>📭</span><p>No questions available yet.<br>Run bulk_generate.py first.</p></div>';
+        return;
+      }
+      this.renderPractice();
+    }catch(e){
+      panel.innerHTML='<div class="placeholder-msg"><span>❌</span><p>Error loading questions</p></div>';
+    }
+  },
+
+  renderPractice(){
+    const q=this.questions[this.currentIdx];
+    const panel=document.getElementById('ai-practice-panel');
+    const bktLabel={'high_probability':'🎯 High Probability','concept_builder':'📚 Concept Builder','advanced':'🧠 Advanced','all':'📖 All Questions'};
+    const diffCls={'easy':'diff-easy','medium':'diff-medium','hard':'diff-hard'};
+    panel.innerHTML=`
+      <div class="practice-header">
+        <span class="ai-badge">✨ AI Generated</span>
+        <span class="diff-badge ${diffCls[q.difficulty]||'diff-medium'}">${(q.difficulty||'medium').toUpperCase()}</span>
+        <span style="font-size:11px;color:var(--muted);">${bktLabel[this.activeBucket]||''} · ${this.activeChapter}</span>
+      </div>
+      <div class="pills" id="ai-pills"></div>
+      <div class="q-concept">🔬 Concept: ${q.concept||'—'} &nbsp;·&nbsp; Priority: ${Math.round(q.priority_score||50)}/100</div>
+      ${q.requires_image?`<div class="img-notice">📷 This question references a diagram (image not yet generated). Read description: ${q.image_description}</div>`:''}
+      <div class="q-text tex2jax_process" id="q-text">${q.question_text}</div>
+      <div id="options-wrap">
+        ${['A','B','C','D'].map(k=>`
+          <button class="option-btn" id="opt-${k}" data-key="${k}">${k}. ${q.options[k]||''}</button>
+        `).join('')}
+      </div>
+      <button class="check-btn" id="check-btn" onclick="AIBank.checkAnswer()">Check Answer</button>
+      <div class="solution-panel" id="solution-panel">
+        <div class="solution-title">📖 Solution</div>
+        <div class="solution-text tex2jax_process" id="solution-text">${q.solution||'No solution provided.'}</div>
+      </div>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="AIBank.navigate(-1)">← Prev</button>
+        <span class="q-progress" id="q-prog">Q ${this.currentIdx+1} / ${this.questions.length}</span>
+        <button class="nav-btn" onclick="AIBank.navigate(1)">Next →</button>
+      </div>`;
+
+    // Options click
+    document.getElementById('options-wrap').addEventListener('click',e=>{
+      const btn=e.target.closest('.option-btn');
+      if(btn&&!this.answered) this.selectAnswer(btn.dataset.key,q.correct_answer);
+    });
+
+    // MathJax
+    if(window.MathJax?.typesetPromise) MathJax.typesetPromise([panel]);
+    this.renderPills();
+  },
+
+  renderPills(){
+    const el=document.getElementById('ai-pills');
+    if(!el) return;
+    const total=this.questions.length;
+    const show=Math.min(total,60);
+    el.innerHTML=Array.from({length:show},(_,i)=>{
+      const ans=this.answerMap[i];
+      let cls='pill';
+      if(i===this.currentIdx) cls+=' current';
+      else if(ans) cls+=ans.correct?' answered':' wrong-ans';
+      return `<div class="${cls}" data-i="${i}">${i+1}</div>`;
+    }).join('')+(total>60?`<span style="font-size:10px;color:var(--muted);margin:auto 0;">+${total-60} more</span>`:'');
+    el.addEventListener('click',e=>{
+      const p=e.target.closest('.pill');
+      if(p) this.jumpTo(parseInt(p.dataset.i));
+    });
+  },
+
+  selectAnswer(key){
+    if(this.answered) return;
+    document.querySelectorAll('.option-btn').forEach(b=>b.classList.remove('selected'));
+    document.getElementById(`opt-${key}`)?.classList.add('selected');
+    this.selected=key;
+  },
+
+  checkAnswer(){
+    if(this.answered||!this.selected) return;
+    this.answered=true;
+    const q=this.questions[this.currentIdx];
+    const correct=q.correct_answer;
+    const isOk=this.selected===correct;
+    this.answerMap[this.currentIdx]={selected:this.selected,correct:isOk};
+    this.scores.total++;
+    if(isOk) this.scores.correct++;
+    const diff=q.difficulty||'medium';
+    if(this.scores[diff]){this.scores[diff].t++;if(isOk)this.scores[diff].c++;}
+    document.querySelectorAll('.option-btn').forEach(b=>{
+      const k=b.dataset.key;
+      b.disabled=true;
+      if(k===correct) b.classList.add('correct');
+      else if(k===this.selected) b.classList.add('wrong');
+      else b.classList.add('dimmed');
+    });
+    document.getElementById('solution-panel')?.classList.add('show');
+    if(window.MathJax?.typesetPromise) MathJax.typesetPromise([document.getElementById('solution-panel')]);
+    if(window.toast) toast(isOk?'🎉 Correct!':'❌ Wrong! See solution below',isOk?'success':'error');
+    this.renderPills();
+    if(this.currentIdx===this.questions.length-1) setTimeout(()=>this.showCompletion(),1800);
+  },
+
+  navigate(delta){
+    const next=this.currentIdx+delta;
+    if(next<0||next>=this.questions.length) return;
+    this.jumpTo(next);
+  },
+
+  jumpTo(idx){
+    this.currentIdx=idx;
+    this.answered=!!this.answerMap[idx];
+    this.selected=this.answerMap[idx]?.selected||null;
+    this.renderPractice();
+    if(this.answered){
+      const q=this.questions[idx];
+      const ans=this.answerMap[idx];
+      document.querySelectorAll('.option-btn').forEach(b=>{
+        b.disabled=true;
+        if(b.dataset.key===q.correct_answer) b.classList.add('correct');
+        else if(b.dataset.key===ans.selected) b.classList.add('wrong');
+        else b.classList.add('dimmed');
+      });
+      document.getElementById('solution-panel')?.classList.add('show');
+    }
+  },
+
+  showCompletion(){
+    const panel=document.getElementById('ai-practice-panel');
+    const pct=this.scores.total?Math.round(this.scores.correct/this.scores.total*100):0;
+    const bktLabel={'high_probability':'High Probability','concept_builder':'Concept Builder','advanced':'Advanced','all':'All Questions'};
+    panel.innerHTML=`
+      <div class="completion-panel">
+        <div style="font-size:40px;">🎉</div>
+        <h2>Session Complete!</h2>
+        <p style="color:var(--muted);font-size:13px;">${this.activeChapter} — ${bktLabel[this.activeBucket]||''}</p>
+        <div class="score-big">${this.scores.correct}/${this.scores.total}</div>
+        <div style="font-size:14px;color:var(--muted);">Accuracy: ${pct}%</div>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width:${pct}%"></div></div>
+        <div class="diff-breakdown">
+          ${['easy','medium','hard'].map(d=>`
+            <div class="diff-item">
+              <div class="diff-item-lbl">${d}</div>
+              <div class="diff-item-val">${this.scores[d].c}/${this.scores[d].t}</div>
+            </div>`).join('')}
+        </div>
+        <div class="completion-btns">
+          <button class="comp-btn primary" onclick="AIBank.openBucket('${this.activeChapter}','${this.activeBucket}')">🔄 Retry</button>
+          <button class="comp-btn" onclick="document.getElementById('ai-practice-panel').innerHTML='<div class=placeholder-msg><span>🎯</span><p>Select a chapter to continue</p></div>'">← Back</button>
+        </div>
+      </div>`;
+  },
+
+  resetScores(){
+    this.scores={correct:0,total:0,easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
+  }
+};
+
+document.addEventListener('DOMContentLoaded',()=>AIBank.init());
+</script>
+{% endblock %}

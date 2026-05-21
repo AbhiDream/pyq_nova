@@ -15,7 +15,7 @@ from config import (
     SUBJECT_META, TOTAL_QUESTIONS, SECRET_KEY,
 )
 from database import create_pool, close_pool, db_cursor
-from routers import subjects, chapters, questions, analyze, notebooks, auth, progress, trends
+from routers import subjects, chapters, questions, analyze, notebooks, auth, progress, trends, ai_questions
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s | %(name)s | %(message)s")
 logger = logging.getLogger("pyqnova")
@@ -40,6 +40,36 @@ async def lifespan(app: FastAPI):
             logger.info("Trends computed successfully.")
         except Exception as e:
             logger.error(f"Trend computation failed: {e}")
+    # Create AI tables if not exist
+    try:
+        with db_cursor() as cur:
+            cur.execute("""
+                CREATE TABLE IF NOT EXISTS ai_question_bank (
+                    id SERIAL PRIMARY KEY, subject TEXT NOT NULL,
+                    chapter TEXT NOT NULL, question_text TEXT NOT NULL,
+                    options JSONB NOT NULL, correct_answer TEXT NOT NULL,
+                    solution TEXT DEFAULT '', difficulty TEXT DEFAULT 'medium',
+                    concept TEXT DEFAULT '', bucket TEXT DEFAULT 'concept_builder',
+                    priority_score FLOAT DEFAULT 50.0, generation_batch TEXT,
+                    requires_image BOOLEAN DEFAULT FALSE,
+                    image_description TEXT DEFAULT '',
+                    created_at TIMESTAMPTZ DEFAULT NOW()
+                )
+            """)
+            cur.execute("""
+                CREATE TABLE IF NOT EXISTS ai_chapter_coverage (
+                    id SERIAL PRIMARY KEY, subject TEXT NOT NULL,
+                    chapter TEXT NOT NULL, chapter_label TEXT, priority TEXT,
+                    target_count INTEGER DEFAULT 0, generated_count INTEGER DEFAULT 0,
+                    high_prob_count INTEGER DEFAULT 0, concept_count INTEGER DEFAULT 0,
+                    advanced_count INTEGER DEFAULT 0, is_complete BOOLEAN DEFAULT FALSE,
+                    last_generated TIMESTAMPTZ, UNIQUE(subject, chapter)
+                )
+            """)
+            cur.connection.commit()
+        logger.info("AI tables ready.")
+    except Exception as e:
+        logger.warning(f"AI tables setup: {e}")
     logger.info("PYQNova ready!")
     yield
     logger.info("PYQNova shutting down...")
@@ -74,6 +104,15 @@ app.include_router(notebooks.router)
 app.include_router(auth.router)
 app.include_router(progress.router)
 app.include_router(trends.router)
+app.include_router(ai_questions.router)
+
+@app.get("/ai-practice")
+def ai_practice_page(request: Request):
+    if not request.session.get("user"):
+        return RedirectResponse(url="/login")
+    return templates.TemplateResponse(
+        "ai_practice.html", {"request": request, "user": request.session.get("user")}
+    )
 
 @app.get("/trends")
 def trends_page(request: Request):
