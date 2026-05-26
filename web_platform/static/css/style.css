@@ -33,13 +33,14 @@
 
 /* â”€â”€ Reset â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; max-width: 100vw; overflow-x: hidden; }
 body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
   min-height: 100vh;
   overflow-x: hidden;
+  max-width: 100vw;
 }
 
 /* â”€â”€ Background God-Rays â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
@@ -55,7 +56,7 @@ body::before {
 }
 
 /* â”€â”€ Layout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-.app-shell { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+.app-shell { display: flex; min-height: 100vh; position: relative; z-index: 1; overflow-x: hidden; max-width: 100vw; }
 
 /* â”€â”€ Sidebar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .sidebar {
@@ -1292,8 +1293,23 @@ h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
     grid-row: span 1;
   }
   .card, .bento-card { padding: 20px; border-radius: 20px; }
+  /* -- Mobile overflow clamp -- */
+  html, body, .app-shell {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
 
-  /* ── Dashboard page ── */
+  /* -- Contain cards and absolute children -- */
+  .card, .bento-card {
+    overflow: hidden;
+    max-width: 100%;
+  }
+  .character-img {
+    max-width: 45vw;
+    width: 140px;
+  }
+
+
   .dash-shell { padding: 0 16px 60px; }
   .d-topbar { padding: 12px 0 20px; }
   .d-greeting-name { font-size: 22px; }
