@@ -23,24 +23,11 @@ logger = logging.getLogger("pyqnova")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    import os, time
+    import os, time, asyncio, threading
     logger.info("PYQNova starting — creating DB pool...")
     create_pool()
-    # Auto-compute trends if missing or older than 24 hours
-    trends_file = os.path.join(os.path.dirname(__file__), "data", "trends.json")
-    needs_compute = (
-        not os.path.exists(trends_file) or
-        (time.time() - os.path.getmtime(trends_file)) > 86400
-    )
-    if needs_compute:
-        logger.info("Trends data missing/stale — computing now...")
-        try:
-            from scripts.compute_trends import compute
-            compute()
-            logger.info("Trends computed successfully.")
-        except Exception as e:
-            logger.error(f"Trend computation failed: {e}")
-    # Create AI tables if not exist
+
+    # Create AI tables if not exist (fast, do synchronously)
     try:
         with db_cursor() as cur:
             cur.execute("""
@@ -70,10 +57,29 @@ async def lifespan(app: FastAPI):
         logger.info("AI tables ready.")
     except Exception as e:
         logger.warning(f"AI tables setup: {e}")
+
+    # Auto-compute trends in a background thread (non-blocking so health check passes fast)
+    trends_file = os.path.join(os.path.dirname(__file__), "data", "trends.json")
+    needs_compute = (
+        not os.path.exists(trends_file) or
+        (time.time() - os.path.getmtime(trends_file)) > 86400
+    )
+    if needs_compute:
+        def _bg_compute():
+            logger.info("Trends data missing/stale — computing in background...")
+            try:
+                from scripts.compute_trends import compute
+                compute()
+                logger.info("Trends computed successfully.")
+            except Exception as e:
+                logger.error(f"Trend computation failed: {e}")
+        threading.Thread(target=_bg_compute, daemon=True).start()
+
     logger.info("PYQNova ready!")
     yield
     logger.info("PYQNova shutting down...")
     close_pool()
+
 
 
 app = FastAPI(title=APP_TITLE, version=APP_VERSION, lifespan=lifespan)
