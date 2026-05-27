@@ -115,16 +115,28 @@
   align-items: flex-start;
   margin-bottom: 20px;
 }
+/* Trend label badges — matches Trends page exactly */
 .ch-badge {
   font-size: 11px;
   font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 16px;
+  padding: 5px 11px;
+  border-radius: 20px;
   letter-spacing: 0.02em;
+  border: 1px solid;
+  white-space: nowrap;
 }
-.w-high { background: rgba(64,229,108,0.1); color: #40e56c; }
-.w-medium { background: rgba(255,255,255,0.05); color: #dae2fd; }
-.w-low { background: rgba(255,107,53,0.1); color: #ff6b35; }
+/* Labels */
+.lbl-mustdo   { color:#40e56c; background:rgba(64,229,108,0.12);  border-color:rgba(64,229,108,0.25);  }
+.lbl-highpri  { color:#60A5FA; background:rgba(96,165,250,0.12);  border-color:rgba(96,165,250,0.25);  }
+.lbl-gaining  { color:#86efac; background:rgba(134,239,172,0.10); border-color:rgba(134,239,172,0.20); }
+.lbl-skip     { color:#f87171; background:rgba(248,113,113,0.10); border-color:rgba(248,113,113,0.20); }
+.lbl-was      { color:#FBBF24; background:rgba(251,191,36,0.10);  border-color:rgba(251,191,36,0.20);  }
+.lbl-watch    { color:#c0c1ff; background:rgba(192,193,255,0.10); border-color:rgba(192,193,255,0.20); }
+.lbl-standard { color:#8b909f; background:rgba(139,144,159,0.10); border-color:rgba(139,144,159,0.15); }
+/* Fallback weightage colours (only if trends unavailable) */
+.w-high   { color:#40e56c; background:rgba(64,229,108,0.10);  border-color:rgba(64,229,108,0.2);  }
+.w-medium { color:#dae2fd; background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.1); }
+.w-low    { color:#ff6b35; background:rgba(255,107,53,0.10);  border-color:rgba(255,107,53,0.2);  }
 .ch-card-menu { color: var(--d-muted); width: 18px; height: 18px; }
 
 .ch-card-body {
@@ -439,15 +451,43 @@ const SUBJECT = "{{ subject }}";
 const SUBJECT_COLOR = "#40e56c";
 let allChapters = [];
 let localProgress = {};
+let trendLabelMap = {};  // normalised name → { label, css }
+
+function _normName(n) {
+  return n.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function _labelCss(label) {
+  if (!label) return 'lbl-standard';
+  if (label.includes('Must Do'))     return 'lbl-mustdo';
+  if (label.includes('High Prior'))  return 'lbl-highpri';
+  if (label.includes('Medium-High')) return 'lbl-gaining';
+  if (label.includes('Skip'))        return 'lbl-skip';
+  if (label.includes('Was Imp'))     return 'lbl-was';
+  if (label.includes('Watch'))       return 'lbl-watch';
+  return 'lbl-standard';
+}
 
 async function loadChapters() {
   try {
-    if (window.Progress) {
-      localProgress = Progress.load() || {};
+    if (window.Progress) localProgress = Progress.load() || {};
+
+    // Fetch chapters + trends in parallel
+    const [chapRes, trendRes] = await Promise.all([
+      fetch(`/api/chapters/${SUBJECT}`),
+      fetch(`/api/trends/${SUBJECT}`).catch(() => null),
+    ]);
+
+    const chapData = await chapRes.json();
+    allChapters = chapData.chapters || [];
+
+    // Build trend label map keyed by normalised chapter name
+    if (trendRes && trendRes.ok) {
+      const trendData = await trendRes.json();
+      for (const [name, d] of Object.entries(trendData.chapters || {})) {
+        trendLabelMap[_normName(name)] = d.label || '';
+      }
     }
-    const res = await fetch(`/api/chapters/${SUBJECT}`);
-    const data = await res.json();
-    allChapters = data.chapters || [];
 
     renderChapters(allChapters);
   } catch (e) {
@@ -466,15 +506,24 @@ function renderChapters(chapters) {
     const p = localProgress[c.slug] || { total: 0 };
     const solved = p.total;
     const progressPct = c.count > 0 ? Math.round(solved / c.count * 100) : 0;
-    
-    let weightageClass = 'w-low';
-    if (c.weightage === 'High Weightage') weightageClass = 'w-high';
-    else if (c.weightage === 'Medium Weightage') weightageClass = 'w-medium';
+
+    // Try trend label first, fallback to weightage
+    const trendLabel = trendLabelMap[_normName(c.name)] || '';
+    let badgeCss, badgeText;
+    if (trendLabel) {
+      badgeCss  = _labelCss(trendLabel);
+      badgeText = trendLabel;
+    } else {
+      // Fallback: old weightage badge
+      badgeCss  = c.weightage === 'High Weightage' ? 'w-high'
+                : c.weightage === 'Medium Weightage' ? 'w-medium' : 'w-low';
+      badgeText = c.weightage || 'Medium Weightage';
+    }
 
     return `
       <div class="ch-card" style="animation-delay:${i*30}ms" onclick="openModeModal('${c.slug}', ${JSON.stringify(c.name)}, ${c.count}, ${c.max_year || 2026})">
         <div class="ch-card-top">
-          <span class="ch-badge ${weightageClass}">${c.weightage || 'Medium Weightage'}</span>
+          <span class="ch-badge ${badgeCss}">${badgeText}</span>
           <i data-lucide="more-vertical" class="ch-card-menu"></i>
         </div>
         <div class="ch-card-body">
