@@ -521,9 +521,8 @@ const Practice = {
       s = s.replace(/\\mathrm\{([^}]*)\}/g, (match, inner) => {
         return '\\mathrm{' + inner.replace(/~/g, ' ') + '}';
       });
-      // Convert $$...$$ display math to inline \(...\) so it renders in option spans
+      // Convert all $$...$$ display math to inline \(...\) so it renders cleanly
       s = s.replace(/\$\$([^$]+)\$\$/g, (m, inner) => {
-        if (inner.includes('\n') || inner.length > 80) return m;
         return '\\(' + inner.trim() + '\\)';
       });
       // Convert single $...$ inline math to standard \(...\)
@@ -1341,9 +1340,8 @@ const Practice = {
       if (!str || typeof str !== 'string') return str;
       let s = str.replace(/\\\\/g, '\\');
       s = s.replace(/\\mathrm\{([^}]*)\}/g, (m, inner) => '\\mathrm{' + inner.replace(/~/g, ' ') + '}');
-      // convert short $$...$$ to inline \(...\) so options don't break layout
+      // convert all $$...$$ display math to inline \(...\) so options don't break layout
       s = s.replace(/\$\$([^$]+)\$\$/g, (m, inner) => {
-        if (inner.includes('\n') || inner.length > 80) return m;
         return '\\(' + inner.trim() + '\\)';
       });
       // Convert single $...$ inline math to standard \(...\)
@@ -1407,7 +1405,7 @@ const Practice = {
 
     // ── Question image (constrained height so it doesn't dominate) ──
     const qImgHtml = q.image_url
-      ? `<div style="margin:4px 0 16px;overflow-x:auto"><img src="${q.image_url}" style="max-width:100%;max-height:280px;object-fit:contain;border-radius:8px;display:block" onerror="this.style.display='none'"></div>`
+      ? `<div style="margin:4px 0 16px"><img src="${q.image_url}" style="max-width:100%;max-height:400px;object-fit:contain;border-radius:8px;display:block" onerror="this.style.display='none'"></div>`
       : '';
 
     // ── Options-image block (single diagram for all options) ──
@@ -1420,7 +1418,7 @@ const Practice = {
       const isSel = savedKey === key;
       let optContent = val || 'N/A';
       if (isImgPath(optContent)) {
-        optContent = `<img src="${toImgSrc(optContent)}" style="max-width:100%;max-height:100px;object-fit:contain;border-radius:6px;display:block" onerror="this.style.display='none'">`;
+        optContent = `<img src="${toImgSrc(optContent)}" style="max-width:100%;max-height:130px;object-fit:contain;border-radius:6px;display:block" onerror="this.style.display='none'">`;
       } else {
         optContent = unescapeLatex(optContent);
       }
