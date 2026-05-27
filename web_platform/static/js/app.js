@@ -522,10 +522,12 @@ const Practice = {
         return '\\mathrm{' + inner.replace(/~/g, ' ') + '}';
       });
       // Convert $$...$$ display math to inline \(...\) so it renders in option spans
-      // (display math blocks break inline flow)
       s = s.replace(/\$\$([^$]+)\$\$/g, (m, inner) => {
-        // keep multiline / complex display math as-is if it has \n
         if (inner.includes('\n') || inner.length > 80) return m;
+        return '\\(' + inner.trim() + '\\)';
+      });
+      // Convert single $...$ inline math to standard \(...\)
+      s = s.replace(/\$([^$]+)\$/g, (m, inner) => {
         return '\\(' + inner.trim() + '\\)';
       });
       return s;
@@ -1342,6 +1344,10 @@ const Practice = {
       // convert short $$...$$ to inline \(...\) so options don't break layout
       s = s.replace(/\$\$([^$]+)\$\$/g, (m, inner) => {
         if (inner.includes('\n') || inner.length > 80) return m;
+        return '\\(' + inner.trim() + '\\)';
+      });
+      // Convert single $...$ inline math to standard \(...\)
+      s = s.replace(/\$([^$]+)\$/g, (m, inner) => {
         return '\\(' + inner.trim() + '\\)';
       });
       return s;

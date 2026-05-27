@@ -145,7 +145,17 @@
   font-size: 15px; line-height: 1.75; color: #dae2fd;
   margin-bottom: 24px;
 }
-.tm-options { display: flex; flex-direction: column; gap: 10px; }
+.tm-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 768px) {
+  .tm-options {
+    grid-template-columns: 1fr;
+  }
+}
+
 .tm-opt {
   display: flex; align-items: center; gap: 14px;
   background: rgba(255,255,255,0.04);
