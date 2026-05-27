@@ -1334,28 +1334,89 @@ const Practice = {
     if (!q || !q.options) return;
     const savedKey = this.testAnswers[idx] || null;
 
-    // ── Image helpers (same Supabase bucket as format_question backend) ──
+    // ── unescapeLatex: same logic as practice renderQuestion ──
+    const unescapeLatex = (str) => {
+      if (!str || typeof str !== 'string') return str;
+      let s = str.replace(/\\\\/g, '\\');
+      s = s.replace(/\\mathrm\{([^}]*)\}/g, (m, inner) => '\\mathrm{' + inner.replace(/~/g, ' ') + '}');
+      // convert short $$...$$ to inline \(...\) so options don't break layout
+      s = s.replace(/\$\$([^$]+)\$\$/g, (m, inner) => {
+        if (inner.includes('\n') || inner.length > 80) return m;
+        return '\\(' + inner.trim() + '\\)';
+      });
+      return s;
+    };
+
+    // ── Image helpers ──
     const SUPABASE = 'https://dmfvojxpcxqndfudwhmy.supabase.co/storage/v1/object/public/question-images';
     const isImgPath = v => v && typeof v === 'string' &&
       (v.startsWith('extracted_images/') || v.endsWith('.png') || v.endsWith('.jpg') || v.endsWith('.jpeg'));
     const toImgSrc = p => p ? (p.startsWith('http') ? p : `${SUPABASE}/${p.split('/').pop()}`) : '';
 
-    // Question-level image (diagram shown below question text)
+    // ── Question text (with LaTeX unescaping) ──
+    let qTextHtml = unescapeLatex(q.question_text || '');
+
+    // ── Match-the-Column table (identical to practice renderQuestion) ──
+    if (q.match_list_parsed) {
+      const p = q.match_list_parsed;
+      let rowsHtml = '';
+      p.rows.forEach((row, i) => {
+        const isLast = (i === p.rows.length - 1);
+        const rowBg  = (i % 2 !== 0) ? 'background:rgba(30,41,59,0.5)' : 'background:rgba(30,41,59,0.25)';
+        const borderB = !isLast ? 'border-bottom:1px solid rgba(71,85,105,0.5);' : '';
+        rowsHtml += `
+          <div style="display:grid;grid-template-columns:1fr 1fr;${borderB}${rowBg}">
+            <div style="display:flex;align-items:start;gap:12px;padding:14px 20px;border-right:1px solid rgba(71,85,105,0.5)">
+              ${row.left_key ? `<span style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:rgba(20,184,166,0.15);border:1px solid rgba(20,184,166,0.3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#14b8a6">${row.left_key}</span>` : ''}
+              <span style="font-size:14px;color:#F1F5F9;line-height:1.6;padding-top:4px">${unescapeLatex(row.left_val)}</span>
+            </div>
+            <div style="display:flex;align-items:start;gap:12px;padding:14px 20px">
+              ${row.right_key ? `<span style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#c084fc">${row.right_key}</span>` : ''}
+              <span style="font-size:14px;color:#F1F5F9;line-height:1.6;padding-top:4px">${unescapeLatex(row.right_val)}</span>
+            </div>
+          </div>`;
+      });
+      qTextHtml = `
+        <div style="margin-bottom:24px">
+          <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:8px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);margin-bottom:16px">
+            <svg style="width:14px;height:14px;color:#fbbf24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
+            <span style="font-size:12px;font-weight:600;letter-spacing:0.1em;color:#fbbf24;text-transform:uppercase">Match The Column</span>
+          </div>
+          <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(71,85,105,0.4);margin-bottom:12px">
+            <div style="display:grid;grid-template-columns:1fr 1fr">
+              <div style="background:rgba(13,148,136,0.15);padding:12px 20px;border-bottom:1px solid rgba(71,85,105,0.4);border-right:1px solid rgba(71,85,105,0.4)">
+                <p style="font-size:12px;font-weight:700;letter-spacing:0.1em;color:#14b8a6;text-transform:uppercase">List — I</p>
+                <p style="font-size:12px;color:#94a3b8;margin-top:4px">${p.col1_header || ''}</p>
+              </div>
+              <div style="background:rgba(168,85,247,0.15);padding:12px 20px;border-bottom:1px solid rgba(71,85,105,0.4)">
+                <p style="font-size:12px;font-weight:700;letter-spacing:0.1em;color:#c084fc;text-transform:uppercase">List — II</p>
+                <p style="font-size:12px;color:#94a3b8;margin-top:4px">${p.col2_header || ''}</p>
+              </div>
+            </div>
+            ${rowsHtml}
+          </div>
+          ${p.footer ? `<p style="font-size:13px;color:#94a3b8;font-style:italic">${p.footer}</p>` : ''}
+        </div>`;
+    }
+
+    // ── Question image (constrained height so it doesn't dominate) ──
     const qImgHtml = q.image_url
-      ? `<div style="margin:4px 0 16px"><img src="${q.image_url}" style="max-width:100%;border-radius:8px;display:block" onerror="this.style.display='none'"></div>`
+      ? `<div style="margin:4px 0 16px;overflow-x:auto"><img src="${q.image_url}" style="max-width:100%;max-height:280px;object-fit:contain;border-radius:8px;display:block" onerror="this.style.display='none'"></div>`
       : '';
 
-    // Options-image block (single image replacing all option text)
+    // ── Options-image block (single diagram for all options) ──
     const optsImgHtml = q.options_image_url
       ? `<div style="margin-bottom:16px"><img src="${q.options_image_url}" style="max-width:100%;border-radius:8px;display:block" onerror="this.style.display='none'"></div>`
       : '';
 
-    // Per-option rendering — convert image paths to <img> tags
+    // ── Per-option rendering: image paths → <img>, text → unescapeLatex ──
     const optHtml = Object.entries(q.options).map(([key, val]) => {
       const isSel = savedKey === key;
       let optContent = val || 'N/A';
       if (isImgPath(optContent)) {
         optContent = `<img src="${toImgSrc(optContent)}" style="max-width:100%;max-height:100px;object-fit:contain;border-radius:6px;display:block" onerror="this.style.display='none'">`;
+      } else {
+        optContent = unescapeLatex(optContent);
       }
       return `
         <div class="tm-opt${isSel ? ' selected' : ''}" onclick="Practice._testSelectOption('${key}')">
@@ -1374,7 +1435,7 @@ const Practice = {
         <div class="tm-mark-pos">+4 Marks</div>
         <div class="tm-mark-neg">-1 Mark</div>
       </div>
-      <div class="tm-q-text">${q.question_text || ''}</div>
+      <div class="tm-q-text">${qTextHtml}</div>
       ${qImgHtml}
       ${optsImgHtml}
       <div class="tm-options">${optHtml}</div>`;
