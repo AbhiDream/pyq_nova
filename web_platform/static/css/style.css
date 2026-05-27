@@ -2,13 +2,13 @@
 
 /* â”€â”€ Design Tokens â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 :root {
-  /* Nova Dark palette */
-  --bg:                    #0b1326;
-  --surface:               #171f33;
-  --surface-solid:         #131b2e;
-  --surface-low:           #131b2e;
-  --surface-high:          #222a3d;
-  --surface-lowest:        #060e20;
+  /* Nova Dark palette — base #020B23 */
+  --bg:                    #020B23;
+  --surface:               #0d1628;
+  --surface-solid:         #0a1220;
+  --surface-low:           #0a1220;
+  --surface-high:          #141e30;
+  --surface-lowest:        #020B23;
   --border:                rgba(255,255,255,0.07);
   --border-hover:          rgba(173,199,255,0.35);
   --primary:               #adc7ff;
@@ -200,15 +200,14 @@ body::before {
 
 /* â”€â”€ Cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .card, .bento-card {
-  background: rgba(30, 41, 59, 0.4); /* Extra subtle transparency */
+  background: rgba(13, 22, 40, 0.6);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.05); /* Very thin border */
-  border-radius: 32px; /* Smoother rounded corners */
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 32px;
   padding: 32px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); /* Deep shadows for depth */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   position: relative;
-  /* overflow: hidden removed to allow character overflow trick */
 }
 .card:hover, .bento-card:hover {
   transform: translateY(-4px);

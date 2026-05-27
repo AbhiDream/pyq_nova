@@ -6,11 +6,11 @@
 <style>
 /* ── Dashboard-specific Nova Dark overrides ────────────────────────────── */
 :root {
-  --d-bg:        #0b1326;
-  --d-surface:   #131b2e;
-  --d-card:      #171f33;
+  --d-bg:        #020B23;
+  --d-surface:   #0a1220;
+  --d-card:      #0d1628;
   --d-border:    rgba(255,255,255,0.07);
-  --d-border2:   rgba(255,255,255,0.14);
+  --d-border2:   rgba(255,255,255,0.12);
   --d-text:      #dae2fd;
   --d-muted:     #8b909f;
   --d-teal:      #40e56c;
@@ -24,7 +24,7 @@
 /* ── New Dashboard Layout ── */
 .dash-shell {
   min-height: 100vh;
-  background: var(--d-bg);
+  background: transparent;
   padding: 0 40px 60px;
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
@@ -78,7 +78,8 @@
 .d-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
 .d-hero-new {
-  background: linear-gradient(135deg, #101930 0%, #17223b 100%);
+  background: rgba(26, 115, 232, 0.05);
+  border: 1px solid rgba(173, 199, 255, 0.1);
   border-radius: 32px;
   padding: 50px;
   display: flex;
@@ -86,7 +87,7 @@
   justify-content: center;
   gap: 50px;
   margin-bottom: 50px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  box-shadow: 0 0 60px rgba(26,115,232,0.08), 0 20px 40px rgba(0,0,0,0.3);
 }
 .d-char {
   width: 420px;
