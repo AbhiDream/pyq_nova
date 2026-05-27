@@ -230,7 +230,7 @@ def get_questions(
     year:  Optional[int] = Query(None),
     years: Optional[str] = Query(None, description="Comma-separated years e.g. '2024,2023,2022'"),
     page:  int           = Query(1, ge=1),
-    limit: int           = Query(20, ge=1, le=100),
+    limit: int           = Query(20, ge=1, le=9999),
 ):
     offset = (page - 1) * limit
 
