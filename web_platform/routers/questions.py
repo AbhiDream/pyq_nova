@@ -228,15 +228,30 @@ def format_question(row) -> dict:
 def get_questions(
     chapter_id: str = Path(..., description="Chapter slug e.g. 'electrostatics'"),
     year:  Optional[int] = Query(None),
+    years: Optional[str] = Query(None, description="Comma-separated years e.g. '2024,2023,2022'"),
     page:  int           = Query(1, ge=1),
     limit: int           = Query(20, ge=1, le=100),
 ):
     offset = (page - 1) * limit
 
+    # Multi-year list (test mode) takes precedence over single year
+    year_list = None
+    if years:
+        try:
+            year_list = [int(y.strip()) for y in years.split(',') if y.strip()]
+        except ValueError:
+            year_list = None
+
     try:
         with db_cursor() as cur:
             # Total count
-            if year:
+            if year_list:
+                placeholders = ','.join(['%s'] * len(year_list))
+                cur.execute(
+                    f"SELECT COUNT(*) AS cnt FROM neet_pyqs WHERE chapter = %s AND year IN ({placeholders})",
+                    (chapter_id, *year_list)
+                )
+            elif year:
                 cur.execute(
                     "SELECT COUNT(*) AS cnt FROM neet_pyqs WHERE chapter = %s AND year = %s",
                     (chapter_id, year)
@@ -249,28 +264,29 @@ def get_questions(
             total = cur.fetchone()["cnt"]
 
             # Paginated questions
-            if year:
-                cur.execute("""
-                    SELECT id, subject, chapter, year, paper, question_text,
-                           options, correct_answer, solution,
-                           image_path, solution_image_path, data_quality,
-                           options_image
-                    FROM neet_pyqs
-                    WHERE chapter = %s AND year = %s
-                    ORDER BY year DESC, id
-                    LIMIT %s OFFSET %s
-                """, (chapter_id, year, limit, offset))
+            base_cols = """
+                SELECT id, subject, chapter, year, paper, question_text,
+                       options, correct_answer, solution,
+                       image_path, solution_image_path, data_quality,
+                       options_image
+                FROM neet_pyqs
+            """
+            if year_list:
+                placeholders = ','.join(['%s'] * len(year_list))
+                cur.execute(
+                    base_cols + f" WHERE chapter = %s AND year IN ({placeholders}) ORDER BY year DESC, id LIMIT %s OFFSET %s",
+                    (chapter_id, *year_list, limit, offset)
+                )
+            elif year:
+                cur.execute(
+                    base_cols + " WHERE chapter = %s AND year = %s ORDER BY year DESC, id LIMIT %s OFFSET %s",
+                    (chapter_id, year, limit, offset)
+                )
             else:
-                cur.execute("""
-                    SELECT id, subject, chapter, year, paper, question_text,
-                           options, correct_answer, solution,
-                           image_path, solution_image_path, data_quality,
-                           options_image
-                    FROM neet_pyqs
-                    WHERE chapter = %s
-                    ORDER BY year DESC, id
-                    LIMIT %s OFFSET %s
-                """, (chapter_id, limit, offset))
+                cur.execute(
+                    base_cols + " WHERE chapter = %s ORDER BY year DESC, id LIMIT %s OFFSET %s",
+                    (chapter_id, limit, offset)
+                )
             rows = cur.fetchall()
 
             # Distinct years for the filter dropdown
@@ -278,7 +294,7 @@ def get_questions(
                 "SELECT DISTINCT year FROM neet_pyqs WHERE chapter = %s ORDER BY year DESC",
                 (chapter_id,)
             )
-            years = [r["year"] for r in cur.fetchall() if r["year"]]
+            years_list = [r["year"] for r in cur.fetchall() if r["year"]]
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"DB error: {e}")
@@ -291,7 +307,7 @@ def get_questions(
         "page":      page,
         "limit":     limit,
         "pages":     pages,
-        "years":     years,
+        "years":     years_list,
         "questions": [format_question(r) for r in rows],
     }
 

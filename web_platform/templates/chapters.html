@@ -166,6 +166,168 @@
   height: 100%;
   border-radius: 3px;
   transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+/* ── Mode Selection Modal ─────────────────────────────────────────── */
+.mm-overlay {
+  position: fixed; inset: 0;
+  background: rgba(2, 11, 35, 0.82);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s;
+}
+.mm-overlay.open { opacity: 1; pointer-events: all; }
+
+.mm-modal {
+  display: flex;
+  width: min(860px, 96vw);
+  max-height: 92vh;
+  border-radius: 24px;
+  overflow: hidden;
+  transform: scale(0.94) translateY(16px);
+  transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+}
+.mm-overlay.open .mm-modal { transform: scale(1) translateY(0); }
+
+/* Left panel */
+.mm-left {
+  width: 280px;
+  flex-shrink: 0;
+  background: #020B23;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  overflow: hidden;
+}
+.mm-left::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 20% 30%, rgba(26,115,232,0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+.mm-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 16px; font-weight: 800; color: #dae2fd;
+}
+.mm-logo-icon {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, #14B8A6, #0ea5e9);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.mm-q-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(64,229,108,0.1); border: 1px solid rgba(64,229,108,0.25);
+  color: #40e56c; font-size: 11px; font-weight: 700;
+  padding: 4px 12px; border-radius: 20px;
+  width: fit-content;
+}
+.mm-chapter-title {
+  font-size: 32px; font-weight: 800; color: #dae2fd;
+  line-height: 1.15; letter-spacing: -0.02em; margin: 0;
+}
+.mm-desc { font-size: 13px; color: #8b909f; line-height: 1.6; margin: 0; }
+
+/* Right panel */
+.mm-right {
+  flex: 1;
+  background: #0a1220;
+  padding: 28px 28px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+.mm-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,0.07); border: none;
+  color: #8b909f; font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.mm-close:hover { background: rgba(255,255,255,0.13); color: #dae2fd; }
+
+/* Mode cards */
+.mm-card {
+  background: #0d1628;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 20px 20px 18px;
+  transition: border-color 0.2s;
+}
+.mm-card:hover { border-color: rgba(255,255,255,0.15); }
+.mm-card-hdr {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  margin-bottom: 14px;
+}
+.mm-card-icon {
+  width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.mm-card-icon.blue { background: rgba(26,115,232,0.15); }
+.mm-card-icon.grey { background: rgba(255,255,255,0.06); }
+.mm-card-title { font-size: 16px; font-weight: 800; color: #dae2fd; margin: 0 0 4px; }
+.mm-card-sub  { font-size: 12px; color: #8b909f; line-height: 1.5; margin: 0; }
+
+/* Chips */
+.mm-section-lbl {
+  font-size: 11px; font-weight: 600; color: #8b909f;
+  text-transform: uppercase; letter-spacing: 0.07em;
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 8px;
+}
+.mm-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.mm-chip {
+  padding: 6px 16px; border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: transparent; color: #8b909f;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all 0.15s; font-family: inherit;
+}
+.mm-chip:hover { border-color: rgba(255,255,255,0.25); color: #dae2fd; }
+.mm-chip.active {
+  background: rgba(26,115,232,0.2);
+  border-color: #1a73e8; color: #dae2fd;
+}
+.mm-chip.year-chip.active {
+  background: rgba(26,115,232,0.18);
+  border-color: rgba(26,115,232,0.6); color: #adc7ff;
+}
+.mm-chip.year-chip.active::before { content: '✓ '; }
+
+/* Buttons */
+.mm-btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #1a73e8; color: #fff;
+  border: none; border-radius: 12px;
+  padding: 12px 24px; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; font-family: inherit;
+  width: 100%; justify-content: center;
+}
+.mm-btn-primary:hover { background: #1557b0; transform: translateY(-1px); }
+.mm-btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.07); color: #dae2fd;
+  border: 1px solid rgba(255,255,255,0.15); border-radius: 12px;
+  padding: 11px 22px; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; font-family: inherit;
+}
+.mm-btn-secondary:hover { background: rgba(255,255,255,0.12); }
+
+@media(max-width: 640px) {
+  .mm-modal { flex-direction: column; width: 96vw; max-height: 95vh; border-radius: 20px; }
+  .mm-left { width: 100%; padding: 20px; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .mm-chapter-title { font-size: 22px; width: 100%; }
+  .mm-desc { display: none; }
+  .mm-right { padding: 16px; }
+  .mm-card { padding: 14px; }
 }
 </style>
 {% endblock %}
@@ -199,6 +361,75 @@
   </div>
 
 </div>
+
+<!-- ── Mode Selection Modal ─────────────────────────────────── -->
+<div class="mm-overlay" id="mm-overlay" onclick="_mmOverlayClick(event)">
+  <div class="mm-modal">
+
+    <!-- Left: chapter info -->
+    <div class="mm-left">
+      <div class="mm-logo">
+        <div class="mm-logo-icon">🏆</div>
+        PYQ Nova
+      </div>
+      <div class="mm-q-badge" id="mm-q-badge">— Questions Available</div>
+      <h2 class="mm-chapter-title" id="mm-chapter-title">Chapter</h2>
+      <p class="mm-desc">Select a mode to begin. Choose test mode for a structured environment or practice mode for casual review.</p>
+    </div>
+
+    <!-- Right: mode cards -->
+    <div class="mm-right">
+      <button class="mm-close" onclick="closeModeModal()">✕</button>
+
+      <!-- Test Mode card -->
+      <div class="mm-card">
+        <div class="mm-card-hdr">
+          <div style="display:flex;align-items:flex-start;gap:12px">
+            <div class="mm-card-icon blue">⏱️</div>
+            <div>
+              <p class="mm-card-title">Test Mode</p>
+              <p class="mm-card-sub">Simulate a real exam environment with a countdown timer.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Duration -->
+        <div class="mm-section-lbl">🕐 Duration</div>
+        <div class="mm-chips" id="mm-dur-chips">
+          <button class="mm-chip" onclick="selectDuration(this,30)">30m</button>
+          <button class="mm-chip active" onclick="selectDuration(this,45)">45m</button>
+          <button class="mm-chip" onclick="selectDuration(this,60)">60m</button>
+        </div>
+
+        <!-- Year filter -->
+        <div class="mm-section-lbl">📅 Select Years <span style="font-size:10px;color:#8b909f;font-weight:400;text-transform:none">(optional — leave all for all years)</span></div>
+        <div class="mm-chips" id="mm-year-chips"></div>
+
+        <button class="mm-btn-primary" onclick="startTest()">
+          Start Test &rarr;
+        </button>
+      </div>
+
+      <!-- Practice Mode card -->
+      <div class="mm-card">
+        <div class="mm-card-hdr">
+          <div style="display:flex;align-items:flex-start;gap:12px;flex:1">
+            <div class="mm-card-icon grey">📖</div>
+            <div style="flex:1">
+              <p class="mm-card-title">Practice Mode</p>
+              <p class="mm-card-sub">Solve at your own pace with immediate feedback and detailed solutions.</p>
+            </div>
+          </div>
+          <button class="mm-btn-secondary" onclick="startPractice()">
+            Start Practice &nbsp;✏️
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /mm-right -->
+  </div><!-- /mm-modal -->
+</div><!-- /mm-overlay -->
+
 {% endblock %}
 
 {% block scripts %}
@@ -241,7 +472,7 @@ function renderChapters(chapters) {
     else if (c.weightage === 'Medium Weightage') weightageClass = 'w-medium';
 
     return `
-      <a href="/practice/${c.slug}" class="ch-card" style="animation-delay:${i*30}ms">
+      <div class="ch-card" style="animation-delay:${i*30}ms" onclick="openModeModal('${c.slug}', ${JSON.stringify(c.name)}, ${c.count}, ${c.max_year || 2026})">
         <div class="ch-card-top">
           <span class="ch-badge ${weightageClass}">${c.weightage || 'Medium Weightage'}</span>
           <i data-lucide="more-vertical" class="ch-card-menu"></i>
@@ -259,7 +490,7 @@ function renderChapters(chapters) {
             <div class="ch-prog-fill" style="width:${progressPct}%; background:${SUBJECT_COLOR}"></div>
           </div>
         </div>
-      </a>
+    </div><!-- /ch-card -->
     `;
   }).join('');
 
@@ -273,5 +504,77 @@ function filterChapters(query) {
 }
 
 loadChapters();
+
+/* ── Mode Modal Logic ───────────────────────────────────────── */
+let _mmSlug = '', _mmDuration = 45, _mmYears = new Set();
+
+async function openModeModal(slug, name, count, maxYear) {
+  _mmSlug = slug;
+  _mmDuration = 45;
+  _mmYears = new Set();
+
+  // Set chip default
+  document.querySelectorAll('#mm-dur-chips .mm-chip').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('#mm-dur-chips .mm-chip')[1]?.classList.add('active');
+
+  // Fill info
+  document.getElementById('mm-chapter-title').textContent = name;
+  document.getElementById('mm-q-badge').textContent = `${count} Questions Available`;
+
+  // Fetch available years
+  const yearChips = document.getElementById('mm-year-chips');
+  yearChips.innerHTML = '<span style="color:#8b909f;font-size:12px">Loading...</span>';
+  try {
+    const res = await fetch(`/api/questions/${slug}?page=1&limit=1`);
+    const data = await res.json();
+    const years = (data.years || []).slice().reverse();  // newest first
+    yearChips.innerHTML = years.map(y =>
+      `<button class="mm-chip year-chip" onclick="toggleYear(this,${y})">${y}</button>`
+    ).join('');
+  } catch {
+    yearChips.innerHTML = '<span style="color:#8b909f;font-size:12px">Years unavailable</span>';
+  }
+
+  document.getElementById('mm-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModeModal() {
+  document.getElementById('mm-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function _mmOverlayClick(e) {
+  if (e.target === e.currentTarget) closeModeModal();
+}
+
+function selectDuration(el, mins) {
+  _mmDuration = mins;
+  document.querySelectorAll('#mm-dur-chips .mm-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function toggleYear(el, yr) {
+  if (_mmYears.has(yr)) {
+    _mmYears.delete(yr);
+    el.classList.remove('active');
+  } else {
+    _mmYears.add(yr);
+    el.classList.add('active');
+  }
+}
+
+function startTest() {
+  const years = [..._mmYears].join(',');
+  const url = `/practice/${_mmSlug}?mode=test&duration=${_mmDuration}${years ? '&years=' + years : ''}`;
+  window.location.href = url;
+}
+
+function startPractice() {
+  window.location.href = `/practice/${_mmSlug}`;
+}
+
+// Close on Escape
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModeModal(); });
 </script>
 {% endblock %}

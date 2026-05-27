@@ -168,6 +168,20 @@ const Practice = {
 
   async init(chapter) {
     this.chapter = chapter;
+    this.testMode = false;
+    this.testDuration = 0;
+    this.testYears = [];
+
+    // Read URL params for test mode
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'test') {
+      this.testMode = true;
+      this.testDuration = parseInt(params.get('duration') || '45') * 60;  // seconds
+      this.testSecondsLeft = this.testDuration;
+      const ys = params.get('years');
+      this.testYears = ys ? ys.split(',').map(Number) : [];
+      this._showTestBanner();
+    }
 
     if (window.USER_LOGGED_IN) {
       try {
@@ -301,7 +315,12 @@ const Practice = {
 
   async loadQuestions(page = 1, startingIndex = 0) {
     const yearFilter = document.getElementById('year-filter')?.value || '';
-    const url = `/api/questions/${this.chapter}?page=${page}&limit=20${yearFilter ? '&year=' + yearFilter : ''}`;
+    // Test mode: multi-year filter
+    let yearParam = yearFilter ? `&year=${yearFilter}` : '';
+    if (this.testMode && this.testYears.length > 0) {
+      yearParam = '&years=' + this.testYears.join(',');
+    }
+    const url = `/api/questions/${this.chapter}?page=${page}&limit=20${yearParam}`;
     try {
       const res = await fetch(url);
       const data = await res.json();
@@ -1057,15 +1076,128 @@ const Practice = {
 
 
   startTimer() {
-    this.seconds = 0;
     if (this.timer) clearInterval(this.timer);
-    this.timer = setInterval(() => {
-      this.seconds++;
-      const m = String(Math.floor(this.seconds / 60)).padStart(2, '0');
-      const s = String(this.seconds % 60).padStart(2, '0');
-      const el = document.getElementById('timer-text');
-      if (el) el.textContent = `${m}:${s}`;
-    }, 1000);
+
+    if (this.testMode) {
+      // Countdown timer for test mode
+      const updateCountdown = () => {
+        if (this.testSecondsLeft <= 0) {
+          clearInterval(this.timer);
+          const el = document.getElementById('timer-text');
+          if (el) { el.textContent = '00:00'; el.style.color = '#F43F5E'; }
+          this._testTimeUp();
+          return;
+        }
+        this.testSecondsLeft--;
+        const m = String(Math.floor(this.testSecondsLeft / 60)).padStart(2, '0');
+        const s = String(this.testSecondsLeft % 60).padStart(2, '0');
+        const el = document.getElementById('timer-text');
+        if (el) {
+          el.textContent = `${m}:${s}`;
+          // Red flash when under 5 minutes
+          el.style.color = this.testSecondsLeft < 300 ? '#F43F5E' : '';
+        }
+        // Update test banner too
+        const bt = document.getElementById('test-banner-timer');
+        if (bt) bt.textContent = `${m}:${s}`;
+      };
+      this.timer = setInterval(updateCountdown, 1000);
+      updateCountdown();
+    } else {
+      // Count-up timer (practice mode)
+      this.seconds = 0;
+      this.timer = setInterval(() => {
+        this.seconds++;
+        const m = String(Math.floor(this.seconds / 60)).padStart(2, '0');
+        const s = String(this.seconds % 60).padStart(2, '0');
+        const el = document.getElementById('timer-text');
+        if (el) el.textContent = `${m}:${s}`;
+      }, 1000);
+    }
+  },
+
+  _showTestBanner() {
+    const existing = document.getElementById('test-mode-banner');
+    if (existing) return;
+    const m = String(Math.floor(this.testSecondsLeft / 60)).padStart(2, '0');
+    const s = String(this.testSecondsLeft % 60).padStart(2, '0');
+    const banner = document.createElement('div');
+    banner.id = 'test-mode-banner';
+    banner.style.cssText = [
+      'position:fixed','top:0','left:0','right:0','z-index:999',
+      'background:linear-gradient(90deg,#1a1a2e,#1a1a2e)',
+      'border-bottom:2px solid #1a73e8',
+      'display:flex','align-items:center','justify-content:space-between',
+      'padding:10px 24px','font-family:Plus Jakarta Sans,sans-serif',
+      'box-shadow:0 4px 20px rgba(0,0,0,0.4)'
+    ].join(';');
+    banner.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="background:rgba(26,115,232,0.2);border:1px solid #1a73e8;color:#adc7ff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px">⏱ TEST MODE</span>
+        <span style="color:#8b909f;font-size:13px">${this.testYears.length ? 'Years: ' + this.testYears.join(', ') : 'All Years'}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="color:#8b909f;font-size:12px">Time left:</span>
+        <span id="test-banner-timer" style="font-size:18px;font-weight:800;color:#dae2fd;font-variant-numeric:tabular-nums">${m}:${s}</span>
+      </div>
+      <button onclick="Practice._endTest()" style="background:rgba(244,63,94,0.15);border:1px solid rgba(244,63,94,0.4);color:#f87171;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer">End Test</button>
+    `;
+    document.body.prepend(banner);
+    // Push content down
+    const mc = document.querySelector('.main-content');
+    if (mc) mc.style.paddingTop = '60px';
+  },
+
+  _testTimeUp() {
+    toast("⏰ Time's up! Test ended.", 'warn');
+    setTimeout(() => this._endTest(), 1500);
+  },
+
+  _endTest() {
+    if (this.timer) clearInterval(this.timer);
+    // Show summary
+    const statuses = this.questionStatuses;
+    let correct = 0, wrong = 0, skipped = 0;
+    Object.values(statuses).forEach(s => {
+      if (s === 'correct') correct++;
+      else if (s === 'wrong') wrong++;
+      else skipped++;
+    });
+    const total = correct + wrong + skipped;
+    const banner = document.getElementById('test-mode-banner');
+    if (banner) banner.remove();
+    // Show result overlay
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(2,11,35,0.92);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;font-family:Plus Jakarta Sans,sans-serif';
+    ov.innerHTML = `
+      <div style="background:#0d1628;border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:40px;max-width:400px;width:90%;text-align:center">
+        <div style="font-size:48px;margin-bottom:12px">🏁</div>
+        <h2 style="color:#dae2fd;font-size:24px;font-weight:800;margin:0 0 8px">Test Complete!</h2>
+        <p style="color:#8b909f;font-size:14px;margin:0 0 28px">Here's how you did</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:28px">
+          <div style="background:rgba(64,229,108,0.1);border:1px solid rgba(64,229,108,0.2);border-radius:14px;padding:16px">
+            <div style="font-size:28px;font-weight:800;color:#40e56c">${correct}</div>
+            <div style="font-size:11px;color:#8b909f;margin-top:4px">Correct</div>
+          </div>
+          <div style="background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.2);border-radius:14px;padding:16px">
+            <div style="font-size:28px;font-weight:800;color:#f87171">${wrong}</div>
+            <div style="font-size:11px;color:#8b909f;margin-top:4px">Wrong</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:16px">
+            <div style="font-size:28px;font-weight:800;color:#8b909f">${skipped}</div>
+            <div style="font-size:11px;color:#8b909f;margin-top:4px">Skipped</div>
+          </div>
+        </div>
+        <div style="font-size:14px;color:#8b909f;margin-bottom:24px">
+          Score: <strong style="color:#adc7ff">${total > 0 ? Math.round(correct/total*100) : 0}%</strong>
+          &nbsp;·&nbsp; ${correct * 4 - wrong} marks (NEET scoring)
+        </div>
+        <div style="display:flex;gap:12px">
+          <button onclick="window.history.back()" style="flex:1;padding:12px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);color:#dae2fd;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px">← Back</button>
+          <button onclick="this.closest('div[style]').remove();document.querySelector('.main-content').style.paddingTop=''" style="flex:1;padding:12px;background:#1a73e8;border:none;color:#fff;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px">Review</button>
+        </div>
+      </div>`;
+    document.body.appendChild(ov);
   },
 
   async goToGlobalQuestion(globalIndex) {
