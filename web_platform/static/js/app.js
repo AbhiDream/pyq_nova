@@ -1334,13 +1334,34 @@ const Practice = {
     if (!q || !q.options) return;
     const savedKey = this.testAnswers[idx] || null;
 
+    // ── Image helpers (same Supabase bucket as format_question backend) ──
+    const SUPABASE = 'https://dmfvojxpcxqndfudwhmy.supabase.co/storage/v1/object/public/question-images';
+    const isImgPath = v => v && typeof v === 'string' &&
+      (v.startsWith('extracted_images/') || v.endsWith('.png') || v.endsWith('.jpg') || v.endsWith('.jpeg'));
+    const toImgSrc = p => p ? (p.startsWith('http') ? p : `${SUPABASE}/${p.split('/').pop()}`) : '';
+
+    // Question-level image (diagram shown below question text)
+    const qImgHtml = q.image_url
+      ? `<div style="margin:4px 0 16px"><img src="${q.image_url}" style="max-width:100%;border-radius:8px;display:block" onerror="this.style.display='none'"></div>`
+      : '';
+
+    // Options-image block (single image replacing all option text)
+    const optsImgHtml = q.options_image_url
+      ? `<div style="margin-bottom:16px"><img src="${q.options_image_url}" style="max-width:100%;border-radius:8px;display:block" onerror="this.style.display='none'"></div>`
+      : '';
+
+    // Per-option rendering — convert image paths to <img> tags
     const optHtml = Object.entries(q.options).map(([key, val]) => {
       const isSel = savedKey === key;
+      let optContent = val || 'N/A';
+      if (isImgPath(optContent)) {
+        optContent = `<img src="${toImgSrc(optContent)}" style="max-width:100%;max-height:100px;object-fit:contain;border-radius:6px;display:block" onerror="this.style.display='none'">`;
+      }
       return `
         <div class="tm-opt${isSel ? ' selected' : ''}" onclick="Practice._testSelectOption('${key}')">
           <div class="tm-opt-radio"></div>
           <div class="tm-opt-label">${key}</div>
-          <div class="tm-opt-text">${val || 'N/A'}</div>
+          <div class="tm-opt-text">${optContent}</div>
         </div>`;
     }).join('');
 
@@ -1354,6 +1375,8 @@ const Practice = {
         <div class="tm-mark-neg">-1 Mark</div>
       </div>
       <div class="tm-q-text">${q.question_text || ''}</div>
+      ${qImgHtml}
+      ${optsImgHtml}
       <div class="tm-options">${optHtml}</div>`;
 
     // Render math — safe for both MathJax v2 and v3
