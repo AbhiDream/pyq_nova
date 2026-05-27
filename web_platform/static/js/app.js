@@ -176,11 +176,13 @@ const Practice = {
     const params = new URLSearchParams(window.location.search);
     if (params.get('mode') === 'test') {
       this.testMode = true;
-      this.testDuration = parseInt(params.get('duration') || '45') * 60;  // seconds
+      this.testDuration = parseInt(params.get('duration') || '45') * 60;
       this.testSecondsLeft = this.testDuration;
       const ys = params.get('years');
       this.testYears = ys ? ys.split(',').map(Number) : [];
-      this._showTestBanner();
+      // Launch full-screen test UI — bypasses normal practice flow
+      await this._initTestMode();
+      return;
     }
 
     if (window.USER_LOGGED_IN) {
@@ -1155,50 +1157,257 @@ const Practice = {
 
   _endTest() {
     if (this.timer) clearInterval(this.timer);
-    // Show summary
-    const statuses = this.questionStatuses;
-    let correct = 0, wrong = 0, skipped = 0;
-    Object.values(statuses).forEach(s => {
-      if (s === 'correct') correct++;
-      else if (s === 'wrong') wrong++;
-      else skipped++;
-    });
-    const total = correct + wrong + skipped;
-    const banner = document.getElementById('test-mode-banner');
-    if (banner) banner.remove();
-    // Show result overlay
+
+    let correct = 0, wrong = 0, unattempted = 0;
+
+    if (this.testMode && this.testAllQuestions && this.testAllQuestions.length) {
+      // New test mode: calculate from testAnswers
+      this.testAllQuestions.forEach((q, i) => {
+        const sel = this.testAnswers[i];
+        if (sel) {
+          if (sel === q.correct_answer) correct++;
+          else wrong++;
+        } else {
+          unattempted++;
+        }
+      });
+      // Hide test overlay
+      const root = document.getElementById('test-mode-root');
+      if (root) root.classList.remove('active');
+    } else {
+      // Old practice mode fallback
+      Object.values(this.questionStatuses).forEach(s => {
+        if (s === 'correct') correct++;
+        else if (s === 'wrong') wrong++;
+        else unattempted++;
+      });
+      const banner = document.getElementById('test-mode-banner');
+      if (banner) banner.remove();
+    }
+
+    const total = correct + wrong + unattempted;
+    const answered = correct + wrong;
+    const score = correct * 4 - wrong;
+    const pct = total > 0 ? Math.round(correct / total * 100) : 0;
+
     const ov = document.createElement('div');
-    ov.style.cssText = 'position:fixed;inset:0;background:rgba(2,11,35,0.92);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;font-family:Plus Jakarta Sans,sans-serif';
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(2,11,35,0.95);backdrop-filter:blur(12px);z-index:9999;display:flex;align-items:center;justify-content:center;font-family:Plus Jakarta Sans,sans-serif';
     ov.innerHTML = `
-      <div style="background:#0d1628;border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:40px;max-width:400px;width:90%;text-align:center">
-        <div style="font-size:48px;margin-bottom:12px">🏁</div>
-        <h2 style="color:#dae2fd;font-size:24px;font-weight:800;margin:0 0 8px">Test Complete!</h2>
-        <p style="color:#8b909f;font-size:14px;margin:0 0 28px">Here's how you did</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:28px">
+      <div style="background:#0d1628;border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:40px 36px;max-width:440px;width:90%;text-align:center;box-shadow:0 40px 80px rgba(0,0,0,0.6)">
+        <div style="font-size:52px;margin-bottom:12px">🏁</div>
+        <h2 style="color:#dae2fd;font-size:24px;font-weight:800;margin:0 0 6px">Test Complete!</h2>
+        <p style="color:#8b909f;font-size:14px;margin:0 0 28px">Here's how you performed</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px">
           <div style="background:rgba(64,229,108,0.1);border:1px solid rgba(64,229,108,0.2);border-radius:14px;padding:16px">
-            <div style="font-size:28px;font-weight:800;color:#40e56c">${correct}</div>
+            <div style="font-size:30px;font-weight:800;color:#40e56c">${correct}</div>
             <div style="font-size:11px;color:#8b909f;margin-top:4px">Correct</div>
           </div>
           <div style="background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.2);border-radius:14px;padding:16px">
-            <div style="font-size:28px;font-weight:800;color:#f87171">${wrong}</div>
+            <div style="font-size:30px;font-weight:800;color:#f87171">${wrong}</div>
             <div style="font-size:11px;color:#8b909f;margin-top:4px">Wrong</div>
           </div>
           <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:16px">
-            <div style="font-size:28px;font-weight:800;color:#8b909f">${skipped}</div>
+            <div style="font-size:30px;font-weight:800;color:#8b909f">${unattempted}</div>
             <div style="font-size:11px;color:#8b909f;margin-top:4px">Skipped</div>
           </div>
         </div>
-        <div style="font-size:14px;color:#8b909f;margin-bottom:24px">
-          Score: <strong style="color:#adc7ff">${total > 0 ? Math.round(correct/total*100) : 0}%</strong>
-          &nbsp;·&nbsp; ${correct * 4 - wrong} marks (NEET scoring)
+        <div style="background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.2);border-radius:14px;padding:18px;margin-bottom:24px">
+          <div style="font-size:12px;color:#8b909f;margin-bottom:6px">NEET Score (+4 / -1)</div>
+          <div style="font-size:36px;font-weight:800;color:#adc7ff">${score}</div>
+          <div style="font-size:12px;color:#8b909f;margin-top:6px">${pct}% accuracy · ${answered} of ${total} attempted</div>
         </div>
         <div style="display:flex;gap:12px">
-          <button onclick="window.history.back()" style="flex:1;padding:12px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);color:#dae2fd;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px">← Back</button>
-          <button onclick="this.closest('div[style]').remove();document.querySelector('.main-content').style.paddingTop=''" style="flex:1;padding:12px;background:#1a73e8;border:none;color:#fff;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px">Review</button>
+          <button onclick="window.history.back()" style="flex:1;padding:13px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.15);color:#dae2fd;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px;font-family:inherit">← Back</button>
+          <button onclick="this.closest('[style*=fixed]').remove()" style="flex:1;padding:13px;background:#2563eb;border:none;color:#fff;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px;font-family:inherit">Review Answers</button>
         </div>
       </div>`;
     document.body.appendChild(ov);
   },
+
+  /* ═══════════════════════════════════════════════════════
+     TEST MODE — Full-screen exam UI
+     ═══════════════════════════════════════════════════════ */
+
+  async _initTestMode() {
+    // Activate the full-screen overlay
+    const root = document.getElementById('test-mode-root');
+    if (root) root.classList.add('active');
+
+    // Set title
+    const chapTitle = document.getElementById('meta-chapter-name')?.textContent
+                   || document.title.split('—')[0].trim();
+    const titleEl = document.getElementById('tm-title');
+    if (titleEl) titleEl.textContent = chapTitle + ' Test';
+
+    // Set section label in navigator
+    const navSec = document.getElementById('tm-nav-section');
+    if (navSec) navSec.textContent = chapTitle + ' Section';
+
+    // Init state
+    this.testAllQuestions = [];
+    this.testCurrentIdx   = 0;
+    this.testAnswers      = {};    // { idx: 'A'|'B'|'C'|'D' }
+    this.testMarked       = new Set();
+    this.testVisited      = new Set();
+    this._pendingTestSel  = null;
+
+    // Show loading
+    const main = document.getElementById('tm-main');
+    if (main) main.innerHTML = '<div style="color:#8b909f;text-align:center;padding:80px;font-size:15px">⏳ Loading questions…</div>';
+
+    // Fetch ALL questions (limit=9999)
+    const yearParam = this.testYears.length > 0 ? `&years=${this.testYears.join(',')}` : '';
+    const url = `/api/questions/${this.chapter}?page=1&limit=9999${yearParam}`;
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      this.testAllQuestions = data.questions || [];
+      if (!this.testAllQuestions.length) {
+        if (main) main.innerHTML = '<div style="color:#f87171;text-align:center;padding:80px">No questions found for the selected years.</div>';
+        return;
+      }
+
+      // Update nav grid and start timer
+      this._updateTestNav();
+      this._startTestTimer();
+      this._testGoTo(0);
+    } catch(e) {
+      if (main) main.innerHTML = '<div style="color:#f87171;text-align:center;padding:80px">Failed to load questions. Please try again.</div>';
+    }
+  },
+
+  _startTestTimer() {
+    if (this.timer) clearInterval(this.timer);
+    const tick = () => {
+      if (this.testSecondsLeft <= 0) {
+        clearInterval(this.timer);
+        this._updateTestTimerEl('00:00', true);
+        this._testTimeUp();
+        return;
+      }
+      this.testSecondsLeft--;
+      const m = String(Math.floor(this.testSecondsLeft / 60)).padStart(2, '0');
+      const s = String(this.testSecondsLeft % 60).padStart(2, '0');
+      this._updateTestTimerEl(`${m}:${s}`, this.testSecondsLeft < 300);
+    };
+    this.timer = setInterval(tick, 1000);
+    tick();
+  },
+
+  _updateTestTimerEl(text, urgent = false) {
+    const el = document.getElementById('tm-timer');
+    if (!el) return;
+    el.textContent = '🕐 ' + text;
+    el.className = 'tm-hdr-timer' + (urgent ? ' urgent' : '');
+  },
+
+  _testGoTo(idx) {
+    if (idx < 0 || idx >= this.testAllQuestions.length) return;
+    this.testCurrentIdx = idx;
+    this.testVisited.add(idx);
+    this._pendingTestSel = this.testAnswers[idx] || null;
+    this._renderTestQuestion(idx);
+    this._updateTestNav();
+    // Scroll main area to top
+    const main = document.getElementById('tm-main');
+    if (main) main.scrollTop = 0;
+  },
+
+  _renderTestQuestion(idx) {
+    const q = this.testAllQuestions[idx];
+    if (!q || !q.options) return;
+    const savedKey = this.testAnswers[idx] || null;
+
+    const optHtml = Object.entries(q.options).map(([key, val]) => {
+      const isSel = savedKey === key;
+      return `
+        <div class="tm-opt${isSel ? ' selected' : ''}" onclick="Practice._testSelectOption('${key}')">
+          <div class="tm-opt-radio"></div>
+          <div class="tm-opt-label">${key}</div>
+          <div class="tm-opt-text">${val || 'N/A'}</div>
+        </div>`;
+    }).join('');
+
+    const main = document.getElementById('tm-main');
+    if (!main) return;
+    main.innerHTML = `
+      <div class="tm-q-meta">
+        <div class="tm-q-num">Question ${idx + 1} of ${this.testAllQuestions.length}</div>
+        <div class="tm-q-type">⊙ Single Choice</div>
+        <div class="tm-mark-pos">+4 Marks</div>
+        <div class="tm-mark-neg">-1 Mark</div>
+      </div>
+      <div class="tm-q-text">${q.question_text || ''}</div>
+      <div class="tm-options">${optHtml}</div>`;
+
+    // Render math
+    if (window.MathJax) {
+      MathJax.typesetPromise([main]).catch(() => {});
+    }
+  },
+
+  _testSelectOption(key) {
+    this._pendingTestSel = key;
+    document.querySelectorAll('.tm-opt').forEach(el => {
+      const lbl = el.querySelector('.tm-opt-label');
+      el.classList.toggle('selected', lbl && lbl.textContent.trim() === key);
+    });
+  },
+
+  _testSaveAndNext() {
+    const idx = this.testCurrentIdx;
+    if (this._pendingTestSel) {
+      this.testAnswers[idx] = this._pendingTestSel;
+    }
+    this._updateTestNav();
+    const next = idx + 1;
+    if (next < this.testAllQuestions.length) {
+      this._testGoTo(next);
+    } else {
+      // Last question — offer to end
+      if (confirm('You have reached the last question. End the test now?')) {
+        this._endTest();
+      }
+    }
+  },
+
+  _testMarkForReview() {
+    const idx = this.testCurrentIdx;
+    if (this._pendingTestSel) {
+      this.testAnswers[idx] = this._pendingTestSel;
+    }
+    this.testMarked.add(idx);
+    this._updateTestNav();
+    const next = idx + 1;
+    if (next < this.testAllQuestions.length) {
+      this._testGoTo(next);
+    }
+  },
+
+  _testNav(delta) {
+    const next = this.testCurrentIdx + delta;
+    if (next >= 0 && next < this.testAllQuestions.length) {
+      // Save current pending selection before navigating
+      if (this._pendingTestSel) {
+        this.testAnswers[this.testCurrentIdx] = this._pendingTestSel;
+      }
+      this._testGoTo(next);
+    }
+  },
+
+  _updateTestNav() {
+    const grid = document.getElementById('tm-nav-grid');
+    if (!grid || !this.testAllQuestions) return;
+    grid.innerHTML = this.testAllQuestions.map((_, i) => {
+      let cls = 'tm-nav-pill';
+      if (i === this.testCurrentIdx)     cls += ' current';
+      else if (this.testMarked.has(i))   cls += ' marked';
+      else if (this.testAnswers[i])      cls += ' answered';
+      else if (this.testVisited.has(i))  cls += ' not-answered';
+      return `<button class="${cls}" onclick="Practice._testGoTo(${i})">${i + 1}</button>`;
+    }).join('');
+  },
+
 
   async goToGlobalQuestion(globalIndex) {
     if (globalIndex < 0 || globalIndex >= this.total) return;
