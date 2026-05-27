@@ -1260,10 +1260,25 @@ const Practice = {
     const url = `/api/questions/${this.chapter}?page=1&limit=9999${yearParam}`;
     try {
       const res = await fetch(url);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.detail || `HTTP ${res.status}`);
+      }
       const data = await res.json();
       this.testAllQuestions = data.questions || [];
+
+      // Fallback: if year filter returned 0 results, load all years
+      if (!this.testAllQuestions.length && this.testYears.length > 0) {
+        toast('No questions for selected year(s) — loading all years', 'warn');
+        const fallbackUrl = `/api/questions/${this.chapter}?page=1&limit=9999`;
+        const r2 = await fetch(fallbackUrl);
+        const d2 = await r2.json();
+        this.testAllQuestions = d2.questions || [];
+        this.testYears = []; // clear so nav label doesn't show stale years
+      }
+
       if (!this.testAllQuestions.length) {
-        if (main) main.innerHTML = '<div style="color:#f87171;text-align:center;padding:80px">No questions found for the selected years.</div>';
+        if (main) main.innerHTML = '<div style="color:#f87171;text-align:center;padding:80px">No questions found for this chapter.</div>';
         return;
       }
 
@@ -1272,7 +1287,8 @@ const Practice = {
       this._startTestTimer();
       this._testGoTo(0);
     } catch(e) {
-      if (main) main.innerHTML = '<div style="color:#f87171;text-align:center;padding:80px">Failed to load questions. Please try again.</div>';
+      console.error('Test mode load error:', e);
+      if (main) main.innerHTML = `<div style="color:#f87171;text-align:center;padding:80px">Failed to load questions: ${e.message}</div>`;
     }
   },
 

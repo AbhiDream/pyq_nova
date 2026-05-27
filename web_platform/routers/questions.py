@@ -246,10 +246,12 @@ def get_questions(
         with db_cursor() as cur:
             # Total count
             if year_list:
-                placeholders = ','.join(['%s'] * len(year_list))
+                # Cast to text to handle both INTEGER and VARCHAR year columns
+                year_strs = [str(y) for y in year_list]
+                placeholders = ','.join(['%s'] * len(year_strs))
                 cur.execute(
-                    f"SELECT COUNT(*) AS cnt FROM neet_pyqs WHERE chapter = %s AND year IN ({placeholders})",
-                    (chapter_id, *year_list)
+                    f"SELECT COUNT(*) AS cnt FROM neet_pyqs WHERE chapter = %s AND CAST(year AS TEXT) IN ({placeholders})",
+                    (chapter_id, *year_strs)
                 )
             elif year:
                 cur.execute(
@@ -272,10 +274,11 @@ def get_questions(
                 FROM neet_pyqs
             """
             if year_list:
-                placeholders = ','.join(['%s'] * len(year_list))
+                year_strs = [str(y) for y in year_list]
+                placeholders = ','.join(['%s'] * len(year_strs))
                 cur.execute(
-                    base_cols + f" WHERE chapter = %s AND year IN ({placeholders}) ORDER BY year DESC, id LIMIT %s OFFSET %s",
-                    (chapter_id, *year_list, limit, offset)
+                    base_cols + f" WHERE chapter = %s AND CAST(year AS TEXT) IN ({placeholders}) ORDER BY year DESC, id LIMIT %s OFFSET %s",
+                    (chapter_id, *year_strs, limit, offset)
                 )
             elif year:
                 cur.execute(
