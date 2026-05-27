@@ -1356,10 +1356,16 @@ const Practice = {
       <div class="tm-q-text">${q.question_text || ''}</div>
       <div class="tm-options">${optHtml}</div>`;
 
-    // Render math
-    if (window.MathJax) {
-      MathJax.typesetPromise([main]).catch(() => {});
-    }
+    // Render math — safe for both MathJax v2 and v3
+    try {
+      if (window.MathJax) {
+        if (typeof MathJax.typesetPromise === 'function') {
+          MathJax.typesetPromise([main]).catch(() => {});
+        } else if (MathJax.Hub) {
+          MathJax.Hub.Queue(['Typeset', MathJax.Hub, main]);
+        }
+      }
+    } catch(_) {}
   },
 
   _testSelectOption(key) {
