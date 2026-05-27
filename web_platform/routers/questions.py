@@ -31,19 +31,6 @@ def sanitize_latex(raw: str) -> str:
         return raw
     result = raw.strip()
     
-    # Pass A: Strip outer $$ ... $$ or $ ... $ wrappers
-    if result.startswith('$$') and result.endswith('$$'):
-        result = result[2:-2].strip()
-    elif result.startswith('$') and result.endswith('$'):
-        result = result[1:-1].strip()
-        
-    # Pass B: Flatten all \text{ ... } blocks
-    # Non-greedy match to replace \text{anything} with anything
-    result = re.sub(r'\\text\s*\{\s*(.*?)\s*\}', r'\1', result)
-    
-    # Pass C: Clean any orphaned double dollars left over
-    result = re.sub(r'\$\$\s*\$\$', '', result)
-    
     lines = result.split('\n')
     lines = [re.sub(r'[ \t]+', ' ', line).strip() for line in lines]
     result = '\n'.join(lines)

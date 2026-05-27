@@ -1405,7 +1405,7 @@ const Practice = {
 
     // ── Question image (constrained height so it doesn't dominate) ──
     const qImgHtml = q.image_url
-      ? `<div style="margin:4px 0 16px"><img src="${q.image_url}" style="max-width:100%;max-height:400px;object-fit:contain;border-radius:8px;display:block" onerror="this.style.display='none'"></div>`
+      ? `<div style="margin:4px 0 16px"><img src="${q.image_url}" style="max-width:100%;max-height:240px;object-fit:contain;border-radius:8px;display:block" onerror="this.style.display='none'"></div>`
       : '';
 
     // ── Options-image block (single diagram for all options) ──
