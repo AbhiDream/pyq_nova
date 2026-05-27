@@ -178,6 +178,7 @@
   height: 100%;
   border-radius: 3px;
   transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
 /* ── Mode Selection Modal ─────────────────────────────────────────── */
 .mm-overlay {
   position: fixed; inset: 0;
@@ -520,8 +521,13 @@ function renderChapters(chapters) {
       badgeText = c.weightage || 'Medium Weightage';
     }
 
+    const safeName = c.name.replace(/"/g, '&quot;');
+
     return `
-      <div class="ch-card" style="animation-delay:${i*30}ms" onclick="openModeModal('${c.slug}', ${JSON.stringify(c.name)}, ${c.count}, ${c.max_year || 2026})">
+      <div class="ch-card" style="animation-delay:${i*30}ms"
+           data-slug="${c.slug}" data-name="${safeName}"
+           data-count="${c.count}" data-year="${c.max_year||2026}"
+           onclick="openModeModal(this.dataset.slug, this.dataset.name, +this.dataset.count, +this.dataset.year)">
         <div class="ch-card-top">
           <span class="ch-badge ${badgeCss}">${badgeText}</span>
           <i data-lucide="more-vertical" class="ch-card-menu"></i>
