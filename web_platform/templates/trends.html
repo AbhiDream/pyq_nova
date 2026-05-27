@@ -122,6 +122,80 @@
 .tr-group-chips{display:flex;flex-wrap:wrap;gap:6px;}
 .tr-group-chip{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:all .2s;}
 .tr-group-chip:hover{opacity:.8;}
+
+/* ─── Mobile Responsive ─────────────────────────── */
+@media(max-width:768px){
+  .tr-shell{
+    padding:0 12px 90px;   /* room for bottom nav */
+    overflow-x:hidden;
+  }
+  .tr-topbar{
+    padding:16px 0 14px;
+    gap:10px;
+  }
+  .tr-title{font-size:20px;}
+  .tr-subtitle{font-size:11px;}
+  .btn-refresh{font-size:12px;padding:6px 12px;}
+
+  /* Stats row → 2 columns */
+  .tr-stats-row{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+  .tr-stat-card{padding:14px;}
+  .tr-stat-value{font-size:20px;}
+
+  /* Body → single column */
+  .tr-body{grid-template-columns:1fr;gap:14px;}
+
+  /* Left panel (chapter list) */
+  .tr-panel{padding:14px;border-radius:14px;}
+  .tr-controls{gap:6px;}
+  .tr-search{font-size:12px;padding:7px 11px;}
+  .tr-sort-row{gap:4px;flex-wrap:wrap;}
+  .tr-sort-btn{font-size:10px;padding:4px 8px;}
+
+  /* Chapter list items */
+  .tr-chapter-list{max-height:none;overflow-y:visible;}
+  .tr-chap-item{padding:10px 10px;}
+  .tr-chap-name{font-size:12px;}
+  .tr-chap-count{font-size:11px;}
+
+  /* Score bar — don't overflow */
+  .tr-score-wrap{gap:5px;}
+  .tr-score-val{width:24px;font-size:9px;}
+  .tr-3yr-label{width:36px;font-size:9px;}
+  .tr-3yr-num{width:14px;font-size:9px;}
+
+  /* Explainer */
+  .tr-metric-row{grid-template-columns:1fr 1fr;gap:7px;}
+  .tr-metric-pts{font-size:15px;}
+  .tr-metric-desc{font-size:9px;}
+
+  /* Right panel: detail view */
+  .tr-detail-panel{padding:14px;border-radius:14px;}
+  .tr-detail-grid{grid-template-columns:1fr 1fr;gap:7px;}
+  .tr-analysis-row{grid-template-columns:1fr;gap:10px;}
+  .tr-donut-wrap{height:160px;}
+  .tr-insights-grid{grid-template-columns:1fr 1fr;gap:6px;}
+  .tr-chart-wrap{height:180px;}
+  .tr-heatmap-strip{grid-template-columns:repeat(11,1fr);gap:3px;}
+
+  /* Breakdown labels */
+  .tr-bk-label{width:80px;font-size:10px;}
+  .tr-bk-pts{width:28px;font-size:10px;}
+
+  /* Tabs */
+  .tr-tabs{gap:6px;}
+  .tr-tab{padding:7px 14px;font-size:12px;}
+
+  /* Contain everything */
+  .tr-shell *{max-width:100%;}
+  .tr-chap-row1{flex-wrap:wrap;gap:4px;}
+}
+
+@media(max-width:400px){
+  .tr-stats-row{grid-template-columns:1fr;}
+  .tr-metric-row{grid-template-columns:1fr;}
+  .tr-shell{padding:0 8px 90px;}
+}
 </style>
 {% endblock %}
 
