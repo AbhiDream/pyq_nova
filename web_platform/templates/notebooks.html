@@ -47,7 +47,7 @@ async function loadNotebooks() {
   }
   grid.innerHTML = data.notebooks.map(nb => `
     <div onclick="loadQuestions(${nb.id}, '${nb.name}')" style="
-      background:#1C2333;border:1px solid rgba(255,255,255,0.07);border-radius:16px;
+      background:#0d1628;border:1px solid rgba(255,255,255,0.07);border-radius:16px;
       padding:20px;cursor:pointer;transition:all 0.15s;
     " onmouseover="this.style.borderColor='rgba(255,255,255,0.2)'"
        onmouseout="this.style.borderColor='rgba(255,255,255,0.07)'">
@@ -131,7 +131,7 @@ async function loadQuestions(notebookId, name) {
   }
   
   list.innerHTML = data.questions.map(q => `
-    <div style="background:#1C2333;border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:18px">
+    <div style="background:#0d1628;border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:18px">
       <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
         <span style="background:rgba(29,212,192,0.12);color:#1DD4C0;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">${q.subject?.toUpperCase()}</span>
         <span style="background:rgba(255,107,53,0.12);color:#FF6B35;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">NEET ${q.year}</span>
