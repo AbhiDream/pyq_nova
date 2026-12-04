@@ -59,7 +59,14 @@ class db_cursor:
         return self.cur
 
     def __exit__(self, exc_type, *_):
-        if exc_type:
+        try:
+            if exc_type:
+                self.conn.rollback()
+            else:
+                self.conn.commit()
+        except Exception:
             self.conn.rollback()
-        self.cur.close()
-        put_conn(self.conn)
+            raise
+        finally:
+            self.cur.close()
+            put_conn(self.conn)

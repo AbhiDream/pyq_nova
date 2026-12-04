@@ -1,11 +1,27 @@
 /* ── PYQNova — app.js ───────────────────────────────────────────────────── */
 
-/* ── MathJax Config (must be before MathJax CDN loads) ─────────────────── */
-window.MathJax = {
-  tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
-  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea'] },
-  startup: { typeset: false }
-};
+// MathJax is configured in base.html before its script loads.
+// Do not replace window.MathJax here: it may already contain the live renderer.
+
+// Scraped prose sometimes sits inside one unbreakable inline math expression.
+// Move simple top-level text runs into HTML, keeping symbols as inline math.
+function wrapQuestionProse(value) {
+  return value.replace(/\\\(([\s\S]*?)\\\)/g, (original, math) => {
+    const runs = [...math.matchAll(/\\text\s*\{([^{}]*)\}/g)];
+    if (!runs.length) return original;
+    const outside = math.replace(/\\text\s*\{([^{}]*)\}/g, '');
+    // Leave nested expressions and TeX commands intact.
+    if (/[{}\\]/.test(outside) || runs.some(run => /[\\<>]/.test(run[1]))) return original;
+    let result = '', offset = 0;
+    const inline = text => text.trim() ? `\\(${text.trim()}\\)` : text;
+    for (const run of runs) {
+      result += inline(math.slice(offset, run.index));
+      result += run[1].replace(/&/g, '&amp;');
+      offset = run.index + run[0].length;
+    }
+    return result + inline(math.slice(offset));
+  });
+}
 
 /* ── LocalStorage Progress Manager ─────────────────────────────────────── */
 const Progress = {
@@ -532,7 +548,7 @@ const Practice = {
       return s;
     };
 
-    const qText = unescapeLatex(q.question_text || '');
+    const qText = wrapQuestionProse(unescapeLatex(q.question_text || ''));
     const qSol = (() => {
       let rawSol = unescapeLatex(q.solution || 'Solution not available.');
 
@@ -707,7 +723,7 @@ const Practice = {
       // Unescape option text before checking if it's an image
       let optContent = unescapeLatex(v);
       if (optContent && (typeof optContent === 'string') && (optContent.startsWith('extracted_images/') || optContent.endsWith('.png') || optContent.endsWith('.jpg') || optContent.endsWith('.jpeg'))) {
-     let srcPath = optContent.startsWith('http') ? optContent : `https://dmfvojxpcxqndfudwhmy.supabase.co/storage/v1/object/public/question-images/${optContent.split('/').pop()}`;
+     let srcPath = optContent.startsWith('http') ? optContent : (optContent.startsWith('/') ? optContent : `/${optContent.startsWith('extracted_images/') ? optContent : 'images/questions/' + optContent.split('/').pop()}`);
         optContent = `<img src="${srcPath}" class="option-image" onload="Practice.autoBlendImage(this)">`;
       }
       return `<button class="option-btn" id="opt-${k}" onclick="Practice.selectAnswer('${k}', '${q.correct_answer}', '${q.id}')">
@@ -1352,13 +1368,12 @@ const Practice = {
     };
 
     // ── Image helpers ──
-    const SUPABASE = 'https://dmfvojxpcxqndfudwhmy.supabase.co/storage/v1/object/public/question-images';
     const isImgPath = v => v && typeof v === 'string' &&
       (v.startsWith('extracted_images/') || v.endsWith('.png') || v.endsWith('.jpg') || v.endsWith('.jpeg'));
-    const toImgSrc = p => p ? (p.startsWith('http') ? p : `${SUPABASE}/${p.split('/').pop()}`) : '';
+    const toImgSrc = p => p ? (p.startsWith('http') || p.startsWith('/') ? p : `/${p.startsWith('extracted_images/') ? p : 'images/questions/' + p.split('/').pop()}`) : '';
 
     // ── Question text (with LaTeX unescaping) ──
-    let qTextHtml = unescapeLatex(q.question_text || '');
+    let qTextHtml = wrapQuestionProse(unescapeLatex(q.question_text || ''));
 
     // ── Match-the-Column table (identical to practice renderQuestion) ──
     if (q.match_list_parsed) {

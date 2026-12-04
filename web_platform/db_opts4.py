@@ -1,6 +1,7 @@
+from config import DB_PASS
 import psycopg2
 
-conn = psycopg2.connect(dbname='neet_db', user='postgres', password='Dream@1234', host='localhost')
+conn = psycopg2.connect(dbname='neet_db', user='postgres', password=DB_PASS, host='localhost')
 cur = conn.cursor()
 cur.execute("SELECT id, question_text FROM neet_pyqs WHERE question_text LIKE '%.png%' OR question_text LIKE '%.jpg%' LIMIT 5")
 rows = cur.fetchall()

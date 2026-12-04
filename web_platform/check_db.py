@@ -1,5 +1,6 @@
+from config import DB_PASS
 import psycopg2
-conn = psycopg2.connect(host='127.0.0.1', dbname='neet_db', user='postgres', password='Dream@1234', port='5432')
+conn = psycopg2.connect(host='127.0.0.1', dbname='neet_db', user='postgres', password=DB_PASS, port='5432')
 cur = conn.cursor()
 
 # Check columns in neet_pyqs

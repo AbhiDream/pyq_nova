@@ -1,5 +1,7 @@
 # Environments
 .env
+.env.*
+!.env.example
 .venv
 env/
 venv/
@@ -36,6 +38,7 @@ MANIFEST
 *.db
 *.log
 *.zip
+rag/chroma_store/
 
 # Visual Studio Code
 .vscode/

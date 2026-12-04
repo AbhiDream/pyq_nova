@@ -7,6 +7,12 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi.responses import JSONResponse, RedirectResponse
 from starlette.middleware.sessions import SessionMiddleware
+from starlette.middleware.base import BaseHTTPMiddleware
+
+# ── Dev Mode ─────────────────────────────────────────────────────────────────
+# Set to False when you want to re-enable the login screen
+DEV_MODE = False  # Configured after local environment is loaded below.
+DEV_USER = {"id": 1, "email": "dev@local.host", "name": "Dev User", "picture": ""}
 
 from config import (
     APP_TITLE, APP_VERSION,
@@ -14,6 +20,9 @@ from config import (
     CHARACTERS_DIR, QUESTION_IMAGES_DIR, EXTRACTED_IMAGES_DIR,
     SUBJECT_META, TOTAL_QUESTIONS, SECRET_KEY,
 )
+DEV_MODE = os.getenv("DEV_MODE", "false").lower() == "true" and not os.getenv("VERCEL")
+ENABLE_RAG = os.getenv("ENABLE_RAG", "false").lower() == "true" and not os.getenv("VERCEL")
+
 from database import create_pool, close_pool, db_cursor
 from routers import subjects, chapters, questions, analyze, notebooks, auth, progress, trends, ai_questions
 
@@ -64,7 +73,7 @@ async def lifespan(app: FastAPI):
         not os.path.exists(trends_file) or
         (time.time() - os.path.getmtime(trends_file)) > 86400
     )
-    if needs_compute:
+    if needs_compute and not os.getenv("VERCEL"):
         def _bg_compute():
             logger.info("Trends data missing/stale — computing in background...")
             try:
@@ -83,7 +92,24 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title=APP_TITLE, version=APP_VERSION, lifespan=lifespan)
-app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY)
+
+# ── Dev Auto-Login Middleware ─────────────────────────────────────────────────
+# Middleware is processed LIFO: SessionMiddleware must be added AFTER
+# DevAutoLoginMiddleware so it wraps the outer layer and populates the session
+# before our dev middleware reads it.
+if DEV_MODE:
+    class DevAutoLoginMiddleware(BaseHTTPMiddleware):
+        async def dispatch(self, request: Request, call_next):
+            # Skip static assets
+            if not request.url.path.startswith(("/static", "/characters", "/images", "/extracted_images")):
+                if not request.session.get("user"):
+                    request.session["user"] = DEV_USER
+            return await call_next(request)
+    app.add_middleware(DevAutoLoginMiddleware)
+    logger.info("\U0001f513 DEV_MODE enabled — login bypassed (set DEV_MODE=False to re-enable)")
+
+# SessionMiddleware added last so it runs outermost (wraps everything above)
+app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY, https_only=bool(os.getenv("VERCEL")))
 # Static mounts
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
@@ -111,6 +137,9 @@ app.include_router(auth.router)
 app.include_router(progress.router)
 app.include_router(trends.router)
 app.include_router(ai_questions.router)
+if ENABLE_RAG:
+    from routers import rag_router
+    app.include_router(rag_router.router)
 
 @app.get("/ai-practice")
 def ai_practice_page(request: Request):
@@ -119,6 +148,14 @@ def ai_practice_page(request: Request):
     return templates.TemplateResponse(
         "ai_practice.html", {"request": request, "user": request.session.get("user")}
     )
+
+@app.get("/rag-dashboard")
+def rag_dashboard_page(request: Request):
+    if not ENABLE_RAG:
+        return JSONResponse({"detail": "RAG is disabled"}, status_code=404)
+    if not request.session.get("user"):
+        return RedirectResponse(url="/login")
+    return templates.TemplateResponse("rag_dashboard.html", {"request": request, "user": request.session.get("user")})
 
 @app.get("/trends")
 def trends_page(request: Request):
@@ -131,6 +168,66 @@ def notebooks_page(request: Request):
     if not request.session.get("user"):
         return RedirectResponse(url="/login")
     return templates.TemplateResponse("notebooks.html", {"request": request, "user": request.session.get("user")})
+
+@app.get("/mock-tests")
+def mock_tests_list_page(request: Request):
+    if not request.session.get("user"):
+        return RedirectResponse(url="/login")
+
+    # Read the generated JSON files in static/mock_tests
+    import glob, json
+    mock_dir = os.path.join(STATIC_DIR, "mock_tests")
+    mocks = []
+    actual_papers = []
+
+    if os.path.exists(mock_dir):
+        # Load AI Predicted Mocks
+        for file in sorted(glob.glob(os.path.join(mock_dir, "mock_*.json"))):
+            try:
+                with open(file, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    mocks.append({
+                        "id": file.split(os.sep)[-1].replace(".json", ""),
+                        "title": data.get("title", "Mock Test"),
+                        "total_questions": data.get("total_questions", 180),
+                        "duration_minutes": data.get("duration_minutes", 200)
+                    })
+            except: pass
+
+        # Load Actual Previous Year Papers
+        for file in sorted(glob.glob(os.path.join(mock_dir, "actual_*.json"))):
+            try:
+                with open(file, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    actual_papers.append({
+                        "id": file.split(os.sep)[-1].replace(".json", ""),
+                        "title": data.get("title", "NEET Paper"),
+                        "total_questions": data.get("total_questions", 180),
+                        "duration_minutes": data.get("duration_minutes", 200)
+                    })
+            except: pass
+
+    return templates.TemplateResponse("mock_tests_list.html", {
+        "request": request,
+        "user": request.session.get("user"),
+        "mocks": mocks,
+        "actual_papers": actual_papers
+    })
+
+@app.get("/mock-tests/{test_id}")
+def mock_test_cbt_page(request: Request, test_id: str):
+    if not request.session.get("user"):
+        return RedirectResponse(url="/login")
+
+    # Ensure test exists
+    if not os.path.exists(os.path.join(STATIC_DIR, "mock_tests", f"{test_id}.json")):
+        return RedirectResponse(url="/mock-tests")
+
+    return templates.TemplateResponse("mock_test_cbt.html", {
+        "request": request,
+        "user": request.session.get("user"),
+        "test_id": test_id
+    })
 
 @app.get("/")
 def dashboard(request: Request):
@@ -181,7 +278,7 @@ def practice_page(request: Request, chapter: str):
     subject = "biology"  # default fallback
     try:
         with db_cursor() as cur:
-            cur.execute("SELECT subject FROM neet_questions WHERE chapter = %s LIMIT 1", (chapter,))
+            cur.execute("SELECT subject FROM neet_pyqs WHERE chapter = %s LIMIT 1", (chapter,))
             row = cur.fetchone()
             if row and row["subject"]:
                 subject = row["subject"].lower()

@@ -1,3 +1,4 @@
+from config import DB_PASS
 import psycopg2
 import re
 import json
@@ -6,7 +7,7 @@ import json
 conn_params = {
     "dbname": "neet_db",
     "user": "postgres",
-    "password": "Dream@1234", # <--- Apna password yahan daalein
+    "password": DB_PASS, # <--- Apna password yahan daalein
     "host": "127.0.0.1",
     "port": "5432"
 }

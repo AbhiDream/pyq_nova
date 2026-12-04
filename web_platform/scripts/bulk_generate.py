@@ -1,3 +1,4 @@
+from config import DB_PASS
 """
 bulk_generate.py -- PYQNova AI Question Bank Generator
 Generates NEET-style MCQs using Gemini 1.5 Pro and stores them in PostgreSQL.
@@ -35,7 +36,7 @@ logger = logging.getLogger("bulk_gen")
 
 DB_PARAMS = {
     "host": "localhost", "dbname": "neet_db",
-    "user": "postgres", "password": "Dream@1234", "port": "5432"
+    "user": "postgres", "password": DB_PASS, "port": "5432"
 }
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")

@@ -94,15 +94,16 @@
       <span class="nav-text">AI Practice</span>
     </a>
 
+    <a href="/mock-tests" class="nav-item {% if request.url.path == '/mock-tests' %}active{% endif %}" id="nav-tests">
+      <i data-lucide="file-text"></i>
+      <span class="nav-text">Mock Tests</span>
+    </a>
+
     <a href="/notebooks" class="nav-item {% if request.url.path == '/notebooks' %}active{% endif %}">
       <i data-lucide="bookmark"></i>
       <span class="nav-text">Notebooks</span>
     </a>
 
-    <a href="#" class="nav-item" id="nav-tests">
-      <i data-lucide="file-text"></i>
-      <span class="nav-text">Mock Tests</span>
-    </a>
 
     <a href="#" class="nav-item" id="nav-performance">
       <i data-lucide="bar-chart-2"></i>
@@ -187,7 +188,7 @@
 <script>
   window.USER_LOGGED_IN = {% if user %}true{% else %}false{% endif %};
 </script>
-<script src="/static/js/app.js?v=2.42"></script>
+<script src="/static/js/app.js?v=2.45"></script>
 <script>
   // Init Lucide icons
   if (window.lucide) lucide.createIcons();

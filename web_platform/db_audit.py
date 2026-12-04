@@ -1,7 +1,8 @@
+from config import DB_PASS
 import psycopg2
 import json, os, re
 
-conn = psycopg2.connect(dbname='neet_db', user='postgres', password='Dream@1234', host='localhost')
+conn = psycopg2.connect(dbname='neet_db', user='postgres', password=DB_PASS, host='localhost')
 cur = conn.cursor()
 
 # Find questions with all-blank options

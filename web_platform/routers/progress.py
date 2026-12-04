@@ -72,12 +72,12 @@ async def get_chapter_progress(request: Request, chapter: str):
         return JSONResponse({"progress": {}})
 
     try:
-        # We join with neet_questions to only get progress for this chapter
+        # We join with neet_pyqs to only get progress for this chapter
         with db_cursor() as cur:
             cur.execute("""
                 SELECT p.question_id, p.status, p.selected_option 
                 FROM user_progress p
-                JOIN neet_questions q ON p.question_id = q.id
+                JOIN neet_pyqs q ON p.question_id = q.id
                 WHERE p.user_id = %s AND q.chapter = %s
             """, (user["id"], chapter))
             rows = cur.fetchall()

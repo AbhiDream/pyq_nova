@@ -1,3 +1,4 @@
+from config import DB_PASS
 """
 repair_match_list_format.py
 ======================================================================
@@ -43,7 +44,7 @@ DB_PARAMS = {
     "host": "127.0.0.1",
     "dbname": "neet_db",
     "user": "postgres",
-    "password": "Dream@1234",
+    "password": DB_PASS,
     "port": "5432",
 }
 

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Test CBT - {{ test_id }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <script type="text/x-mathjax-config">
+        MathJax.Hub.Config({
+            tex2jax: {
+                inlineMath: [['$','$'], ['\\(','\\)']],
+                displayMath: [['$$','$$'], ['\\[','\\]']],
+                processEscapes: true
+            }
+        });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+    <style>
+        body { font-family: 'Open Sans', sans-serif; background-color: #fff; color: #333; }
+
+        /* TCS iON Specific Palette Shapes */
+        .shape-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 36px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            margin: 2px;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .status-unseen {
+            background-color: #f0f0f0;
+            color: #333;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* Pointy right edge for Answered / Not Answered */
+        .status-answered {
+            background-color: #5cb85c;
+            clip-path: polygon(0 0, 80% 0, 100% 50%, 80% 100%, 0 100%);
+            padding-right: 6px;
+        }
+
+        .status-unanswered {
+            background-color: #d9534f;
+            clip-path: polygon(0 0, 80% 0, 100% 50%, 80% 100%, 0 100%);
+            padding-right: 6px;
+        }
+
+        /* Circles for Marked */
+        .status-marked {
+            background-color: #5bc0de; /* Some exams use blue/purple, image uses purple #6a00ff */
+            background-color: #5a2c91;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+        }
+
+        .status-marked-answered {
+            background-color: #5a2c91;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            position: relative;
+        }
+
+        .status-marked-answered::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 10px;
+            height: 10px;
+            background-color: #5cb85c;
+            border-radius: 50%;
+            border: 1px solid #fff;
+        }
+
+        /* Legend variants (just for display, no cursor) */
+        .legend-shape { width: 36px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; font-size: 13px; }
+        .legend-unseen { background-color: #f0f0f0; color: #333; border: 1px solid #ccc; border-radius: 3px; }
+        .legend-unanswered { background-color: #e45a23; clip-path: polygon(0 0, 75% 0, 100% 50%, 75% 100%, 0 100%); padding-right: 4px; }
+        .legend-answered { background-color: #27ae60; clip-path: polygon(0 0, 75% 0, 100% 50%, 75% 100%, 0 100%); padding-right: 4px; }
+        .legend-marked { background-color: #5a2c91; border-radius: 50%; width: 34px; height: 34px; }
+        .legend-marked-answered { background-color: #5a2c91; border-radius: 50%; width: 34px; height: 34px; position: relative; }
+        .legend-marked-answered::after {
+            content: ''; position: absolute; bottom: 0px; right: 0px; width: 10px; height: 10px; background-color: #27ae60; border-radius: 50%; border: 1px solid #fff;
+        }
+
+        /* Action Buttons */
+        .btn-action { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 2px; border: 1px solid transparent; cursor: pointer; }
+        .btn-green { background-color: #5cb85c; color: white; border-color: #4cae4c; }
+        .btn-green:hover { background-color: #449d44; }
+        .btn-white { background-color: #fff; color: #333; border-color: #ccc; }
+        .btn-white:hover { background-color: #e6e6e6; }
+        .btn-orange { background-color: #f0ad4e; color: white; border-color: #eea236; }
+        .btn-orange:hover { background-color: #ec971f; }
+        .btn-blue { background-color: #337ab7; color: white; border-color: #2e6da4; }
+        .btn-blue:hover { background-color: #286090; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 14px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-left: 1px solid #ccc; }
+        ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+        ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+        .question-text { font-size: 16px; line-height: 1.6; color: #333; }
+        .radio-custom { width: 16px; height: 16px; margin-right: 8px; margin-top: 2px; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden bg-white">
+
+    <!-- Top Header Profile Area -->
+    <header class="border-b border-gray-300 bg-white flex items-center justify-between p-2 h-24 shrink-0 relative overflow-hidden">
+        <!-- Optional faint background pattern here -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#000 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+        <div class="flex items-center gap-4 z-10">
+            <div class="w-20 h-20 border-2 border-gray-400 bg-gray-100 flex items-center justify-center rounded-sm ml-2 overflow-hidden">
+                <svg class="w-14 h-14 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+            <div class="text-sm">
+                <div class="mb-1"><span class="text-gray-600">Candidate Name : </span><span class="text-orange-500 font-bold uppercase">{{ user.name if user else 'Candidate' }}</span></div>
+                <div class="mb-1"><span class="text-gray-600">Exam Name : </span><span class="text-orange-500 font-bold" id="examNameText">NEET 2026</span></div>
+                <div class="flex items-center gap-2">
+                    <span class="text-gray-600">Remaining Time : </span>
+                    <span class="bg-blue-400 text-white font-bold px-3 py-0.5 rounded-full shadow-inner" id="timer">00:00</span>
+                    <div class="flex items-center gap-1 text-gray-700 ml-2 cursor-pointer border border-gray-300 px-2 py-0.5 rounded bg-gray-50 hover:bg-gray-100">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span class="text-xs font-semibold">Pause Test</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="z-10 mr-4">
+            <select class="border border-gray-300 text-sm px-4 py-1.5 rounded shadow-sm focus:outline-none">
+                <option>English</option>
+                <option>Hindi</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex overflow-hidden">
+
+        <!-- Left Side: Question Area -->
+        <div class="flex-1 flex flex-col min-w-0 bg-white border-r border-gray-300 relative">
+
+            <!-- Question Header -->
+            <div class="bg-white border-b border-gray-300 px-4 py-2 flex items-center justify-between shrink-0 shadow-sm z-10">
+                <h2 class="text-[17px] font-bold text-gray-700" style="font-family: 'Times New Roman', serif;">Question No <span id="qNum">1</span></h2>
+                <div class="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center text-white cursor-pointer shadow">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+            </div>
+
+            <!-- Question Content -->
+            <div class="flex-1 overflow-y-auto p-4 md:p-6" style="border-right: 1px solid #ccc;">
+                <div class="max-w-4xl">
+                    <div class="question-text mb-6" id="qText">
+                        Loading question...
+                    </div>
+
+                    <div class="space-y-3 mt-8" id="qOptions">
+                        <!-- Options generated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Actions -->
+            <div class="bg-white border-t border-gray-300 px-4 py-3 flex items-center justify-between shrink-0">
+                <div class="flex gap-2">
+                    <button onclick="saveAndNext()" class="btn-action btn-green shadow-sm">SAVE & NEXT</button>
+                    <button onclick="clearResponse()" class="btn-action btn-white shadow-sm">CLEAR</button>
+                    <button onclick="saveAndMarkForReview()" class="btn-action btn-orange shadow-sm ml-2">SAVE & MARK FOR REVIEW</button>
+                    <button onclick="markForReview()" class="btn-action btn-blue shadow-sm">MARK FOR REVIEW & NEXT</button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="bg-gray-100 border-t border-gray-300 h-10 px-4 flex items-center justify-between shrink-0">
+                <div class="flex gap-2">
+                    <button class="bg-white border border-gray-300 px-3 py-1 text-xs font-semibold hover:bg-gray-50 shadow-sm" onclick="renderQuestion(currentQIndex - 1)">&lt;&lt;BACK</button>
+                    <button class="bg-white border border-gray-300 px-3 py-1 text-xs font-semibold hover:bg-gray-50 shadow-sm" onclick="renderQuestion(currentQIndex + 1)">NEXT&gt;&gt;</button>
+                </div>
+                <button onclick="submitTest()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-1 text-sm font-semibold rounded shadow-sm border border-green-600">Submit</button>
+            </div>
+        </div>
+
+        <!-- Right Side: Palette & Collapse Button -->
+        <div class="w-[300px] bg-white flex flex-col shrink-0 relative">
+            <!-- Collapse Handle -->
+            <div class="absolute -left-[14px] top-1/2 -translate-y-1/2 w-[14px] h-[34px] bg-black text-white flex items-center justify-center cursor-pointer border border-black rounded-l shadow-md z-20">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
+            </div>
+
+            <!-- Legend Box -->
+            <div class="p-3 shrink-0">
+                <div class="border-2 border-dashed border-gray-400 p-2 pb-3">
+                    <div class="grid grid-cols-2 gap-y-3 gap-x-2 text-[11px] text-gray-600">
+                        <div class="flex items-center gap-1.5"><div class="legend-shape legend-unseen" id="cntUnseen">0</div> Not Visited</div>
+                        <div class="flex items-center gap-1.5"><div class="legend-shape legend-unanswered" id="cntUnanswered">0</div> Not Answered</div>
+                        <div class="flex items-center gap-1.5"><div class="legend-shape legend-answered" id="cntAnswered">0</div> Answered</div>
+                        <div class="flex items-center gap-1.5"><div class="legend-shape legend-marked" id="cntMarked">0</div> Marked for Review</div>
+                        <div class="flex items-start gap-1.5 col-span-2 mt-1">
+                            <div class="legend-shape legend-marked-answered" id="cntMarkedAns">0</div>
+                            <span class="leading-tight">Answered & Marked for Review (will be considered for evaluation)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sections Header (usually subject names) -->
+            <div class="bg-blue-600 text-white font-bold text-sm px-3 py-2 shrink-0 flex items-center justify-between" id="paletteHeader">
+                <span id="paletteTitle">Physics</span>
+                <div class="flex gap-1" id="sectionsMiniNav">
+                    <!-- Nav buttons -->
+                </div>
+            </div>
+
+            <!-- Palette Grid -->
+            <div class="flex-1 overflow-y-auto p-2 bg-[#eaf4fc]">
+                <div class="flex flex-wrap gap-1.5 justify-center" id="paletteGrid">
+                    <!-- Numbers generated here -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const testId = "{{ test_id }}";
+        let testData = null;
+        let allQuestions = [];
+        let currentQIndex = 0;
+        let timeLeft = 200 * 60; // seconds
+
+        let qStates = [];
+        let qAnswers = [];
+
+        async function init() {
+            try {
+                const res = await fetch(`/static/mock_tests/${testId}.json`);
+                testData = await res.json();
+                document.getElementById('examNameText').innerText = testData.title;
+                if (testData.duration_minutes) {
+                    timeLeft = testData.duration_minutes * 60;
+                }
+
+                let globalIdx = 0;
+                const sectionsMiniNav = document.getElementById('sectionsMiniNav');
+
+                for(const [subj, qs] of Object.entries(testData.sections)) {
+                    // Small section navigation buttons in palette header
+                    const btn = document.createElement('button');
+                    btn.className = "bg-white text-blue-600 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase hover:bg-gray-100";
+                    btn.innerText = subj.substring(0,3);
+                    btn.onclick = () => jumpToSection(subj);
+                    sectionsMiniNav.appendChild(btn);
+
+                    for(let i=0; i<qs.length; i++) {
+                        allQuestions.push({...qs[i], subject: subj, localNum: i+1});
+                        qStates.push('unseen');
+                        qAnswers.push(null);
+                        globalIdx++;
+                    }
+                }
+
+                startTimer();
+                renderQuestion(0);
+
+            } catch(e) {
+                alert("Error loading mock test. Please check the console.");
+                console.error(e);
+            }
+        }
+
+        function renderQuestion(index) {
+            if(index < 0 || index >= allQuestions.length) return;
+
+            // Mark previous as unanswered if it was unseen
+            if(qStates[currentQIndex] === 'unseen') {
+                qStates[currentQIndex] = 'unanswered';
+            }
+
+            currentQIndex = index;
+            const q = allQuestions[index];
+
+            document.getElementById('qNum').innerText = q.localNum;
+            document.getElementById('paletteTitle').innerText = q.subject;
+
+            // Format Question Text
+            let htmlContent = "";
+            if (q.match_list_parsed) {
+                const ml = q.match_list_parsed;
+                htmlContent += `<div class="mb-4 font-semibold text-[15px]">${ml.heading.replace(/\\n/g, '<br>')}</div>`;
+                htmlContent += `<div class="overflow-x-auto my-4"><table class="w-full text-left text-sm border-collapse border border-gray-400">`;
+
+                if (ml.col1_header || ml.col2_header) {
+                    htmlContent += `<thead><tr class="bg-gray-100">
+                        <th class="p-2 border border-gray-400 text-center w-10"></th>
+                        <th class="p-2 border border-gray-400">${ml.col1_header || 'List I'}</th>
+                        <th class="p-2 border border-gray-400 text-center w-10"></th>
+                        <th class="p-2 border border-gray-400">${ml.col2_header || 'List II'}</th>
+                    </tr></thead>`;
+                }
+
+                htmlContent += `<tbody>`;
+                ml.rows.forEach(row => {
+                    htmlContent += `
+                    <tr>
+                        <td class="p-2 border border-gray-400 font-bold text-center bg-gray-50">(${row.left_key})</td>
+                        <td class="p-2 border border-gray-400">${row.left_val}</td>
+                        <td class="p-2 border border-gray-400 font-bold text-center bg-gray-50">(${row.right_key})</td>
+                        <td class="p-2 border border-gray-400">${row.right_val}</td>
+                    </tr>`;
+                });
+                htmlContent += `</tbody></table></div>`;
+                if (ml.footer) {
+                    htmlContent += `<div class="mt-4 italic text-[15px]">${ml.footer.replace(/\\n/g, '<br>')}</div>`;
+                }
+            } else {
+                htmlContent = q.question_text.replace(/\n/g, '<br>');
+            }
+
+            if (q.image_path) {
+                let imgUrl = q.image_path;
+                if (imgUrl.includes('examside_data/images/')) imgUrl = imgUrl.split('examside_data/images/').pop();
+                if (!imgUrl.startsWith('http') && !imgUrl.startsWith('/')) imgUrl = `/images/questions/${imgUrl}`;
+                htmlContent += `<div class="mt-6"><img src="${imgUrl}" alt="Question Image" class="max-w-full max-h-[400px] border border-gray-300 p-1"></div>`;
+            }
+            document.getElementById('qText').innerHTML = htmlContent;
+
+            // Format Options
+            const optsContainer = document.getElementById('qOptions');
+            optsContainer.innerHTML = '';
+
+            if(q.options && q.options.length > 0) {
+                q.options.forEach((opt, i) => {
+                    const isChecked = qAnswers[index] === opt ? 'checked' : '';
+                    const imageOption = typeof opt === 'string' && /\.(png|jpe?g|webp)(?:[?#].*)?$/i.test(opt);
+                    const optionSrc = imageOption && !opt.startsWith('http') && !opt.startsWith('/')
+                        ? (opt.startsWith('extracted_images/') ? '/' + opt : '/images/questions/' + opt.split('/').pop()) : opt;
+                    const optionHtml = imageOption ? `<img src="${optionSrc}" alt="Option ${i + 1}" style="max-width:100%;max-height:240px;object-fit:contain">` : opt;
+
+                    optsContainer.innerHTML += `
+                        <label class="flex items-start cursor-pointer hover:bg-gray-50 p-1 -ml-1 rounded">
+                            <input type="radio" name="opt" class="radio-custom" onclick="selectOption(${index}, ${i})" ${isChecked}>
+                            <span class="text-[15px] text-gray-800 leading-snug"><span class="font-semibold mr-1">${i+1})</span> ${optionHtml}</span>
+                        </label>
+                    `;
+                });
+            }
+
+            if(qStates[index] === 'unseen') {
+                qStates[index] = 'unanswered';
+            }
+
+            if(window.MathJax) MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+            renderPalette();
+        }
+
+        function selectOption(qIdx, optIdx) {
+            const q = allQuestions[qIdx];
+            qAnswers[qIdx] = q.options[optIdx];
+            renderPalette();
+        }
+
+        function saveAndNext() {
+            if(qAnswers[currentQIndex] !== null) {
+                qStates[currentQIndex] = 'answered';
+            } else {
+                qStates[currentQIndex] = 'unanswered';
+            }
+            if(currentQIndex < allQuestions.length - 1) renderQuestion(currentQIndex + 1);
+            else renderPalette();
+        }
+
+        function saveAndMarkForReview() {
+            if(qAnswers[currentQIndex] !== null) {
+                qStates[currentQIndex] = 'marked-answered';
+            } else {
+                qStates[currentQIndex] = 'marked';
+            }
+            if(currentQIndex < allQuestions.length - 1) renderQuestion(currentQIndex + 1);
+            else renderPalette();
+        }
+
+        function markForReview() {
+            // Equivalent to plain mark for review (no save)
+            qStates[currentQIndex] = 'marked';
+            if(currentQIndex < allQuestions.length - 1) renderQuestion(currentQIndex + 1);
+            else renderPalette();
+        }
+
+        function clearResponse() {
+            qAnswers[currentQIndex] = null;
+            qStates[currentQIndex] = 'unanswered';
+            const radios = document.querySelectorAll('input[name="opt"]');
+            radios.forEach(r => r.checked = false);
+            renderPalette();
+        }
+
+        function jumpToSection(subj) {
+            const idx = allQuestions.findIndex(q => q.subject === subj);
+            if(idx !== -1) renderQuestion(idx);
+        }
+
+        function renderPalette() {
+            const grid = document.getElementById('paletteGrid');
+            grid.innerHTML = '';
+
+            const currentSubj = allQuestions[currentQIndex].subject;
+
+            allQuestions.forEach((q, i) => {
+                if(q.subject !== currentSubj) return;
+
+                const state = qStates[i];
+                let bgClass = 'status-unseen';
+                if(state === 'answered') bgClass = 'status-answered';
+                else if(state === 'unanswered') bgClass = 'status-unanswered';
+                else if(state === 'marked') bgClass = 'status-marked';
+                else if(state === 'marked-answered') bgClass = 'status-marked-answered';
+
+                grid.innerHTML += `
+                    <div onclick="renderQuestion(${i})" class="shape-btn ${bgClass}">
+                        ${q.localNum}
+                    </div>
+                `;
+            });
+
+            // Update counts
+            const counts = { unseen:0, unanswered:0, answered:0, marked:0, markedAns:0 };
+            qStates.forEach((s, idx) => {
+                if(allQuestions[idx].subject !== currentSubj) return; // Only count for current section or all? Standard shows all, but we can do all.
+            });
+            // Actually, TCS iON shows counts for the entire test or section? Usually section. Let's do all for simplicity.
+            const totalCounts = { unseen:0, unanswered:0, answered:0, marked:0, markedAns:0 };
+            qStates.forEach(s => {
+                if(s === 'unseen') totalCounts.unseen++;
+                else if(s === 'unanswered') totalCounts.unanswered++;
+                else if(s === 'answered') totalCounts.answered++;
+                else if(s === 'marked') totalCounts.marked++;
+                else if(s === 'marked-answered') totalCounts.markedAns++;
+            });
+
+            document.getElementById('cntUnseen').innerText = totalCounts.unseen;
+            document.getElementById('cntUnanswered').innerText = totalCounts.unanswered;
+            document.getElementById('cntAnswered').innerText = totalCounts.answered;
+            document.getElementById('cntMarked').innerText = totalCounts.marked;
+            document.getElementById('cntMarkedAns').innerText = totalCounts.markedAns;
+        }
+
+        function startTimer() {
+            setInterval(() => {
+                if(timeLeft <= 0) {
+                    submitTest();
+                    return;
+                }
+                timeLeft--;
+                const h = Math.floor(timeLeft / 3600).toString().padStart(2, '0');
+                const m = Math.floor((timeLeft % 3600) / 60).toString().padStart(2, '0');
+                const s = (timeLeft % 60).toString().padStart(2, '0');
+                // Format: 149:55 as shown in image (mins:secs if less than hour? Image shows 149:55 which is minutes)
+                const totalMins = Math.floor(timeLeft / 60);
+                document.getElementById('timer').innerText = `${totalMins}:${s}`;
+            }, 1000);
+        }
+
+        function submitTest() {
+            if(!confirm("Are you sure you want to submit the test?")) return;
+
+            let score = 0;
+            let correct = 0, wrong = 0, skipped = 0;
+
+            allQuestions.forEach((q, i) => {
+                const ans = qAnswers[i];
+                if(ans === null) {
+                    skipped++;
+                } else if(ans === q.correct_answer) {
+                    correct++;
+                    score += 4;
+                } else {
+                    wrong++;
+                    score -= 1;
+                }
+            });
+
+            document.body.innerHTML = `
+                <div class="h-screen w-full flex items-center justify-center bg-gray-50 p-6 font-sans text-gray-800">
+                    <div class="bg-white p-8 rounded-lg shadow-xl max-w-md w-full text-center border border-gray-200">
+                        <h1 class="text-3xl font-bold text-blue-600 mb-2">Exam Submitted Successfully</h1>
+                        <p class="text-gray-500 mb-8">Thank you for taking the exam.</p>
+
+                        <div class="text-6xl font-black text-gray-800 mb-8">${score} <span class="text-xl text-gray-500 font-medium">/ ${allQuestions.length * 4}</span></div>
+
+                        <div class="grid grid-cols-3 gap-4 mb-8">
+                            <div class="bg-green-50 p-3 rounded border border-green-200"><div class="text-green-600 font-bold text-2xl">${correct}</div><div class="text-xs text-gray-600 uppercase">Correct</div></div>
+                            <div class="bg-red-50 p-3 rounded border border-red-200"><div class="text-red-600 font-bold text-2xl">${wrong}</div><div class="text-xs text-gray-600 uppercase">Wrong</div></div>
+                            <div class="bg-gray-100 p-3 rounded border border-gray-300"><div class="text-gray-600 font-bold text-2xl">${skipped}</div><div class="text-xs text-gray-600 uppercase">Skipped</div></div>
+                        </div>
+
+                        <a href="/mock-tests" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded shadow transition">Exit to Dashboard</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>

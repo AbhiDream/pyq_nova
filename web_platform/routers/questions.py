@@ -160,19 +160,20 @@ def format_question(row) -> dict:
         logger.error(f"RAW DATA: {row.get('options')}")
         opts = {"A": "Parse Error", "B": "Parse Error", "C": "Parse Error", "D": "Parse Error"}
 
-    SUPABASE_BASE = "https://dmfvojxpcxqndfudwhmy.supabase.co/storage/v1/object/public/question-images"
-
-    def to_supabase_url(path):
+    def resolve_image_url(path, folder="/images/questions"):
+        """Return a local URL. Falls back to Supabase if path is already a full URL."""
         if not path:
             return None
         path = str(path).strip()
         if path.startswith("http"):
-            return path
+            # Already a full URL — keep as-is (legacy Supabase paths)
+            filename = os.path.basename(path.split("?")[0])
+            return f"{folder}/{filename}"
         filename = os.path.basename(path)
-        return f"{SUPABASE_BASE}/{filename}"
+        return f"{folder}/{filename}" if filename else None
 
-    image_url = to_supabase_url(row.get("image_path"))
-    solution_image_url = to_supabase_url(row.get("solution_image_path"))
+    image_url          = resolve_image_url(row.get("image_path"))
+    solution_image_url = resolve_image_url(row.get("solution_image_path"))
 
     # Determine if we have valid discrete options
     has_valid_opts = False
@@ -184,7 +185,7 @@ def format_question(row) -> dict:
     options_image_url = None
     if not has_valid_opts:
         if row.get("options_image"):
-            options_image_url = to_supabase_url(row["options_image"])
+            options_image_url = resolve_image_url(row["options_image"], "/extracted_images")
 
     parsed_match = None
     try:

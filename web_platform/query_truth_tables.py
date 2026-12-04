@@ -1,9 +1,10 @@
+from config import DB_PASS
 import psycopg2
 
 conn_params = {
     "dbname": "neet_db",
     "user": "postgres",
-    "password": "Dream@1234",
+    "password": DB_PASS,
     "host": "127.0.0.1",
     "port": "5432"
 }

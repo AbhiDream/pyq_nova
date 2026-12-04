@@ -1,0 +1,2920 @@
+{
+    "id": "ACTUAL_NEET_2018",
+    "title": "NEET 2018",
+    "total_questions": 178,
+    "duration_minutes": 200,
+    "sections": {
+        "Physics": [
+            {
+                "id": "0befy8oD2XzogPhVmf1qpqahkka6u91bc",
+                "chapter": "Capacitor",
+                "year": 2018,
+                "question_text": "The electrostatic force between the metal plates\nof an isolated parallel plate capacitor C having\na charge Q and area A, is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Independent of the distance between the\nplates",
+                    "Linearly proportional to the distance\nbetween the plates",
+                    "Proportional to the square root of the\ndistance between the plates",
+                    "Inversely proportional to the distance\nbetween the plates"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "0cUyr0Sv4e6ElBdK3M1qpqahkka6zoch9",
+                "chapter": "Current Electricity",
+                "year": 2018,
+                "question_text": "A set of n equal resistors, of value R each, are\nconnected in series to a battery of emf E and\ninternal resistance R. The current drawn is I. Now,\nthe n resistors are connected in parallel to the\nsame battery. Then the current drawn from battery\nbecomes 10I. The value of n is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "10",
+                    "11",
+                    "20",
+                    "9"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "0iFF53KBjgO2c7jMdE1qpqahkka70hbp3",
+                "chapter": "Current Electricity",
+                "year": 2018,
+                "question_text": "A battery consists of a variable number n of\nidentical cells (having internal resistance r each)\nwhich are connected in series. The terminals\nof the battery are short-circuited and the current\nI is measured. Which of the graphs shows the\ncorrect relationship between I and n?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "extracted_images/0iFF53KBjgO2c7jMdE1qpqahkka70hbp3_A.png",
+                    "extracted_images/0iFF53KBjgO2c7jMdE1qpqahkka70hbp3_B.png",
+                    "extracted_images/0iFF53KBjgO2c7jMdE1qpqahkka70hbp3_C.png",
+                    "extracted_images/0iFF53KBjgO2c7jMdE1qpqahkka70hbp3_D.png"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "5INPpGmlyyYBcBWrOA1qpqahkka45jp2l",
+                "chapter": "Properties Of Matter",
+                "year": 2018,
+                "question_text": "The power radiated by a black body is P and it\nradiates maximum energy at wavelength, $$\\lambda $$\n0\n\n. If\nthe temperature of the black body is now\nchanged so that it radiates maximum energy at\nwavelength $${3 \\over 4}{\\lambda _0}$$, the power radiated by it\nbecomes nP. The value of n is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "$${3 \\over 4}$$",
+                    "$${4 \\over 3}$$",
+                    "$${{256} \\over {81}}$$",
+                    "$${{81} \\over {256}}$$"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "5xPOlPHFlk9pKfnPMn1qpqahkka7493m0",
+                "chapter": "Geometrical Optics",
+                "year": 2018,
+                "question_text": "The refractive index of the material of a prism\nis $$\\sqrt 2 $$ and the angle of the prism is 30\u00b0. One\nof the two refracting surfaces of the prism is\nmade a mirror inwards, by silver coating. A\nbeam of monochromatic light entering the\nprism from the other face will retrace its path\n(after reflection from the silvered surface) if\nits angle of incidence on the prism is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "60\n0",
+                    "45\n0",
+                    "30\n0",
+                    "zero"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "7cIymHZWlzffAw8OQ71qpqahkka2psw72",
+                "chapter": "Rotational Motion",
+                "year": 2018,
+                "question_text": "A solid sphere is in rolling motion. In rolling\nmotion a body possesses translational kinetic\nenergy (K\nt\n) as well as rotational kinetic energy\n(K\nr\n) simultaneously. The ratio K\nt\n\n: (K\nt\n + K\nr\n)\nfor the sphere is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "7 : 10",
+                    "5 : 7",
+                    "10 : 7",
+                    "2 : 5"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "aKvoJUutHAyuCPhGsH1qpqahkka6tuuhr",
+                "chapter": "Oscillations",
+                "year": 2018,
+                "question_text": "A pendulum is hung from the roof of a\nsufficiently high building and is moving freely\nto and fro like a simple harmonic oscillator.\nThe acceleration of the bob of the pendulum\nis 20 m s\n\u20132\n at a distance of 5 m from the mean\nposition. The time period of oscillation is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "2$$\\pi $$ s",
+                    "$$\\pi $$ s",
+                    "2 s",
+                    "1 s"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "AnQdVejpxmCA2P3MW91qpqahkka6to23b",
+                "chapter": "Heat And Thermodynamics",
+                "year": 2018,
+                "question_text": "The volume (V) of a monatomic\ngas varies with its temperature\n(T), as shown in the graph. The\nratio of work done by the gas,\nto the heat absorbed by it, when\nit undergoes a change from state\nA to state B, is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "$${2 \\over 5}$$",
+                    "$${2 \\over 3}$$",
+                    "$${1 \\over 3}$$",
+                    "$${2 \\over 7}$$"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "arNbHjP8fBQskXmN4c1qpqahkka899ykh",
+                "chapter": "Semiconductor Electronics",
+                "year": 2018,
+                "question_text": "In a p-n junction diode, change in temperature\ndue to heating",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "affects only reverse resistance",
+                    "affects only forward resistance",
+                    "does not affect resistance of p-n junction",
+                    "affects the overall V - I characteristics of\np-n junction"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "b9dSQh5CP58hqzGWuY1qpqahkka44lwtq",
+                "chapter": "Properties Of Matter",
+                "year": 2018,
+                "question_text": "Two wires are made of the same material and\nhave the same volume. The first wire has\ncross-sectional area A and the second wire has\ncross-sectional area 3A. If the length of the first\nwire is increased by $$\\Delta $$l on applying a force F,\nhow much force is needed to stretch the second\nwire by the same amount?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "6F",
+                    "F",
+                    "9F",
+                    "4F"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "BESY0JOxwoVtn1UDQD1qpqahkka74szuc",
+                "chapter": "Wave Optics",
+                "year": 2018,
+                "question_text": "In Young\u2019s double slit experiment the\nseparation d between the slits is 2 mm, the\nwavelength $$\\lambda $$ of the light used is 5896 $$\\mathop A\\limits^0 $$ and\ndistance D between the screen and slits is\n100 cm. It is found that the angular width of\nthe fringes is 0.20\no\n. To increase the fringe\nangular width to 0.21\no\n (with same $$\\lambda $$ and D)\nthe separation between the slits needs to be\nchanged to",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "1.9 mm",
+                    "1.8 mm",
+                    "2.1 mm",
+                    "1.7 mm"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "bkswFa5CNIlsJNei5H1qpqahkka890xy6",
+                "chapter": "Semiconductor Electronics",
+                "year": 2018,
+                "question_text": "In the circuit shown in the figure, the input\nvoltage V\ni\n\n is 20 V, V\nBE\n = 0 and V\nCE\n = 0. The\nvalues of I\nB\n\n, I\nC\n\nand $$\\beta $$ are given by",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "I\nB\n\n = 40 $$\\mu $$A, I\nC\n\n = 10 mA, $$\\beta $$ = 250",
+                    "I\nB\n\n = 25 $$\\mu $$A, I\nC\n\n = 5 mA, $$\\beta $$ = 200",
+                    "I\nB\n\n = 20 $$\\mu $$A, I\nC\n\n = 5 mA, $$\\beta $$ = 250",
+                    "I\nB\n\n = 40 $$\\mu $$A, I\nC\n\n = 5 mA, $$\\beta $$ = 125"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "CyoAvpy6oS5eS6J1Ja1qpqahkka2n7ob9",
+                "chapter": "Center Of Mass And Collision",
+                "year": 2018,
+                "question_text": "A moving block having mass m, collides with\nanother stationary block having mass 4m. The\nlighter block comes to rest after collision. When\nthe initial velocity of the lighter block is v, then\nthe value of coefficient of restitution (e) will be",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "0.5",
+                    "0.25",
+                    "0.8",
+                    "0.4"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "DRODhJNNPimEX1HctS1qpqahkka2ssoef",
+                "chapter": "Rotational Motion",
+                "year": 2018,
+                "question_text": "Three objects, A : (a solid sphere), B : (a thin\ncircular disk) and C : (a circular ring), each\nhave the same mass M and radius R. They\nall spin with the same angular speed $$\\omega $$ about\ntheir own symmetry axes. The amounts of\nwork (W) required to bring them to rest, would\nsatisfy the relation",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "W\nC\n > W\nB\n > W\nA",
+                    "W\nA\n > W\nB\n > W\nC",
+                    "W\nB\n > W\nA\n > W\nC",
+                    "W\nA\n > W\nC\n > W\nB"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "EhHu0NYxfyi9aGLSmP1qpqahkka73dc41",
+                "chapter": "Alternating Current",
+                "year": 2018,
+                "question_text": "The magnetic potential energy stored in a\ncertain inductor is 25 mJ, when the current\nin the inductor is 60 mA. This inductor is of\ninductance",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "0.138 H",
+                    "138.88 H",
+                    "1.389 H",
+                    "13.89 H"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "GxlVGxHyDIlsAKL9jE1qpqahkka6u55m0",
+                "chapter": "Waves",
+                "year": 2018,
+                "question_text": "The fundamental frequency in an open organ\npipe is equal to the third harmonic of a closed\norgan pipe. If the length of the closed organ\npipe is 20 cm, the length of the open organ\npipe is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "13.2 cm",
+                    "8 cm",
+                    "12.5 cm",
+                    "16 cm"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "hcNXBXAmXYMfqBaQof1qpqahkka7116x5",
+                "chapter": "Moving Charges And Magnetism",
+                "year": 2018,
+                "question_text": "Current sensitivity of a moving coil\ngalvanometer is 5 div/mA and its voltage\nsensitivity (angular deflection per unit voltage\napplied) is 20 div/V. The resistance of the\ngalvanometer is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "40 $$\\Omega $$",
+                    "25 $$\\Omega $$",
+                    "250 $$\\Omega $$",
+                    "500 $$\\Omega $$"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "HdGYsBudIUcFxrmFwB1qpqahkka42u8oo",
+                "chapter": "Gravitation",
+                "year": 2018,
+                "question_text": "The kinetic energies of\na planet in an elliptical\norbit about the Sun, at\npositions A, B and C are\nK\nA\n, K\nB\n and K\nC\n, respectively. AC is the major\naxis and SB is perpendicular to AC at the position\nof the Sun S as shown in the figure. Then",
+                "match_list_parsed": null,
+                "image_path": "examside_data/images/HdGYsBudIUcFxrmFwB1qpqahkka42u8oo.png",
+                "options": [
+                    "K\nA\n < K\nB\n < K\nC",
+                    "K\nA\n > K\nB\n > K\nC",
+                    "K\nB\n < K\nA\n < K\nC",
+                    "K\nB\n > K\nA\n > K\nC"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "hmKjLxbSmkJA26BY1Z1qpqahkka6ts2vg",
+                "chapter": "Heat And Thermodynamics",
+                "year": 2018,
+                "question_text": "At what temperature will the rms speed of\noxygen molecules become just sufficient for\nescaping from the Earth\u2019s atmosphere?\n (Given :\nMass of oxygen molecule (m) = 2.76 \u00d7 10\n\u201326\n kg,\nBoltzmann\u2019s constant k\nB\n\n = 1.38 \u00d7 10\n\u201323\n J K\n\u20131\n)",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "2.508 \u00d7 10\n4\n K",
+                    "8.360 \u00d7 10\n4\n K",
+                    "5.016 \u00d7 10\n4\n K",
+                    "1.254 \u00d7 10\n4\n K"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "JiS0yhzP1EDbB9UhH31qpqahkka74y65e",
+                "chapter": "Geometrical Optics",
+                "year": 2018,
+                "question_text": "An astronomical refracting telescope will have\nlarge angular magnification and high angular\nresolution, when it has an objective lens of",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "small focal length and large diameter",
+                    "large focal length and small diameter",
+                    "large focal length and large diameter",
+                    "small focal length and small diameter"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "KCkgjLcGFrKRlL9kOe1qpqahkka78a68o",
+                "chapter": "Dual Nature Of Radiation And Matter",
+                "year": 2018,
+                "question_text": "When the light of frequency 2$${\\upsilon _0}$$\n (where $${\\upsilon _0}$$\n is\nthreshold frequency), is incident on a metal\nplate, the maximum velocity of electrons\nemitted is v\n1\n\n. When the frequency of the\nincident radiation is increased to 5$${\\upsilon _0}$$\n, the\nmaximum velocity of electrons emitted from\nthe same plate is v\n2\n\n. The ratio of v\n1\n\n to v\n2\n\n is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "1 : 2",
+                    "1 : 4",
+                    "4 : 1",
+                    "2 : 1"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "KgzMZDOrLK0IJgYc7d1qpqahkka73btm9",
+                "chapter": "Magnetism And Matter",
+                "year": 2018,
+                "question_text": "A thin diamagnetic rod is placed vertically\nbetween the poles of an electromagnet. When\nthe current in the electromagnet is switched\non, then the diamagnetic rod is pushed up, out\nof the horizontal magnetic field. Hence the rod\ngains gravitational potential energy. The work\nrequired to do this comes from",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "The current source",
+                    "The magnetic field",
+                    "The lattice structure of the material of the rod",
+                    "The induced electric field due to the\nchanging magnetic field"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "kPnSNPr0hJ6uscxvTl1qpqahkka73ji53",
+                "chapter": "Alternating Current",
+                "year": 2018,
+                "question_text": "An inductor 20 mH, a capacitor 100 $$\\mu $$F and\na resistor 50 $$\\Omega $$ are connected in series across\na source of emf, V = 10 sin 314 t. The power\nloss in the circuit is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "0.79 W",
+                    "0.43 W",
+                    "2.74 W",
+                    "1.13 W"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "lz9uKWadkRlzU0gd6I1qpqahkka3vp4d4",
+                "chapter": "Rotational Motion",
+                "year": 2018,
+                "question_text": "The moment of the force, $$\\overrightarrow F  = 4\\widehat i + 5\\widehat j - 6\\widehat k$$ at\n\n(2, 0, \u20133), about the point (2, \u20132, \u20132), is given by",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "$$ - 8\\widehat i - 4\\widehat j - 7\\widehat k$$",
+                    "$$ - 4\\widehat i - \\widehat j - 8\\widehat k$$",
+                    "$$ - 7\\widehat i - 8\\widehat j - 4\\widehat k$$",
+                    "$$ - 7\\widehat i - 4\\widehat j - 8\\widehat k$$"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "NhrJ5k9FMR0svPU6Pf1qpqahkka88cdcb",
+                "chapter": "Atoms And Nuclei",
+                "year": 2018,
+                "question_text": "The ratio of kinetic energy to the total energy\nof an electron in a Bohr orbit of the hydrogen\natom, is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "1 : 1",
+                    "1 : -1",
+                    "2 : -1",
+                    "1 : -2"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "noIfHYI11YvRGyrfeM1qpqahkka6uwhgb",
+                "chapter": "Electrostatics",
+                "year": 2018,
+                "question_text": "A toy car with charge q moves on a frictionless\nhorizontal plane surface under the influence of\na uniform electric field $$\\overrightarrow E $$\n. Due to the force q$$\\overrightarrow E $$\n,\nits velocity increases from 0 to 6 m s\n\u20131\n in one\nsecond duration. At that instant the direction of\nthe field is reversed. The car continues to move\nfor two more seconds under the influence of this\nfield. The average velocity and the average speed\nof the toy car between 0 to 3 seconds are\nrespectively",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "2 m s\n\u20131\n, 4 m s\n\u20131",
+                    "1 m s\n\u20131\n, 3 m s\n\u20131",
+                    "1 m s\n\u20131\n, 3.5 m s\n\u20131",
+                    "1.5 m s\n\u20131\n, 3 m s\n\u20131"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "NqXrPClKB4FfBcyN9H1qpqahkka2jdsq9",
+                "chapter": "Laws Of Motion",
+                "year": 2018,
+                "question_text": "Which one of the following statements is\nincorrect?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Rolling friction is smaller than sliding\nfriction.",
+                    "Limiting value of static friction is directly\nproportional to normal reaction.",
+                    "Frictional force opposes the relative\nmotion.",
+                    "Coefficient of sliding friction has dimensions\nof length."
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "oJ5o4z2eMBE6slJftE1qpqahkka7s9f65",
+                "chapter": "Atoms And Nuclei",
+                "year": 2018,
+                "question_text": "For a radioactive material, half-life is 10\nminutes. If initially there are 600 number of\nnuclei, the time taken (in minutes) for the\ndisintegration of 450 nuclei is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "20",
+                    "10",
+                    "30",
+                    "15"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "ozap9Wbb6zrJoYEoUt1qpqahkka2oxs6j",
+                "chapter": "Work Energy And Power",
+                "year": 2018,
+                "question_text": "A body initially at rest\nand sliding along a\nfrictionless track from\na height h (as shown\nin the figure)\njust completes a vertical circle of diameter\nAB = D. The height h is equal to",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "D",
+                    "$${3 \\over 2}D$$",
+                    "$${7 \\over 5}D$$",
+                    "$${5 \\over 4}D$$"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "qOFlJfDSUW0PhC1PSI1qpqahkka2kj9zg",
+                "chapter": "Laws Of Motion",
+                "year": 2018,
+                "question_text": "A block of mass m is placed on a smooth inclined\nwedge ABC of inclination q as shown in the\nfigure. The wedge is given an acceleration \u2018a\u2019\ntowards the right. The relation between a and q\nfor the block to remain stationary on the wedge\nis",
+                "match_list_parsed": null,
+                "image_path": "examside_data/images/qOFlJfDSUW0PhC1PSI1qpqahkka2kj9zg.png",
+                "options": [
+                    "$$a = {g \\over {\\cos ec\\theta }}$$",
+                    "$$a = {g \\over {\\cos ec\\theta }}$$",
+                    "$$a = g\\cos \\theta $$",
+                    "$$a = g\\tan \\theta $$"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "qT2tXJLHadeD0o4eQZ1qpqahkka88pds6",
+                "chapter": "Semiconductor Electronics",
+                "year": 2018,
+                "question_text": "In the combination of the following gates\nthe output Y can be written in terms of inputs\nA and B as",
+                "match_list_parsed": null,
+                "image_path": "examside_data/images/qT2tXJLHadeD0o4eQZ1qpqahkka88pds6.jpg",
+                "options": [
+                    "$$\\overline {A.B} $$",
+                    "$$A.\\overline B  + \\overline A .B$$",
+                    "$$\\overline {A.B}  + A.B$$",
+                    "$$\\overline {A + B} $$"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "rRHbSAcbZsrhO3Kmqz1qpqahkka70yqsw",
+                "chapter": "Moving Charges And Magnetism",
+                "year": 2018,
+                "question_text": "A metallic rod of mass per unit length\n0.5 kg m\n\u20131\n is lying horizontally on a smooth\ninclined plane which makes an angle of 30\u00b0 with\nthe horizontal. The rod is not allowed to slide\ndown by flowing a current through it when a\nmagnetic field of induction 0.25 T is acting on it\nin the vertical direction. The current flowing in\nthe rod to keep it stationary is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "7.14 A",
+                    "5.98 A",
+                    "14.76 A",
+                    "11.32 A"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "ruHl6Mom8tMsQIr3Nn1qpqahkka2j5n8v",
+                "chapter": "Units And Measurement",
+                "year": 2018,
+                "question_text": "A student measured the diameter of a small\nsteel ball using a screw gauge of least count\n0.001 cm. The main scale reading is 5 mm and\nzero of circular scale division coincides with\n25 divisions above the reference level. If screw\ngauge has a zero error of \u20130.004 cm, the correct\ndiameter of the ball is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "0.521 cm",
+                    "0.525 cm",
+                    "0.053 cm",
+                    "0.529 cm"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "Rw1dkRFMjFZutPo1Ip1qpqahkka746eeq",
+                "chapter": "Electromagnetic Waves",
+                "year": 2018,
+                "question_text": "An EM wave is propagating in a medium with\na velocity $$\\overrightarrow v  = v\\widehat i$$. The instantaneous\noscillating electric field of this em wave is\nalong +y axis. Then the direction of oscillating\nmagnetic field of the em wave will be along",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "z direction",
+                    "+z direction",
+                    "\u2013y direction",
+                    "\u2013x direction"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "s8JNe7D2w7uWnSG0601qpqahkka43893e",
+                "chapter": "Gravitation",
+                "year": 2018,
+                "question_text": "If the mass of the Sun were ten times smaller\nand the universal gravitational constant were\nten times larger in magnitude, which of the\nfollowing is not correct?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Raindrops will fall faster.",
+                    "Walking on the ground would become more\ndifficult.",
+                    "Time period of a simple pendulum on the\nEarth would decrease.",
+                    "g on the Earth will not change."
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "SMdCid3KicsllrOOkP1qpqahkka74odaz",
+                "chapter": "Wave Optics",
+                "year": 2018,
+                "question_text": "Unpolarised light is incident from air on a\nplane surface of a material of refractive index\n$$\\mu $$. At a particular angle of incidence i, it is\nfound that the reflected and refracted rays\nare perpendicular to each other. Which of\nthe following options is correct for this\nsituation?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Reflected light is polarised with its electric\nvector parallel to the plane of incidence",
+                    "Reflected light is polarised with its electric\nvector perpendicular to the plane of\nincidence",
+                    "$$i = {\\sin ^{ - 1}}\\left( {{1 \\over \\mu }} \\right)$$",
+                    "i = tan\n-1\n$$\\left( {{1 \\over \\mu }} \\right)$$"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "tkyJfwOo0ASH52tDBh1qpqahkka70q1nr",
+                "chapter": "Current Electricity",
+                "year": 2018,
+                "question_text": "A carbon resistor of (47 $$ \\pm $$ 4.7) k$$\\Omega $$ is to be marked\nwith rings of different colours for its identification.\nThe colour code sequence will be",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Violet \u2013 Yellow \u2013 Orange \u2013 Silver",
+                    "Yellow \u2013 Violet \u2013 Orange \u2013 Silver",
+                    "Yellow \u2013 Green \u2013 Violet \u2013 Gold",
+                    "Green \u2013 Orange \u2013 Violet \u2013 Gold"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "tn3zOy7e0iRYVFrHcQ1qpqahkka74jtwf",
+                "chapter": "Geometrical Optics",
+                "year": 2018,
+                "question_text": "An object is placed at a distance of 40 cm\nfrom a concave mirror of focal length 15 cm.\nIf the object is displaced through a distance\nof 20 cm towards the mirror, the displacement\nof the image will be",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "30 cm away from the mirror",
+                    "36 cm away from the mirror",
+                    "30 cm towards the mirror",
+                    "36 cm towards the mirror"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "twaMOV2gGqTP1jON5n1qpqahkka6tp5gy",
+                "chapter": "Heat And Thermodynamics",
+                "year": 2018,
+                "question_text": "The efficiency of an ideal heat engine working\nbetween the freezing point and boiling point\nof water, is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "26.8%",
+                    "20%",
+                    "6.25%",
+                    "12.5%"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "VjXfWexnwvujDaHo4J1qpqahkka45pg8t",
+                "chapter": "Heat And Thermodynamics",
+                "year": 2018,
+                "question_text": "A sample of 0.1 g of water at 100\u00b0C and normal\npressure (1.013 \u00d7 10\n5\n\n N m\n\u20132\n) requires 54 cal\nof heat energy to convert to steam at 100\u00b0C.\nIf the volume of the steam produced is 167.1 cc,\nthe change in internal energy of the sample, is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "104.3 J",
+                    "208.7 J",
+                    "42.2 J",
+                    "84.5 J"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "VyGY8XB5yLwbkLxrkX1qpqahkka6u3l4l",
+                "chapter": "Waves",
+                "year": 2018,
+                "question_text": "A tuning fork is used to produce resonance in\na glass tube. The length of the air column in\nthis tube can be adjusted by a variable piston.\nAt room temperature of 27\u00b0C two successive\nresonances are produced at 20 cm and 73 cm\nof column length. If the frequency of the tuning\nfork is 320 Hz, the velocity of sound in air at\n27\u00b0C is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "330 m s\n\u20131",
+                    "339 m s\n\u20131",
+                    "350 m s\n\u20131",
+                    "300 m s\n\u20131"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "WbkNPzQ37wgKLXfYa51qpqahkka43p5ju",
+                "chapter": "Properties Of Matter",
+                "year": 2018,
+                "question_text": "A small sphere of radius \u2018r\u2019 falls from rest in a\nviscous liquid. As a result, heat is produced\ndue to viscous force. The rate of production of\nheat when the sphere attains its terminal velocity,\nis proportional to",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "r\n3",
+                    "r\n2",
+                    "r\n5",
+                    "r\n4"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "wJkl7gS3YqPktK6fMk1qpqahkka2rx3et",
+                "chapter": "Rotational Motion",
+                "year": 2018,
+                "question_text": "A solid sphere is rotating freely about its\nsymmetry axis in free space. The radius of\nthe sphere is increased keeping its mass same.\nWhich of the following physical quantities\nwould remain constant for the sphere?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Angular velocity",
+                    "Moment of inertia",
+                    "Rotational kinetic energy",
+                    "Angular momentum"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "xsRB210BM7SR1oOHPd1qpqahkka785iei",
+                "chapter": "Dual Nature Of Radiation And Matter",
+                "year": 2018,
+                "question_text": "An electron of mass m with an initial velocity\n$$\\overrightarrow v  = {v_0}\\widehat i$$ (v\n0\n > 0)\n enters an electric field\n$$\\overrightarrow E  =  - {\\overrightarrow E _0}\\widehat i$$\n (E\n0\n\n = constant > 0) at t = 0. If $$\\lambda $$\n0\n\nis its de-Broglie wavelength initially, then its\nde- Broglie wavelength at time t is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "$${{{\\lambda _0}} \\over {\\left( {1 + {{e{E_0}} \\over {m{v_0}}}t} \\right)}}$$",
+                    "$${{\\lambda _0}\\left( {1 + {{e{E_0}} \\over {m{v_0}}}t} \\right)}$$",
+                    "$$\\lambda $$\n0\nt",
+                    "$$\\lambda $$\n0"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "z2dRpq5wOfWebUpamN1qpqahkka6u7ltx",
+                "chapter": "Electrostatics",
+                "year": 2018,
+                "question_text": "An electron falls from rest through a vertical\ndistance h in a uniform and vertically upward\ndirected electric field E. The direction of electric\nfield is now reversed, keeping its magnitude the\nsame. A proton is allowed to fall from rest in it\nthrough the same vertical distance h. The time\nof fall of the electron, in comparison to the time\nof fall of the proton is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "smaller",
+                    "5 times greater",
+                    "10 times greater",
+                    "equal"
+                ],
+                "correct_answer": "A"
+            }
+        ],
+        "Chemistry": [
+            {
+                "id": "1r85XVcp8igWuJfvm21qpqahkka02g81h",
+                "chapter": "Some Basic Concepts Of Organic Chemistry",
+                "year": 2018,
+                "question_text": "Which of the following molecules represents\nthe order of hybridisation sp\n2\n\n, sp\n2\n\n, sp, sp from\nleft to right atoms?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "HC $$ \\equiv $$ C \u2014 C $$ \\equiv $$ CH",
+                    "CH\n2\n =\n CH \u2014 C $$ \\equiv $$ CH",
+                    "CH\n2\n =\n CH \u2014 CH = CH\n2",
+                    "CH\n3\n \u2014 CH = CH \u2014 CH\n3"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "3sXK229tI5WEyAJQWo1qpqahkka11z6e3",
+                "chapter": "Surface Chemistry",
+                "year": 2018,
+                "question_text": "On which of the following properties does the\ncoagulating power of an ion depend?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "The magnitude of the charge on the ion\nalone",
+                    "Size of the ion alone",
+                    "Both magnitude and sign of the charge on\nthe ion",
+                    "The sign of charge on the ion alone"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "4qSBCSyuND8Q6mpsDo1qpqahkka00dol9",
+                "chapter": "Redox Reactions",
+                "year": 2018,
+                "question_text": "For the redox reaction,\n\nMnO\n4\n\u2013\n\n + C\n2\nO\n4\n\n\n2\u2013\n + H\n+\n $$ \\to $$ Mn\n2+\n + CO\n2\n\n + H\n2\nO\n\nThe correct coefficients of the reactants for\nthe balanced equation are",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "MnO\n4\n-\n\n\nC\n2\nO\n4\n2-\n\n\nH\n+\n\n\n\n\n\n\n\n\n\n\n16\n\n\n5\n\n\n2",
+                    "MnO\n4\n-\n\n\nC\n2\nO\n4\n2-\n\n\nH\n+\n\n\n\n\n\n\n\n\n\n\n2\n\n\n5\n\n\n16",
+                    "MnO\n4\n-\n\n\nC\n2\nO\n4\n2-\n\n\nH\n+\n\n\n\n\n\n\n\n\n\n\n2\n\n\n16\n\n\n5",
+                    "MnO\n4\n-\n\n\nC\n2\nO\n4\n2-\n\n\nH\n+\n\n\n\n\n\n\n\n\n\n\n5\n\n\n16\n\n\n2"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "4rOUco1ZXAylb8MPQj1qpqahkka023bqp",
+                "chapter": "Some Basic Concepts Of Organic Chemistry",
+                "year": 2018,
+                "question_text": "Which of the following carbocations is\nexpected to be most stable?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "extracted_images/4rOUco1ZXAylb8MPQj1qpqahkka023bqp_A.png",
+                    "extracted_images/4rOUco1ZXAylb8MPQj1qpqahkka023bqp_B.png",
+                    "extracted_images/4rOUco1ZXAylb8MPQj1qpqahkka023bqp_C.png",
+                    "extracted_images/4rOUco1ZXAylb8MPQj1qpqahkka023bqp_D.png"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "4unCDzyQkfIvKNr6Kw1qpqahkka01pe91",
+                "chapter": "Some Basic Concepts Of Organic Chemistry",
+                "year": 2018,
+                "question_text": "Which of the following is correct with respect\nto \u2013 I effect of the substituents? (R = alkyl)",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "\u2013 NH\n2\n\n < \u2013 OR < \u2013 F",
+                    "\u2013 NR\n2\n\n < \u2013 OR < \u2013 F",
+                    "\u2013 NH\n2\n\n > \u2013 OR > \u2013 F",
+                    "\u2013 NR\n2\n\n > \u2013 OR > \u2013 F"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "7oqR5twmF7DROrCnyu1qpqahkk9znkzxq",
+                "chapter": "Gaseous State",
+                "year": 2018,
+                "question_text": "The correction factor \u2018a\u2019 to the ideal gas\nequation corresponds to",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "density of the gas molecules",
+                    "volume of the gas molecules",
+                    "electric field present between the gas\nmolecules",
+                    "forces of attraction between the gas\nmolecules."
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "7wwy7TvTGYfzPaj7Qk1qpqahkka17hpeb",
+                "chapter": "Haloalkanes And Haloarenes",
+                "year": 2018,
+                "question_text": "The compound C\n7\nH\n8\n\n undergoes the following\nreactions :\n\n\n\nThe product \u2018C\u2019 is",
+                "match_list_parsed": null,
+                "image_path": "examside_data/images/7wwy7TvTGYfzPaj7Qk1qpqahkka17hpeb.png",
+                "options": [
+                    "m\u2013bromotoluene",
+                    "o\u2013bromotoluene",
+                    "3\u2013bromo\u20132,4,6\u2013trichlorotoluene",
+                    "p\u2013bromotoluene"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "8LW0cAMup8KfA6Oo9c1qpqahkka00un3r",
+                "chapter": "S Block Elements",
+                "year": 2018,
+                "question_text": "Magnesium reacts with an element (X) to form\nan ionic compound. If the ground state\nelectronic configuration of (X) is 1s\n2\n2s\n2\n2p\n3\n,\nthe simplest formula for this compound is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Mg\n2\nX\n3",
+                    "MgX\n2",
+                    "Mg\n2\nX",
+                    "Mg\n3\nX\n2"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "9fDDcyDrzrKXo1PxRK1qpqahkka0008o1",
+                "chapter": "Redox Reactions",
+                "year": 2018,
+                "question_text": "The correct order of N-compounds in its\ndecreasing order of oxidation states is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "HNO\n3\n\n, NO, N\n2\n\n, NH\n4\nCl",
+                    "HNO\n3\n\n, NO, NH\n4\nCl, N\n2",
+                    "HNO\n3\n\n, NH\n4\nCl, NO, N",
+                    "NH\n4\nCl, N\n2\n\n, NO, HNO\n3"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "aDsTZMDdhuPwrpKQwu1qpqahkk9zzskzz",
+                "chapter": "Chemical Equilibrium",
+                "year": 2018,
+                "question_text": "Which one of the following conditions will\nfavour maximum formation of the product in\nthe reaction\n\nA\n2(g)\n\n + B\n2(g)\n \u21cc X\n2(g)\n\n, $$\\Delta $$\nr\nH = \u2013X kJ ?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Low temperature and high pressure",
+                    "Low temperature and low pressure",
+                    "High temperature and high pressure",
+                    "High temperature and low pressure"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "aXrh1kz9wjKTQKeDU01qpqahkka15gh8x",
+                "chapter": "D And F Block Elements",
+                "year": 2018,
+                "question_text": "Match the metal ions given in Column I with\nthe spin magnetic moments of the ions given\nin Column II and assign the correct code :\n\n\n\n\n\n\n\n\n\nColumn - I\n\n\nColumn - II\n\n\n\n\n\n\n\n\n\n\nA. Co\n3+\n\n\n(i) $$\\sqrt 8 $$ B.M.\n\n\n\n\n\n\nB. Cr\n3+\n\n\n(ii) $$\\sqrt {35} $$ B.M.\n\n\n\n\n\n\nC. Fe\n3+\n\n\n(iii) $$\\sqrt 3 $$ B.M.\n\n\n\n\n\n\nD. Ni\n2+\n\n\n(iv) $$\\sqrt {24} $$ B.M.\n\n\n\n\n\n\n\n\n(v) $$\\sqrt {15} $$ B.M.",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "A\n\n\nB\n\n\nC\n\n\nD\n\n\n\n\n\n\n\n\n\n\n(iv)\n\n\n(v)\n\n\n(ii)\n\n\n(i)",
+                    "A\n\n\nB\n\n\nC\n\n\nD\n\n\n\n\n\n\n\n\n\n\n(i)\n\n\n(ii)\n\n\n(iii)\n\n\n(iv)",
+                    "A\n\n\nB\n\n\nC\n\n\nD\n\n\n\n\n\n\n\n\n\n\n(iv)\n\n\n(i)\n\n\n(ii)\n\n\n(iii)",
+                    "A\n\n\nB\n\n\nC\n\n\nD\n\n\n\n\n\n\n\n\n\n\n(iii)\n\n\n(v)\n\n\n(i)\n\n\n(ii)"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "B5NdOeKLwMCTxRYvZs1qpqahkka1ay83w",
+                "chapter": "Organic Compounds Containing Nitrogen",
+                "year": 2018,
+                "question_text": "Nitration of aniline in strong acidic medium\nalso gives m-nitroaniline because",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "inspite of substituents nitro group always\ngoes to only m-position",
+                    "in electrophilic substitution reactions\namino group is meta directive",
+                    "in absence of substituents nitro group\nalways goes to m-position",
+                    "in acidic (strong) medium aniline is present\nas anilinium ion."
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "BLoV8K2cfQxDXVkDuZ1qpqahkk9zkox7r",
+                "chapter": "Periodic Table And Periodicity",
+                "year": 2018,
+                "question_text": "The correct order of atomic radii in group 13\nelements is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "B < Al < In < Ga < Tl",
+                    "B < Al < Ga < In < Tl",
+                    "B < Ga < Al < Tl < In",
+                    "B < Ga < Al < In < Tl"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "CB2DdJnjtKCHPijp3O1qpqahkka1b9rmt",
+                "chapter": "Biomolecules",
+                "year": 2018,
+                "question_text": "Which of the following compounds can form a\nzwitter ion?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Aniline",
+                    "Acetanilide",
+                    "Benzoic acid",
+                    "Glycine"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "ccHl8sHEEDGhyRkiqw1qpqahkka15s88y",
+                "chapter": "Coordination Compounds",
+                "year": 2018,
+                "question_text": "The geometry and magnetic behaviour of the\ncomplex [Ni(CO)\n4\n] are",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "square planar geometry and diamagnetic",
+                    "tetrahedral geometry and diamagnetic",
+                    "square planar geometry and paramagnetic",
+                    "tetrahedral geometry and paramagnetic."
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "cry0Ih7EWScRzfuFfe1qpqahkk9zn5s79",
+                "chapter": "Gaseous State",
+                "year": 2018,
+                "question_text": "Given van der Waals\u2019 constant for NH\n3\n\n, H\n2\n,\nO\n2\n\n and CO\n2\n\n are respectively 4.17, 0.244, 1.36\nand 3.59, which one of the following gases is\nmost easily liquefied?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "NH\n3",
+                    "H\n2",
+                    "O\n2",
+                    "CO\n2"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "cWCbJFM54gfB1FLiiv1qpqahkka17vtsy",
+                "chapter": "Alcohol Phenols And Ethers",
+                "year": 2018,
+                "question_text": "In the reaction,\n\n\n\nthe electrophile involved is",
+                "match_list_parsed": null,
+                "image_path": "examside_data/images/cWCbJFM54gfB1FLiiv1qpqahkka17vtsy.png",
+                "options": [
+                    "dichloromethyl cation ($$\\mathop C\\limits^ +  $$HCl\n2\n)",
+                    "formyl cation ($$\\mathop C\\limits^ +  $$HO)",
+                    "dichloromethyl anion ($$\\mathop C\\limits^ -  $$HCl\n2\n)",
+                    "dichlorocarbene (:CCl\n2\n)"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "dK3utemVQ6qToqa9O31qpqahkka16owdv",
+                "chapter": "Coordination Compounds",
+                "year": 2018,
+                "question_text": "Iron carbonyl, Fe(CO)\n5\n\n is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "tetranuclear",
+                    "mononuclear",
+                    "trinuclear",
+                    "dinuclear"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "ec5pOoLu4dL12E9hjK1qpqahkka0trzkl",
+                "chapter": "Hydrocarbons",
+                "year": 2018,
+                "question_text": "Hydrocarbon (A) reacts with bromine by\nsubstitution to form an alkyl bromide which by\nWurtz reaction is converted to gaseous\nhydrocarbon containing less than four carbon\natoms. (A) is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "CH $$ \\equiv $$ CH",
+                    "CH\n2\n = CH\n2",
+                    "CH\n3\n - CH\n3",
+                    "CH\n4"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "fCLLua9YO7AFlbqRsV1qpqahkka12edrl",
+                "chapter": "P Block Elements",
+                "year": 2018,
+                "question_text": "Which of the following statements is not true\nfor halogens?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "All are oxidizing agents.",
+                    "All form monobasic oxyacids.",
+                    "All but fluorine show positive oxidation\nstates.",
+                    "Chlorine has the highest electron-gain\nenthalpy."
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "Gxg4edCfXF53phhl6Y1qpqahkk9zmjd68",
+                "chapter": "Chemical Bonding And Molecular Structure",
+                "year": 2018,
+                "question_text": "In the structure of ClF\n3\n\n, the number of lone\npairs of electrons on central atom \u2018Cl\u2019 is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "one",
+                    "two",
+                    "four",
+                    "three"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "i7wmjTlqfukJfbpXXq1qpqahkk9zosini",
+                "chapter": "Thermodynamics",
+                "year": 2018,
+                "question_text": "The bond dissociation energies of X\n2\n\n, Y\n2\n\n and\nXY are in the ratio of 1 : 0.5 : 1. $$\\Delta $$H for the\nformation of XY is \u2013200 kJ mol\n\u20131\n. The bond\ndissociation energy of X\n2\n\n will be",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "800 kJ mol\n\u20131",
+                    "200 kJ mol\n\u20131",
+                    "400 kJ mol\n\u20131",
+                    "100 kJ mol\n\u20131"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "IaubFt7XNalzDUn8t51qpqahkk9zmg130",
+                "chapter": "Chemical Bonding And Molecular Structure",
+                "year": 2018,
+                "question_text": "Consider the following species : CN\n+\n\n, CN\n\u2013\n\n, NO\nand CN. Which one of these will have the\nhighest bond order?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "NO",
+                    "CN\n\u2013",
+                    "CN\n+",
+                    "NO"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "J2e5jEaod6oiAATf3q1qpqahkka1156sa",
+                "chapter": "Chemical Kinetics",
+                "year": 2018,
+                "question_text": "The correct difference between first and\nsecond order reactions is that",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "the rate of a first-order reaction does not\ndepend on reactant concentrations; the\nrate of a second-order reaction does\ndepend on reactant concentrations",
+                    "the half-life of a first-order reaction does\nnot depend on [A]\n0\n ; the half-life of a second order reaction does depend on [A]\n0",
+                    "a first-order reaction can be catalysed; a\nsecond-order reaction cannot be catalysed",
+                    "the rate of a first-order reaction does\ndepend on reactant concentrations; the\nrate of a second-order reaction does not\ndepend on reactant concentrations"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "JAEhcjuZF3op4qRdzZ1qpqahkka128bry",
+                "chapter": "Processes Of Isolation Of Elements",
+                "year": 2018,
+                "question_text": "Considering Ellingham diagram, which of the\nfollowing metals can be used to reduce\nalumina?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Fe",
+                    "Zn",
+                    "Mg",
+                    "Cu"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "kuIRMDsgRvchRlvJ9o1qpqahkk9umrraf",
+                "chapter": "Some Basic Concepts Of Chemistry",
+                "year": 2018,
+                "question_text": "A mixture of 2.3 g formic acid and 4.5 g oxalic\nacid is treated with conc. H\n2\nSO\n4\n\n. The evolved\ngaseous mixture is passed through KOH\npellets. Weight (in g) of the remaining product\nat STP will be",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "1.4",
+                    "3.0",
+                    "2.8",
+                    "4.4"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "KwDeJxIOaMk8pNSvWH1qpqahkka00oc7w",
+                "chapter": "S Block Elements",
+                "year": 2018,
+                "question_text": "Among CaH\n2\n\n, BeH\n2\n\n, BaH\n2\n\n, the order of ionic\ncharacter is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "BeH\n2\n\n < CaH\n2\n\n < BaH\n2",
+                    "CaH\n2\n\n < BeH\n2\n\n < BaH\n2",
+                    "BeH\n2\n\n < BaH\n2\n\n < CaH\n2",
+                    "BaH\n2\n\n < BeH\n2\n\n < CaH\n2"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "LnmRDYx1NZFnbcs39I1qpqahkka1794pj",
+                "chapter": "Alcohol Phenols And Ethers",
+                "year": 2018,
+                "question_text": "The compound A on treatment with Na gives\nB, and with PCl\n5\n\n gives C. B and C react together\nto give diethyl ether. A, B and C are in the order",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "C\n2\nH\n5\nOH, C\n2\nH\n6\n\n, C\n2\nH\n5\nCl",
+                    "C\n2\nH\n5\nOH, C\n2\nH\n5\nCl\n, C\n2\nH\n5\nONa",
+                    "C\n2\nH\n5\nCl, C\n2\nH\n6\n\n, C\n2\nH\n5\nOH",
+                    "C\n2\nH\n5\nOH, C\n2\nH\n5\nONa\n, C\n2\nH\n5\nCl"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "M7UOCQqCZsx4GLspNE1qpqahkk9zedoh0",
+                "chapter": "Structure Of Atom",
+                "year": 2018,
+                "question_text": "Which one is a wrong statement?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Total orbital angular momentum of electron\nin s-orbital is equal to zero.",
+                    "An orbital is designated by three quantum\nnumbers while an electron in an atom is\ndesignated by four quantum numbers",
+                    "The electronic configuration of N atom is",
+                    "The value of m for dz\n2\n is zero."
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "mR0nmCDsFwcznkLFmt1qpqahkka18y8cb",
+                "chapter": "Alcohol Phenols And Ethers",
+                "year": 2018,
+                "question_text": "Identify the major products P, Q and R in the\nfollowing sequence of reactions :",
+                "match_list_parsed": null,
+                "image_path": "examside_data/images/mR0nmCDsFwcznkLFmt1qpqahkka18y8cb.png",
+                "options": [
+                    "extracted_images/mR0nmCDsFwcznkLFmt1qpqahkka18y8cb_A.png",
+                    "extracted_images/mR0nmCDsFwcznkLFmt1qpqahkka18y8cb_B.png",
+                    "extracted_images/mR0nmCDsFwcznkLFmt1qpqahkka18y8cb_C.png",
+                    "extracted_images/mR0nmCDsFwcznkLFmt1qpqahkka18y8cb_D.png"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "n6FH4dFlt4hj2mHlXo1qpqahkk9zkgwl5",
+                "chapter": "Periodic Table And Periodicity",
+                "year": 2018,
+                "question_text": "Which of the following oxides is most acidic in\nnature?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "MgO",
+                    "BeO",
+                    "BaO",
+                    "CaO"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "nwXHbshQKNBAwOSJne1qpqahkka0vgmet",
+                "chapter": "Solid State",
+                "year": 2018,
+                "question_text": "Iron exhibits bcc structure at room temperature.\nAbove 900\u00b0C, it transforms to fcc structure. The\nratio of density of iron at room temperature to\nthat at 900\u00b0C (assuming molar mass and atomic\nradii of iron remains constant with temperature)\nis",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "$${{\\sqrt 3 } \\over {\\sqrt 2 }}$$",
+                    "$${{4\\sqrt 3 } \\over {3\\sqrt 2 }}$$",
+                    "$${{3\\sqrt 3 } \\over {4\\sqrt 2 }}$$",
+                    "$${1 \\over 2}$$"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "PGurBVVoCagsdOcHY71qpqahkk9zzxm62",
+                "chapter": "Electrochemistry",
+                "year": 2018,
+                "question_text": "Consider the change in oxidation state of\nbromine corresponding to different emf values\nas shown in the given diagram :\n\n\n\nThen the species undergoing disproportionation\nis :",
+                "match_list_parsed": null,
+                "image_path": "examside_data/images/PGurBVVoCagsdOcHY71qpqahkk9zzxm62.png",
+                "options": [
+                    "BrO\n4\n\u2013",
+                    "BrO\n3\n\u2013",
+                    "Br\n2",
+                    "HBrO"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "PupkSm2UYMsIpiB7xC1qpqahkka11b566",
+                "chapter": "Chemical Kinetics",
+                "year": 2018,
+                "question_text": "When initial concentration of the reactant is\ndoubled, the half-life period of a zero order\nreaction",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "is halved",
+                    "is doubled",
+                    "is tripled",
+                    "remains unchanged."
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "Q4tVQDc3bDkljuoIGq1qpqahkk9ze24jb",
+                "chapter": "Some Basic Concepts Of Chemistry",
+                "year": 2018,
+                "question_text": "In which case is number of molecules of water\nmaximum?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "18 mL of water",
+                    "0.18 g of water",
+                    "0.00224 L of water vapours at 1 atm and 273 K",
+                    "10\n\u20133\n mol of water"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "rbMSEfaAaZOMpfzAss1qpqahkka18986r",
+                "chapter": "Alcohol Phenols And Ethers",
+                "year": 2018,
+                "question_text": "Compound A, C\n8\nH\n10\nO, is found to react with\nNaOI (produced by reacting Y with NaOH) and\nyields a yellow precipitate with characteristic\nsmell. A and Y are respectively",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "extracted_images/rbMSEfaAaZOMpfzAss1qpqahkka18986r_A.png",
+                    "extracted_images/rbMSEfaAaZOMpfzAss1qpqahkka18986r_B.png",
+                    "extracted_images/rbMSEfaAaZOMpfzAss1qpqahkka18986r_C.png",
+                    "extracted_images/rbMSEfaAaZOMpfzAss1qpqahkka18986r_D.png"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "T3m7dqAso05VinGGqk1qpqahkka15kjqf",
+                "chapter": "Coordination Compounds",
+                "year": 2018,
+                "question_text": "The type of isomerism shown by the complex\n[CoCl\n2\n(en)\n2\n] is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "geometrical isomerism",
+                    "coordination isomerism",
+                    "ionization isomerism",
+                    "linkage isomerism."
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "vofrInmi0d9pFqnNTT1qpqahkka1b63o9",
+                "chapter": "Biomolecules",
+                "year": 2018,
+                "question_text": "The difference between amylose and amylopectin\nis",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "amylopectin have 1 $$ \\to $$ 4 $$\\alpha $$-linkage and\n1 $$ \\to $$ 6 $$\\alpha $$-linkage",
+                    "amylose have 1 $$ \\to $$ 4 $$\\alpha $$-linkage and\n1 $$ \\to $$ 6 $$\\beta $$-linkage",
+                    "amylopectin have 1 $$ \\to $$ 4 $$\\alpha $$-linkage and\n1 $$ \\to $$ 6 $$\\beta $$-linkage",
+                    "amylose is made up of glucose and\ngalactose"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "Wumk2jbw3XbfP8WYxl1qpqahkka1amlvn",
+                "chapter": "Aldehydes Ketones And Carboxylic Acids",
+                "year": 2018,
+                "question_text": "Carboxylic acids have higher boiling points\nthan aldehydes, ketones and even alcohols of\ncomparable molecular mass. It is due to their",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "formation of intramolecular H-bonding",
+                    "formation of carboxylate ion",
+                    "more extensive association of carboxylic\nacid via van der Waals\u2019 forces of attraction",
+                    "formation of intermolecular H-bonding."
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "xL2MyiUmIdxZiU0XNu1qpqahkka00x2ba",
+                "chapter": "P Block Elements",
+                "year": 2018,
+                "question_text": "Which one of the following elements is unable\nto form MF\n6\n3\u2013\n ion?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Ga",
+                    "Al",
+                    "B",
+                    "In"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "XTXFpagipzL26BeUp11qpqahkka1bet3u",
+                "chapter": "Polymers",
+                "year": 2018,
+                "question_text": "Regarding cross-linked or network polymers,\nwhich of the following statements is incorrect?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "They contain covalent bonds between\nvarious linear polymer chains.",
+                    "They are formed from bi- and tri-functional\nmonomers.",
+                    "Examples are bakelite and melamine.",
+                    "They contain strong covalent bonds in\ntheir polymer chains."
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "ZCMNpqqig6gnCBcKt71qpqahkka12r34r",
+                "chapter": "D And F Block Elements",
+                "year": 2018,
+                "question_text": "Which one of the following ions exhibits d-d\ntransition and paramagnetism as well?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "CrO\n4\n2-",
+                    "Cr\n2\nO\n7\n2\u2013",
+                    "MnO\n4\n-",
+                    "MnO\n4\n2-"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "ZZXLn9HK00JSugpvQz1qpqahkka0u0cf5",
+                "chapter": "Environmental Chemistry",
+                "year": 2018,
+                "question_text": "Which oxide of nitrogen is not a common\npollutant introduced into the atmosphere both\ndue to natural and human activity?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "N\n2\nO\n5",
+                    "NO\n2",
+                    "N\n2\nO",
+                    "NO"
+                ],
+                "correct_answer": "A"
+            }
+        ],
+        "Biology": [
+            {
+                "id": "0NPFsSJyEk7z4SxJDN1qpqahkk9xjjxyd",
+                "chapter": "Biotechnology And Its Applications",
+                "year": 2018,
+                "question_text": "A 'new' variety of rice was patented by a\nforeign company, though such varieties have\nbeen present in India for a long time. This is\nrelated to",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Co-667",
+                    "Sharbati Sonora",
+                    "Lerma Rojo",
+                    "Basmati"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "1tEz6Yt3fduOxPkTvt1qpqahkk93ad3up",
+                "chapter": "Breathing And Exchange Of Gases",
+                "year": 2018,
+                "question_text": "Match the items given in column I with those in\ncolumn II and select the correct option given below.\n\n\n\n\n\n\n\n\nColumn I\n\n\nColumn II\n\n\n\n\n\n\nA. Tidal volume\n\n\n(i) 2500 \u2013 3000 mL\n\n\n\n\n\n\nB. Inspiratory reserve volume\n\n\n(ii) 1100 \u2013 1200 mL\n\n\n\n\n\n\nC. Expiratory reserve volume\n\n\n(iii) 500 \u2013 550 mL\n\n\n\n\n\n\nD. Residual volume\n\n\n(iv) 1000 \u2013 1100 mL",
+                "match_list_parsed": {
+                    "heading": "Match the items given in column I with those in column II and select the correct option given below. Column I Column II A. Tidal volume (i) 2500 \u2013 3000 mL B. Inspiratory reserve volume (ii) 1100 \u2013 1200 mL C. Expiratory reserve volume (iii) 500 \u2013 550 mL D. Residual volume (iv) 1000 \u2013 1100 mL",
+                    "col1_header": "",
+                    "col2_header": "",
+                    "rows": [
+                        {
+                            "left_key": "A",
+                            "left_val": "Tidal volume",
+                            "right_key": "I",
+                            "right_val": "2500 \u2013 3000 mL"
+                        },
+                        {
+                            "left_key": "B",
+                            "left_val": "Inspiratory reserve volume",
+                            "right_key": "II",
+                            "right_val": "1100 \u2013 1200 mL"
+                        },
+                        {
+                            "left_key": "C",
+                            "left_val": "Expiratory reserve volume",
+                            "right_key": "III",
+                            "right_val": "500 \u2013 550 mL"
+                        },
+                        {
+                            "left_key": "D",
+                            "left_val": "Residual volume",
+                            "right_key": "IV",
+                            "right_val": "1000 \u2013 1100 mL"
+                        }
+                    ],
+                    "footer": ""
+                },
+                "image_path": null,
+                "options": [
+                    "A $$ \\to $$ (iii),  B $$ \\to $$ (i), C $$ \\to $$ (iv), D $$ \\to $$ (ii)",
+                    "A $$ \\to $$ (iv),  B $$ \\to $$ (iii), C $$ \\to $$ (ii), D $$ \\to $$ (i)",
+                    "A $$ \\to $$ (iii),  B $$ \\to $$ (ii), C $$ \\to $$ (i), D $$ \\to $$ (iv)",
+                    "A $$ \\to $$ (i),  B $$ \\to $$ (iv), C $$ \\to $$ (ii), D $$ \\to $$ (iii)"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "2p1OmWfioxa1Ld14EV1qpqahkk9s0618m",
+                "chapter": "Human Reproduction",
+                "year": 2018,
+                "question_text": "The amnion of mammalian embryo is derived\nfrom",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "ectoderm and mesoderm",
+                    "endoderm and mesoderm",
+                    "mesoderm and trophoblast",
+                    "ectoderm and endoderm"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "3digscpWS3FV29cxHN1qpqahkk9399jo9",
+                "chapter": "Cell The Unit Of Life",
+                "year": 2018,
+                "question_text": "Select the incorrect match.",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Allosomes \u2013 Sex chromosomes",
+                    "Sub-metacentric chromosomes \u2013 L-shaped\nchromosomes",
+                    "Lampbrush chromosomes \u2013 Diplotene bivalents",
+                    "Polytene chromosomes \u2013 Oocytes of\n amphibians"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "3mUXYJxm6VGNXm3vMy1qpqahkk94cszcw",
+                "chapter": "Neural Control And Coordination",
+                "year": 2018,
+                "question_text": "The transparent lens in the human eye is held in\nits place by",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "smooth muscles attached to the ciliary body.",
+                    "ligaments attached to the ciliary body",
+                    "ligaments attached to the iris",
+                    "smooth muscles attached to the iris"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "3pp4o97ZdtARrULTZe1qpqahkk9xjsgvi",
+                "chapter": "Organisms And Populations",
+                "year": 2018,
+                "question_text": "Niche is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "all the biological factors in the organism\u2019s\nenvironment",
+                    "the physical space where an organism\nlives",
+                    "the range of temperature that the organism\nneeds to live",
+                    "the functional role played by the organism\nwhere it lives"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "6LStToUcURYVlRcmUx1qpqahkk9393tel",
+                "chapter": "Cell The Unit Of Life",
+                "year": 2018,
+                "question_text": "Which of the following is true for nucleolus?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "It takes part in spindle formation",
+                    "Larger nucleoli are present in dividing cells.",
+                    "It is a membrane-bound structure.",
+                    "It is a site for active ribosomal RNA\nsynthesis."
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "6m9onz64cSa4gVJgop1qpqahkk939tfnh",
+                "chapter": "Respiration In Plants",
+                "year": 2018,
+                "question_text": "What is the role of NAD\n+\n in cellular respiration?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "It is the final electron acceptor for anaerobic\nrespiration.",
+                    "It functions as an enzyme.",
+                    "It functions as an electron carrier.",
+                    "It is a nucleotide source for ATP synthesis."
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "6vruU8UdFIjkfgC5HV1qpqahkk9395fg0",
+                "chapter": "Cell The Unit Of Life",
+                "year": 2018,
+                "question_text": "The Golgi complex participates in",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "activation of amino acid",
+                    "fatty acid breakdown",
+                    "formation of secretory vesicles",
+                    "respiration in bacteria"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "8GeD2dqI1F5xWJ1rZf1qpqahkk94bxvx4",
+                "chapter": "Body Fluids And Its Circulation",
+                "year": 2018,
+                "question_text": "Match the items given in column I with those in\ncolumn II and select the correct option given\nbelow.\n\n\n\n\n\n\n\nColumn I\n\n\nColumn II\n\n\n\n\n\n\nA. Tricuspid  valve \n\n\n(i) Between left\natrium and left\nventricle\n\n\n\n\n\n\nB. Bicuspid valve\n\n\n(ii) Between right\nventricle and\npulmonary artery\n\n\n\n\n\n\nC. Semilunar valve\n\n\n(iii) Between right\natrium and right\nventricle",
+                "match_list_parsed": {
+                    "heading": "Match the items given in column I with those in column II and select the correct option given below. Column I Column II A. Tricuspid  valve (i) Between left atrium and left ventricle B. Bicuspid valve (ii) Between right ventricle and pulmonary artery C. Semilunar valve (iii) Between right atrium and right ventricle",
+                    "col1_header": "",
+                    "col2_header": "",
+                    "rows": [
+                        {
+                            "left_key": "A",
+                            "left_val": "Tricuspid  valve",
+                            "right_key": "I",
+                            "right_val": "Between left atrium and left ventricle"
+                        },
+                        {
+                            "left_key": "B",
+                            "left_val": "Bicuspid valve",
+                            "right_key": "II",
+                            "right_val": "Between right ventricle and pulmonary artery"
+                        },
+                        {
+                            "left_key": "C",
+                            "left_val": "Semilunar valve",
+                            "right_key": "III",
+                            "right_val": "Between right atrium and right ventricle"
+                        }
+                    ],
+                    "footer": ""
+                },
+                "image_path": null,
+                "options": [
+                    "A $$ \\to $$ (i), B $$ \\to $$ (ii), C $$ \\to $$ (iii)",
+                    "A $$ \\to $$ (iii), B $$ \\to $$ (i), C $$ \\to $$ (ii)",
+                    "A $$ \\to $$ (i), B $$ \\to $$ (iii), C $$ \\to $$ (ii)",
+                    "A $$ \\to $$ (ii), B $$ \\to $$ (i), C $$ \\to $$ (iii)"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "aBkppVU0jafF5v45M41qpqahkk9xkh45b",
+                "chapter": "Organisms And Populations",
+                "year": 2018,
+                "question_text": "In a growing population of a country,",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "pre-reproductive individuals are more than\nthe reproductive individuals",
+                    "reproductive individuals are less than the\npost-reproductive individuals",
+                    "reproductive and pre-reproductive\nindividuals are equal in number",
+                    "pre-reproductive individuals are less than\nthe reproductive individuals."
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "aBKtYnfWUyRyOglzQ41qpqahkk9xk6g6p",
+                "chapter": "Organisms And Populations",
+                "year": 2018,
+                "question_text": "Pneumatophores occur in",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "halophytes",
+                    "free-floating hydrophytes",
+                    "carnivorous plants",
+                    "submerged hydrophytes"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "AI1NW7froef3CqytYB1qpqahkk917a5du",
+                "chapter": "Animal Kingdom",
+                "year": 2018,
+                "question_text": "Which one of these animals is not a homeotherm?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Chelone",
+                    "Macropus",
+                    "Psittacula",
+                    "Camelus"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "AWCH7cuepxS3V83z2I1qpqahkk9s0uoi0",
+                "chapter": "Reproductive Health",
+                "year": 2018,
+                "question_text": "The contraceptive \u2018Saheli\u2019",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "blocks estrogen receptors in the uterus,\npreventing eggs from getting implanted",
+                    "increases the concentration of estrogen and\nprevents ovulation in females",
+                    "is an IUD",
+                    "is a post-coital contraceptive"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "b6SUURg8HcTyd3McUg1qpqahkk9170m8o",
+                "chapter": "Biological Classification",
+                "year": 2018,
+                "question_text": "Oxygen is not produced during photosynthesis by",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Cycas",
+                    "Green sulphur bacteria",
+                    "Chara",
+                    "Nostoc"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "BnwjNkMOjl7xZBUy531qpqahkk9175l1b",
+                "chapter": "Plant Kingdom",
+                "year": 2018,
+                "question_text": "Which one is wrongly matched?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Biflagellate zoospores \u2013 Brown algae",
+                    "Uniflagellate gametes \u2013 Polysiphonia",
+                    "Unicellular organism \u2013 Chlorella",
+                    "Gemma cups \u2013 Marchantia"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "BnX2VQYT0i2MflKkZO1qpqahkk9xkynbz",
+                "chapter": "Biodiversity And Conservation",
+                "year": 2018,
+                "question_text": "Pollen grains can be stored for several years\nin liquid nitrogen having a temperature of",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "-120\no\nC",
+                    "-80\no\nC",
+                    "-196\no\nC",
+                    "-160\no\nC"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "BVC5aPKA3bp0oOPvRD1qpqahkk9171l5q",
+                "chapter": "Biological Classification",
+                "year": 2018,
+                "question_text": "Which of the following organisms are known as chief producers in the oceans?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Euglenoids",
+                    "Cyanobacteria",
+                    "Dinoflagellates",
+                    "Diatoms"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "cqUh5ThY4YlwK0zYZw1qpqahkk916wt04",
+                "chapter": "The Living World",
+                "year": 2018,
+                "question_text": "Match the items given in column I with those in column II and select the correct option given below. \n\n\n\n\n\n\n\nColumn I\n\n\nColumn II\n\n\n\n\n\n\nA. Herbarium\n\n\n(i) It is a place having a collection of preserved plants and animals.\n\n\n\n\n\n\nB. Key\n\n\n(ii) A list that enumerates methodically all the species found in an area with brief description aiding identification.\n\n\n\n\n\n\nC. Museum\n\n\n(iii) Is a place where dried and pressed plant specimens mounted on sheets are kept.\n\n\n\n\n\n\nD. Catalogue\n\n\n(iv) A booklet containing a list of characters and their alternates which are helpful in identification of various taxa.",
+                "match_list_parsed": {
+                    "heading": "Match the items given in column I with those in column II and select the correct option given below. Column I Column II A. Herbarium (i) It is a place having a collection of preserved plants and animals. B. Key (ii) A list that enumerates methodically all the species found in an area with brief description aiding identification. C. Museum (iii) Is a place where dried and pressed plant specimens mounted on sheets are kept. D. Catalogue (iv) A booklet containing a list of characters and their alternates which are helpful in identification of various taxa.",
+                    "col1_header": "",
+                    "col2_header": "",
+                    "rows": [
+                        {
+                            "left_key": "A",
+                            "left_val": "Herbarium",
+                            "right_key": "I",
+                            "right_val": "It is a place having a collection of preserved plants and animals."
+                        },
+                        {
+                            "left_key": "B",
+                            "left_val": "Key",
+                            "right_key": "II",
+                            "right_val": "A list that enumerates methodically all the species found in an area with brief description aiding identification."
+                        },
+                        {
+                            "left_key": "C",
+                            "left_val": "Museum",
+                            "right_key": "III",
+                            "right_val": "Is a place where dried and pressed plant specimens mounted on sheets are kept."
+                        },
+                        {
+                            "left_key": "D",
+                            "left_val": "Catalogue",
+                            "right_key": "IV",
+                            "right_val": "A booklet containing a list of characters and their alternates which are helpful in identification of various taxa."
+                        }
+                    ],
+                    "footer": ""
+                },
+                "image_path": null,
+                "options": [
+                    "A $$ \\to $$ (ii), B $$ \\to $$ (iv), C $$ \\to $$ (iii), D $$ \\to $$ (i)",
+                    "A $$ \\to $$ (iii), B $$ \\to $$ (ii), C $$ \\to $$ (i), D $$ \\to $$ (iv)",
+                    "A $$ \\to $$ (iii), B $$ \\to $$ (iv), C $$ \\to $$ (i), D $$ \\to $$ (ii)",
+                    "A $$ \\to $$ (i), B $$ \\to $$ (iv), C $$ \\to $$ (iii), D $$ \\to $$ (ii)"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "CTX9m7VDRgrDhP9HCc1qpqahkk9rrufei",
+                "chapter": "Sexual Reproduction In Flowering Plants",
+                "year": 2018,
+                "question_text": "Which of the following has proved helpful in\npreserving pollen as fossils?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Pollenkitt",
+                    "Cellulosic intine",
+                    "Oil content",
+                    "Sporopollenin"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "CzBqMhIVIeAtxHqWpN1qpqahkk93a0lah",
+                "chapter": "Digestion And Absorption",
+                "year": 2018,
+                "question_text": "Which of the following gastric cells indirectly\nhelp in erythropoiesis?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Mucous cells",
+                    "Parietal cells",
+                    "Chief cells",
+                    "Goblet cells"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "E9lyQbeXFqXDyIpNBc1qpqahkk94dfyc7",
+                "chapter": "Reproduction In Organisms",
+                "year": 2018,
+                "question_text": "Which of the following flowers only once in\nits lifetime?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Papaya",
+                    "Bamboo species",
+                    "Jackfruit",
+                    "Mango"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "F1ww4Zs2bzPmDnMXmZ1qpqahkk9xjyrwk",
+                "chapter": "Organisms And Populations",
+                "year": 2018,
+                "question_text": "Which one of the following population\ninteractions is widely used in medical science\nfor the production of antibiotics?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Commensalism",
+                    "Mutualism",
+                    "Parasitism",
+                    "Amensalism"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "f2Gw5X4stfTJIk1Xyk1qpqahkk917kv5b",
+                "chapter": "Structural Organisation In Animals",
+                "year": 2018,
+                "question_text": "Which of the following features is used to identify a male cockroach from a female cockroach?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Forewings with darker tegmina",
+                    "Presence of caudal styles",
+                    "Presence of anal cerci",
+                    "Presence of a boat-shaped sternum on the 9\nth\n abdominal segment"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "Fm7odPWrwztDNn0NCk1qpqahkk9xl2ou4",
+                "chapter": "Biodiversity And Conservation",
+                "year": 2018,
+                "question_text": "All of the following are included in \u2018ex-situ\nconservation\u2019 except",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "wildlife safari parks",
+                    "sacred groves",
+                    "botanical gardens",
+                    "seed banks"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "FnG7jJWhCyscLlXYLo1qpqahkk917c25r",
+                "chapter": "Morphology Of Flowering Plants",
+                "year": 2018,
+                "question_text": "Sweet potato is a modified",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "adventitious root",
+                    "rhizome",
+                    "stem",
+                    "taproot"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "G0oSH4pzX5MeezpOBZ1qpqahkk9174sh9",
+                "chapter": "Plant Kingdom",
+                "year": 2018,
+                "question_text": "Which of the following statements is correct?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Selaginella is heterosporous, while Salvinia is homosporous.",
+                    "Stems are usually unbranched in both Cycas and Cedrus",
+                    "Ovules are not enclosed by ovary wall in gymnosperms",
+                    "Horsetails are gymnosperms"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "G2LQtpZbvJqJos5RDV1qpqahkk9xjp11d",
+                "chapter": "Biotechnology And Its Applications",
+                "year": 2018,
+                "question_text": "Use of bioresources by multinational\ncompanies and organisations without\nauthorisation from the concerned country and\nits people is called",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "bio-infringement",
+                    "biodegradation",
+                    "biopiracy",
+                    "bioexploitation"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "Gc6enonEVxAgo7tBfM1qpqahkk9xke0vx",
+                "chapter": "Organisms And Populations",
+                "year": 2018,
+                "question_text": "Which one of the following plants shows a\nvery close relationship with a species of moth,\nwhere none of the two can complete its life\ncycle without the other?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Hydrilla",
+                    "Yucca",
+                    "Banana",
+                    "Viola"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "gGodjxKk8FMof4ft3v1qpqahkk939zg6e",
+                "chapter": "Digestion And Absorption",
+                "year": 2018,
+                "question_text": "Which of the following terms describe human\ndentition?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Pleurodont, Monophyodont, Homodont",
+                    "Thecodont, Diphyodont, Homodont",
+                    "Pleurodont, Diphyodont, Heterodont",
+                    "Thecodont, Diphyodont, Heterodont"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "Hl2uIziOedF6NnBhgI1qpqahkk917fuiu",
+                "chapter": "Anatomy Of Flowering Plants",
+                "year": 2018,
+                "question_text": "Secondary xylem and phloem in dicot stem are produced by",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "vascular cambium",
+                    "axillary meristems",
+                    "apical meristems",
+                    "phellogen"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "HXDhxgfwWM9OxuclZa1qpqahkk9veg94v",
+                "chapter": "Molecular Basis Of Inheritance",
+                "year": 2018,
+                "question_text": "Many ribosomes may associate with a single\nmRNA to form multiple copies of a polypeptide\nsimultaneously. Such strings of ribosomes are\ntermed as",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "polysome",
+                    "polyhedral bodies",
+                    "plastidome",
+                    "nucleosome"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "HY9w73SX7njGHHwbGo1qpqahkk939odom",
+                "chapter": "Photosynthesis In Higher Plants",
+                "year": 2018,
+                "question_text": "Which of the following is not a product of light\nreaction of photosynthesis?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Oxygen",
+                    "NADH",
+                    "ATP",
+                    "NADPH"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "IkwnIqBVpDEs18QWqA1qpqahkk9rsha5a",
+                "chapter": "Sexual Reproduction In Flowering Plants",
+                "year": 2018,
+                "question_text": "Winged pollen grains are present in",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Mustard",
+                    "Cycas",
+                    "Mango",
+                    "Pinus"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "iUnlt6xcxmoXCctW0R1qpqahkk9vdlk5i",
+                "chapter": "Molecular Basis Of Inheritance",
+                "year": 2018,
+                "question_text": "Select the correct match :",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Alec Jeffreys - Streptococcus\npneumoniae",
+                    "Alfred Hershey and - TMV\nMartha Chase",
+                    "Matthew Meselson - Pisum sativum\nand F. Stahl",
+                    "Francois Jacob and - Lac operon\nJacques Monod"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "ivFOhn24SjZJqIBLg91qpqahkk917ewhp",
+                "chapter": "Anatomy Of Flowering Plants",
+                "year": 2018,
+                "question_text": "Stomata in grass leaf are",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "kidney-shaped",
+                    "barrel-shaped",
+                    "dumb-bell shaped",
+                    "rectangular"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "ivNgKn6Ui79AIrGrKq1qpqahkk94dc92c",
+                "chapter": "Chemical Coordination And Integration",
+                "year": 2018,
+                "question_text": "Which of the following is an amino acid derived\nhormone?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Ecdysone",
+                    "Estriol",
+                    "Epinephrine",
+                    "Estradiol"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "JEFe7rvU6kL1Sn9HnY1qpqahkk9xm92af",
+                "chapter": "Environmental Issues",
+                "year": 2018,
+                "question_text": "Match the items given in column I with those in\ncolumn II and select the correct option given\nbelow.\n\n\n\n\n\n\n\n\n\nColumn I\n\n\nColumn II\n\n\n\n\n\n\n\n\n\n\n(A) Eutrophication\n\n\n(i) UV-B radiation\n\n\n\n\n\n\n(B) Sanitary landfill\n\n\n(ii) Deforestation\n\n\n\n\n\n\n(C) Snow blindness\n\n\n(iii) Nutrient enrichment\n\n\n\n\n\n\n(D) Jhum cultivation\n\n\n(iv) Waste disposal",
+                "match_list_parsed": {
+                    "heading": "Match the items given in column I with those in column II and select the correct option given below. Column I Column II (A) Eutrophication (i) UV-B radiation (B) Sanitary landfill (ii) Deforestation (C) Snow blindness (iii) Nutrient enrichment (D) Jhum cultivation (iv) Waste disposal",
+                    "col1_header": "",
+                    "col2_header": "",
+                    "rows": [
+                        {
+                            "left_key": "A",
+                            "left_val": "Eutrophication",
+                            "right_key": "I",
+                            "right_val": "UV-B radiation"
+                        },
+                        {
+                            "left_key": "B",
+                            "left_val": "Sanitary landfill",
+                            "right_key": "II",
+                            "right_val": "Deforestation"
+                        },
+                        {
+                            "left_key": "C",
+                            "left_val": "Snow blindness",
+                            "right_key": "III",
+                            "right_val": "Nutrient enrichment"
+                        },
+                        {
+                            "left_key": "D",
+                            "left_val": "Jhum cultivation",
+                            "right_key": "IV",
+                            "right_val": "Waste disposal"
+                        }
+                    ],
+                    "footer": ""
+                },
+                "image_path": null,
+                "options": [
+                    "A\n\n\nB\n\n\nC\n\n\nD\n\n\n\n\n\n\n\n\n\n\n(ii)\n\n\n(i)\n\n\n(iii)\n\n\n(iv)",
+                    "A\n\n\nB\n\n\nC\n\n\nD\n\n\n\n\n\n\n\n\n\n\n(i)\n\n\n(iii)\n\n\n(iv)\n\n\n(ii)",
+                    "A\n\n\nB\n\n\nC\n\n\nD\n\n\n\n\n\n\n\n\n\n\n(iii)\n\n\n(iv)\n\n\n(i)\n\n\n(ii)",
+                    "A\n\n\nB\n\n\nC\n\n\nD\n\n\n\n\n\n\n\n\n\n\n(i)\n\n\n(ii)\n\n\n(iv)\n\n\n(iii)"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "jyudgBhX8fBAvWKhMC1qpqahkk9178js0",
+                "chapter": "Animal Kingdom",
+                "year": 2018,
+                "question_text": "Which of the following animals does not undergo metamorphosis?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Tunicate",
+                    "Starfish",
+                    "Earthworm",
+                    "Moth"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "k1tbF2U6UUyFEjLBoP1qpqahkk9s0yvnz",
+                "chapter": "Principles Of Inheritance And Variation",
+                "year": 2018,
+                "question_text": "Which of the following pairs is wrongly matched?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Starch synthesis in pea : Multiple alleles",
+                    "ABO blood grouping : Co-dominance",
+                    "XO type sex determination: Grasshopper",
+                    "T.H. Morgan : Linkage"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "k2dp9nj6UC6RCPGFud1qpqahkk9xht7vt",
+                "chapter": "Microbes In Human Welfare",
+                "year": 2018,
+                "question_text": "Conversion of milk to curd improves its\nnutritional value by increasing the amount of",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "vitamin D",
+                    "vitamin A",
+                    "vitamin B\n12",
+                    "vitamin E"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "k9XPlQwWO1vcLS9Tbl1qpqahkk939hg10",
+                "chapter": "Transport In Plants",
+                "year": 2018,
+                "question_text": "Stomatal movement is not affected by",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "O\n2\n concentration",
+                    "temperature",
+                    "CO\n2\n concentration.",
+                    "light"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "kAjMvKVqX7pKJg4G761qpqahkk939k0uq",
+                "chapter": "Mineral Nutrition",
+                "year": 2018,
+                "question_text": "In which of the following forms is iron absorbed\nby plants?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Ferrous",
+                    "Both ferric and ferrous",
+                    "Ferric",
+                    "Free element"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "kkMopXMdgi37Mq6wvd1qpqahkk9rtdttp",
+                "chapter": "Sexual Reproduction In Flowering Plants",
+                "year": 2018,
+                "question_text": "Double fertilization is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "fusion of two male gametes of a pollen\ntube with two different eggs",
+                    "fusion of one male gamete with two polar\nnuclei",
+                    "fusion of two male gametes with one egg",
+                    "syngamy and triple fusion"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "Kpid3pgKQQPbzMI8or1qpqahkk939cokv",
+                "chapter": "Biomolecules",
+                "year": 2018,
+                "question_text": "The two functional groups characteristic of\nsugars are",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "carbonyl and methyl",
+                    "carbonyl and hydroxyl.",
+                    "hydroxyl and methyl",
+                    "carbonyl and phosphate"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "kUm75dOVC8zkvgxUnM1qpqahkk9xlpiba",
+                "chapter": "Environmental Issues",
+                "year": 2018,
+                "question_text": "Which of the following is a secondary pollutant?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "CO",
+                    "CO\n2",
+                    "SO\n2",
+                    "O\n3"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "L5zf4EthBOfxXg3k7r1qpqahkk94cedwd",
+                "chapter": "Excretory Products And Their Elimination",
+                "year": 2018,
+                "question_text": "Match the items given in column I with those in\ncolumn II and select the correct option given\nbelow.\n\n\n\n\n\n\n\n\nColumn I\n\n\nColumn II\n\n\n\n\n\n\nA. Glycosuria\n\n\n(i) Accumulation of uric\nacid in joints\n\n\n\n\n\n\nB. Gout\n\n\n(ii) Mass of crystallised\nsalts within the kidney\n\n\n\n\n\n\nC. Renal calculi\n\n\n(iii) Inflammation in\nglomeruli\n\n\n\n\n\n\nD. Glomerular nephritis\n\n\n(iv) Presence of glucose in urine",
+                "match_list_parsed": {
+                    "heading": "Match the items given in column I with those in column II and select the correct option given below. Column I Column II A. Glycosuria (i) Accumulation of uric acid in joints B. Gout (ii) Mass of crystallised salts within the kidney C. Renal calculi (iii) Inflammation in glomeruli D. Glomerular nephritis (iv) Presence of glucose in urine",
+                    "col1_header": "",
+                    "col2_header": "",
+                    "rows": [
+                        {
+                            "left_key": "A",
+                            "left_val": "Glycosuria",
+                            "right_key": "I",
+                            "right_val": "Accumulation of uric acid in joints"
+                        },
+                        {
+                            "left_key": "B",
+                            "left_val": "Gout",
+                            "right_key": "II",
+                            "right_val": "Mass of crystallised salts within the kidney"
+                        },
+                        {
+                            "left_key": "C",
+                            "left_val": "Renal calculi",
+                            "right_key": "III",
+                            "right_val": "Inflammation in glomeruli"
+                        },
+                        {
+                            "left_key": "D",
+                            "left_val": "Glomerular nephritis",
+                            "right_key": "IV",
+                            "right_val": "Presence of glucose in urine"
+                        }
+                    ],
+                    "footer": ""
+                },
+                "image_path": null,
+                "options": [
+                    "A $$ \\to $$ (iv), B $$ \\to $$ (i), C $$ \\to $$ (ii), D $$ \\to $$ (iii)",
+                    "A $$ \\to $$ (ii), B $$ \\to $$ (iii), C $$ \\to $$ (i), D $$ \\to $$ (iv)",
+                    "A $$ \\to $$ (iii), B $$ \\to $$ (ii), C $$ \\to $$ (iv), D $$ \\to $$ (i)",
+                    "A $$ \\to $$ (i), B $$ \\to $$ (ii), C $$ \\to $$ (iii), D $$ \\to $$ (iv)"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "LDCZ2J31JzOiiPkeJb1qpqahkk9172llq",
+                "chapter": "Biological Classification",
+                "year": 2018,
+                "question_text": "Ciliates differ from all other protozoans in",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "having a contractile vacuole for removing excess water",
+                    "having two types of nuclei.",
+                    "using flagella for locomotion",
+                    "using pseudopodia for capturing prey"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "lIdXM4RD4TM1iAlG8i1qpqahkk939it7x",
+                "chapter": "Mineral Nutrition",
+                "year": 2018,
+                "question_text": "Which of the following elements is responsible\nfor maintaining turgor in cells?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Sodium",
+                    "Calcium",
+                    "Magnesium",
+                    "Potassium"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "LO7ZOBNF9x4QZ7j7KK1qpqahkk9179bnu",
+                "chapter": "Animal Kingdom",
+                "year": 2018,
+                "question_text": "Identify the vertebrate group of animals characterised by crop and gizzard in its digestive system.",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Amphibia",
+                    "Osteichthyes",
+                    "Reptilia",
+                    "Aves"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "mCMJnbJIRysIlmelWt1qpqahkk9sqjmql",
+                "chapter": "Molecular Basis Of Inheritance",
+                "year": 2018,
+                "question_text": "Select the correct statement :",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Franklin Stahl coined the term \u2018\u2018linkage\u2019\u2019.",
+                    "Punnett square was developed by a British\nscientist.",
+                    "Spliceosomes take part in translation.",
+                    "Transduction was discovered by S. Altman"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "mEt9ynmtLKcZsO8xIw1qpqahkk93968z5",
+                "chapter": "Cell The Unit Of Life",
+                "year": 2018,
+                "question_text": "Which of the following events does not occur\nin rough endoplasmic reticulum?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Cleavage of signal peptide",
+                    "Phospholipid synthesis",
+                    "Protein folding",
+                    "Protein glycosylation"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "MfgBGW5JBMrWZReL5k1qpqahkk9xhxon4",
+                "chapter": "Biotechnology Principles And Processes",
+                "year": 2018,
+                "question_text": "The correct order of steps in Polymerase Chain\nReaction (PCR) is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "extension, denaturation, annealing",
+                    "annealing, extension, denaturation",
+                    "denaturation, extension, annealing",
+                    "denaturation, annealing, extension"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "mwoNt4NP0pDHC1iE8D1qpqahkk9xluheg",
+                "chapter": "Environmental Issues",
+                "year": 2018,
+                "question_text": "World Ozone Day is celebrated on",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "5\nth\n June",
+                    "21\nst\n April",
+                    "16\nth\n September",
+                    "22\nnd\n April"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "N7ey7UnITpDgpTqVzy1qpqahkk916yeym",
+                "chapter": "Biological Classification",
+                "year": 2018,
+                "question_text": "Which among the following is not a prokaryote?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Mycobacterium",
+                    "Saccharomyces",
+                    "Oscillatoria",
+                    "Nostoc"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "nStB0fC2SHMKRunLcU1qpqahkk94cltfg",
+                "chapter": "Excretory Products And Their Elimination",
+                "year": 2018,
+                "question_text": "Match the items given in column I with those in\ncolumn II and select the correct option given\nbelow.\n\n\n\n\n\n\n\nColumn I\n(Function)\n\n\nColumn II\n (Part of excretory system)\n\n\n\n\n\n\nA. Ultrafiltration\n\n\n(i) Henle\u2019s loop\n\n\n\n\n\n\nB. Concentration of urine\n\n\n(ii) Ureter\n\n\n\n\n\n\nC. Transport of urine\n\n\n(iii) Urinary bladder\n\n\n\n\n\n\nD. Storage of urine\n\n\n(iv) Malpighian corpuscle\n\n\n\n\n\n\n\n\n(v) Proximal convoluted tubule",
+                "match_list_parsed": {
+                    "heading": "Match the items given in column I with those in column II and select the correct option given below. Column I (Function) Column II (Part of excretory system) A. Ultrafiltration (i) Henle\u2019s loop B. Concentration of urine (ii) Ureter C. Transport of urine (iii) Urinary bladder D. Storage of urine (iv) Malpighian corpuscle (v) Proximal convoluted tubule",
+                    "col1_header": "",
+                    "col2_header": "",
+                    "rows": [
+                        {
+                            "left_key": "A",
+                            "left_val": "Ultrafiltration",
+                            "right_key": "I",
+                            "right_val": "Henle\u2019s loop"
+                        },
+                        {
+                            "left_key": "B",
+                            "left_val": "Concentration of urine",
+                            "right_key": "II",
+                            "right_val": "Ureter"
+                        },
+                        {
+                            "left_key": "C",
+                            "left_val": "Transport of urine",
+                            "right_key": "III",
+                            "right_val": "Urinary bladder"
+                        },
+                        {
+                            "left_key": "D",
+                            "left_val": "Storage of urine",
+                            "right_key": "IV",
+                            "right_val": "Malpighian corpuscle"
+                        },
+                        {
+                            "left_key": "",
+                            "left_val": "",
+                            "right_key": "V",
+                            "right_val": "Proximal convoluted tubule"
+                        }
+                    ],
+                    "footer": ""
+                },
+                "image_path": null,
+                "options": [
+                    "A $$ \\to $$ (iv), B $$ \\to $$ (i), C $$ \\to $$ (ii), D $$ \\to $$ (iii)",
+                    "A $$ \\to $$ (iv), B $$ \\to $$ (v), C $$ \\to $$ (ii), D $$ \\to $$ (iii)",
+                    "A $$ \\to $$ (v), B $$ \\to $$ (iv), C $$ \\to $$ (i), D $$ \\to $$ (iii)",
+                    "A $$ \\to $$ (v), B $$ \\to $$ (iv), C $$ \\to $$ (i), D $$ \\to $$ (ii)"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "O5LJ7tm3C6gnU1gpph1qpqahkk916z496",
+                "chapter": "Biological Classification",
+                "year": 2018,
+                "question_text": "Select the wrong statement.",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Mushrooms belong to basidiomycetes.",
+                    "Cell wall is present in members of fungi and plantae.",
+                    "Pseudopodia are locomotory and feeding structures in sporozoans.",
+                    "Mitochondria are the powerhouse of the cell in all kingdoms except monera."
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "O6kLfxqANWDLtdJA2f1qpqahkk94c4xph",
+                "chapter": "Body Fluids And Its Circulation",
+                "year": 2018,
+                "question_text": "Match the items given in column I with those in\ncolumn II and select the correct option given\nbelow.\n\n\n\n\n\n\n\nColumn I\n\n\nColumn II\n\n\n\n\n\n\nA. Fibrinogen\n\n\n(i) Osmotic balance\n\n\n\n\n\n\nB. Globulin\n\n\n(ii) Blood clotting\n\n\n\n\n\n\nC. Albumin\n\n\n(iii) Defence mechanism",
+                "match_list_parsed": {
+                    "heading": "Match the items given in column I with those in column II and select the correct option given below. Column I Column II A. Fibrinogen (i) Osmotic balance B. Globulin (ii) Blood clotting C. Albumin (iii) Defence mechanism",
+                    "col1_header": "",
+                    "col2_header": "",
+                    "rows": [
+                        {
+                            "left_key": "A",
+                            "left_val": "Fibrinogen",
+                            "right_key": "I",
+                            "right_val": "Osmotic balance"
+                        },
+                        {
+                            "left_key": "B",
+                            "left_val": "Globulin",
+                            "right_key": "II",
+                            "right_val": "Blood clotting"
+                        },
+                        {
+                            "left_key": "C",
+                            "left_val": "Albumin",
+                            "right_key": "III",
+                            "right_val": "Defence mechanism"
+                        }
+                    ],
+                    "footer": ""
+                },
+                "image_path": null,
+                "options": [
+                    "A $$ \\to $$ (i), B $$ \\to $$ (iii), C $$ \\to $$ (ii)",
+                    "A $$ \\to $$ (iii), B $$ \\to $$ (ii), C $$ \\to $$ (i)",
+                    "A $$ \\to $$ (ii), B $$ \\to $$ (iii), C $$ \\to $$ (i)",
+                    "A $$ \\to $$ (i), B $$ \\to $$ (ii), C $$ \\to $$ (iii)"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "oaxAkAefHC5tpYBtPU1qpqahkk9xi24bd",
+                "chapter": "Biotechnology And Its Applications",
+                "year": 2018,
+                "question_text": "Which of the following is commonly used as a\nvector for introducing a DNA fragment in\nhuman lymphocytes?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Retrovirus",
+                    "Ti plasmid",
+                    "$$\\lambda $$ phage",
+                    "pBR322"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "oGEhB7718KfZ45fVeT1qpqahkk9wbls9n",
+                "chapter": "Molecular Basis Of Inheritance",
+                "year": 2018,
+                "question_text": "AGGTATCGCAT is a sequence from the coding\nstrand of a gene. What will be the corresponding\nsequence of the transcribed mRNA?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "AGGUAUCGCAU",
+                    "UGGTUTCGCAT",
+                    "ACCUAUGCGAU",
+                    "UCCAUAGCGUA"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "oGfo1qBnz3AzypS9LU1qpqahkk9xko9ud",
+                "chapter": "Ecosystem",
+                "year": 2018,
+                "question_text": "What type of ecological pyramid would be\nobtained with the following data?\n\nSecondary consumer : 120 g\n\nPrimary consumer : 60 g\n\nPrimary producer : 10 g",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Inverted pyramid of biomass",
+                    "Pyramid of energy",
+                    "Upright pyramid of numbers",
+                    "Upright pyramid of biomass"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "OvBkZf9d53GKPPaCNs1qpqahkk94ddaeh",
+                "chapter": "Chemical Coordination And Integration",
+                "year": 2018,
+                "question_text": "Which of the following hormones can play a\nsignificant role in osteoporosis?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Estrogen and parathyroid hormone",
+                    "Aldosterone and prolactin",
+                    "Progesterone and aldosterone",
+                    "Parathyroid hormone and prolactin"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "pfFnhMAPsEZxwdPv1O1qpqahkk917gnh0",
+                "chapter": "Anatomy Of Flowering Plants",
+                "year": 2018,
+                "question_text": "Casparian strips occur in",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "pericycle",
+                    "epidermis",
+                    "endodermis.",
+                    "cortex"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "QlDyep0Wjt7d7zChmX1qpqahkk94cpdkf",
+                "chapter": "Neural Control And Coordination",
+                "year": 2018,
+                "question_text": "Nissl\u2019s bodies are mainly composed of",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "free ribosomes and RER",
+                    "proteins and lipids",
+                    "DNA and RNA",
+                    "nucleic acids and SER"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "QrHByQuuVkAxUD9pWc1qpqahkk9wlkdzr",
+                "chapter": "Evolution",
+                "year": 2018,
+                "question_text": "Among the following sets of examples for\ndivergent evolution, select the incorrect option.",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Forelimbs of man, bat and cheetah",
+                    "Heart of bat, man and cheetah",
+                    "Brain of bat, man and cheetah",
+                    "Eye of octopus, bat and man"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "qUkJUVLtEltFlw9New1qpqahkk9rtlp5r",
+                "chapter": "Human Reproduction",
+                "year": 2018,
+                "question_text": "Hormones secreted by the placenta to maintain\npregnancy are",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "hCG, hPL, progestogens, prolactin",
+                    "hCG, hPL, estrogens, relaxin, oxytocin",
+                    "hCG, hPL, progestogens, estrogens",
+                    "hCG, progestogens, estrogens, glucocorticoids"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "r32YC97WzTvPSz1Ivo1qpqahkk939wlo5",
+                "chapter": "Respiration In Plants",
+                "year": 2018,
+                "question_text": "Which of these statements is incorrect?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Glycolysis operates as long as it is supplied\nwith NAD that can pick up hydrogen atoms.",
+                    "Enzymes of TCA cycle are present in\nmitochondrial matrix.",
+                    "Oxidative phosphorylation takes place in\nouter mitochondrial membrane.",
+                    "Glycolysis occurs in cytosol."
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "R5DjqaXAXH7kFu9vxI1qpqahkk9xja6j1",
+                "chapter": "Biotechnology And Its Applications",
+                "year": 2018,
+                "question_text": "In India, the organisation responsible for\nassessing the safety of introducing genetically\nmodified organisms for public use is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Indian Council of Medical Research (ICMR)",
+                    "Council for Scientific and Industrial\nResearch (CSIR)",
+                    "Research Committee on Genetic\nManipulation (RCGM)",
+                    "Genetic Engineering Appraisal Committee\n(GEAC)"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "rSzlwrprsAoRKvWCcN1qpqahkk93a4e56",
+                "chapter": "Breathing And Exchange Of Gases",
+                "year": 2018,
+                "question_text": "Which of the following options correctly\nrepresents the lung conditions in asthma and\nemphysema, respectively?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Decreased respiratory surface; Inflammation\nof bronchioles",
+                    "Inflammation of bronchioles; Decreased\nrespiratory surface",
+                    "Increased number of bronchioles; Increased\nrespiratory surface",
+                    "Increased respiratory surface; Inflammation\nof bronchioles"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "slA1GBj3dY6gN0f31b1qpqahkk9xk1ooi",
+                "chapter": "Organisms And Populations",
+                "year": 2018,
+                "question_text": "Natality refers to",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "death rate",
+                    "birth rate",
+                    "number of individuals leaving the habitat",
+                    "number of individuals entering a habitat"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "SrbgbDZgpR4AX5LUmr1qpqahkk9spopsq",
+                "chapter": "Principles Of Inheritance And Variation",
+                "year": 2018,
+                "question_text": "Which of the following characteristics represent 'Inheritance of blood groups' in humans?\n \na. Dominance\n\n b. Co-dominance\n\n c. Multiple allele\n\n d. Incomplete dominance\n\n e. Polygenic inheritance",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "b, c and e",
+                    "a, b and c",
+                    "b, d and e",
+                    "a, c and e"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "sylpF6GPIsqgJVsaoK1qpqahkk9wbqusk",
+                "chapter": "Molecular Basis Of Inheritance",
+                "year": 2018,
+                "question_text": "All of the following are part of an operon except",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "an operator",
+                    "structural genes",
+                    "an enhancer",
+                    "a promoter"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "T2imBa9x99V1ksPUos1qpqahkk9wnjdo2",
+                "chapter": "Human Health And Diseases",
+                "year": 2018,
+                "question_text": "Which of the following is not an autoimmune\ndisease?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Psoriasis",
+                    "Rheumatoid arthritis",
+                    "Alzheimer\u2019s disease",
+                    "Vitiligo"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "T70SMy7RyJ5P5u4jXt1qpqahkk917he86",
+                "chapter": "Anatomy Of Flowering Plants",
+                "year": 2018,
+                "question_text": "Plants having little or no secondary growth are",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "deciduous angiosperms",
+                    "grasses",
+                    "cycads",
+                    "conifers"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "U4EIstDAn9q14yjwBw1qpqahkk9rzmkq4",
+                "chapter": "Human Reproduction",
+                "year": 2018,
+                "question_text": "The difference between spermiogenesis and\nspermiation is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "in spermiogenesis spermatids are formed,\nwhile in spermiation spermatozoa are\nformed",
+                    "in spermiogenesis spermatozoa are formed,\nwhile in spermiation spermatids are formed",
+                    "in spermiogenesis spermatozoa from Sertoli\ncells are released into the cavity of\nseminiferous tubules, while in spermiation\nspermatozoa are formed",
+                    "in spermiogenesis spermatozoa are formed,\nwhile in spermiation spermatozoa are\nreleased from Sertoli cells into the cavity\nof seminiferous tubules"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "UIOFxzqKun5brTv67k1qpqahkk9wmfk8d",
+                "chapter": "Evolution",
+                "year": 2018,
+                "question_text": "According to Hugo de Vries, the mechanism of\nevolution is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "multiple step mutations",
+                    "saltation",
+                    "phenotypic variations",
+                    "minor mutations"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "ullHu3rHhHtvGmUqDw1qpqahkk9wkrmu6",
+                "chapter": "Evolution",
+                "year": 2018,
+                "question_text": "The similarity of bone structure in the forelimbs\nof many vertebrates is an example of",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "homology",
+                    "analogy",
+                    "convergent evolution",
+                    "adaptive radiation"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "V2gfdcTWiamOcz4wN81qpqahkk93aecqx",
+                "chapter": "Breathing And Exchange Of Gases",
+                "year": 2018,
+                "question_text": "Which of the following is an occupational\nrespiratory disorder?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Botulism",
+                    "Anthracis",
+                    "Silicosis",
+                    "Emphysema"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "w7D4U24RxMm0PJJfrd1qpqahkk9xl6epp",
+                "chapter": "Environmental Issues",
+                "year": 2018,
+                "question_text": "In stratosphere, which of the following elements\nacts as a catalyst in degradation of ozone and\nrelease of molecular oxygen?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Carbon",
+                    "Cl",
+                    "Fe",
+                    "Oxygen"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "wTcBkH8vzf2WD8E9R21qpqahkk94cn6c8",
+                "chapter": "Locomotion And Movement",
+                "year": 2018,
+                "question_text": "Calcium is important in skeletal muscle\ncontraction because it",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "detaches the myosin head from the actin\nfilament",
+                    "binds to troponin to remove the masking of\nactive sites on actin for myosin",
+                    "prevents the formation of bonds between the\nmyosin cross bridges and the actin filament.",
+                    "activates the myosin ATPase by binding to it"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "WU0jkpd6Wu7d9Pyvxd1qpqahkk94df6dt",
+                "chapter": "Reproduction In Organisms",
+                "year": 2018,
+                "question_text": "Offsets are produced by",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "parthenocarpy",
+                    "parthenogenesis",
+                    "meiotic divisions",
+                    "mitotic divisions"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "xHtDqeICT48wFqushj1qpqahkk94crngb",
+                "chapter": "Neural Control And Coordination",
+                "year": 2018,
+                "question_text": "Which of the following structures or regions is\nincorrectly paired with its functions?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Medulla oblongata : Controls respiration and cardiovascular reflexes",
+                    "Corpus callosum : Band of fibers connecting\nleft and right cerebral\nhemispheres",
+                    "Hypothalamus : Production of releasing\nhormones and regulation\nof temperature, hunger\nand thirst",
+                    "Limbic system : Consists of fibre tracts\n that interconnect\ndifferent regions of\nbrain controlsmovement"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "xLKRJVg1RujFgRCRGh1qpqahkk916zy8i",
+                "chapter": "Biological Classification",
+                "year": 2018,
+                "question_text": "After karyogamy followed by meiosis, spores are produced exogenously in",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Saccharomyces.",
+                    "Neurospora",
+                    "Alternaria",
+                    "Agaricus"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "xRA1PBFyzL0mqXtzvZ1qpqahkk9wmn4gt",
+                "chapter": "Human Health And Diseases",
+                "year": 2018,
+                "question_text": "Which part of poppy plant is used to obtain the\ndrug \u201csmack\u201d?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Flowers",
+                    "Latex",
+                    "Roots",
+                    "Leaves"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "y1IuCfg83GnAOADaTS1qpqahkk9sqqgn2",
+                "chapter": "Molecular Basis Of Inheritance",
+                "year": 2018,
+                "question_text": "The experimental proof for semi-conservative\nreplication of DNA was first shown in a",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "fungus",
+                    "bacterium",
+                    "plant",
+                    "virus."
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "YYS3f7b6Wmxmc8WGss1qpqahkk9veaeu7",
+                "chapter": "Molecular Basis Of Inheritance",
+                "year": 2018,
+                "question_text": "Select the correct match :",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Ribozyme - Nucleic acid",
+                    "F\n2\n $$ \\times $$ Recessive parent - Dihybrid cross",
+                    "T.H. Morgan - Transduction",
+                    "G. Mendel - Transformation"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "zB93pMfpZmeq7JkRDE1qpqahkk9sqahuc",
+                "chapter": "Principles Of Inheritance And Variation",
+                "year": 2018,
+                "question_text": "A woman has an X-linked condition on one of\nher X chromosomes. This chromosome can be\ninherited by",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "only daughters",
+                    "only sons",
+                    "only grandchildren",
+                    "both sons and daughters"
+                ],
+                "correct_answer": "D"
+            },
+            {
+                "id": "zkdM5lx0ilBAI3sY0T1qpqahkk9s0r41l",
+                "chapter": "Human Reproduction",
+                "year": 2018,
+                "question_text": "Match the items given in column I with those in\ncolumn II and select the correct option given\nbelow.\n\n\n\n\n\n\n\nColumn - I\n\n\nColumn - II\n\n\n\n\n\n\nA. Proliferative phase\n\n\n(i) Breakdown of\nendometrial lining\n\n\n\n\n\n\nB. Secretory Phase\n\n\n(ii) Follicular Phase\n\n\n\n\n\n\nC. Menstruation\n\n\n(iii) Luteal Phase",
+                "match_list_parsed": {
+                    "heading": "Match the items given in column I with those in column II and select the correct option given below. Column - I Column - II A. Proliferative phase (i) Breakdown of endometrial lining B. Secretory Phase (ii) Follicular Phase C. Menstruation (iii) Luteal Phase",
+                    "col1_header": "",
+                    "col2_header": "",
+                    "rows": [
+                        {
+                            "left_key": "A",
+                            "left_val": "Proliferative phase",
+                            "right_key": "I",
+                            "right_val": "Breakdown of endometrial lining"
+                        },
+                        {
+                            "left_key": "B",
+                            "left_val": "Secretory Phase",
+                            "right_key": "II",
+                            "right_val": "Follicular Phase"
+                        },
+                        {
+                            "left_key": "C",
+                            "left_val": "Menstruation",
+                            "right_key": "III",
+                            "right_val": "Luteal Phase"
+                        }
+                    ],
+                    "footer": ""
+                },
+                "image_path": null,
+                "options": [
+                    "A\n\n\nB\n\n\nC\n\n\n\n\n\n\n(i)\n\n\n(ii)\n\n\n(iii)",
+                    "A\n\n\nB\n\n\nC\n\n\n\n\n\n\n(i)\n\n\n(iii)\n\n\n(ii)",
+                    "A\n\n\nB\n\n\nC\n\n\n\n\n\n\n(ii)\n\n\n(iii)\n\n\n(i)",
+                    "A\n\n\nB\n\n\nC\n\n\n\n\n\n\n(iii)\n\n\n(i)\n\n\n(ii)"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "ZZ8Y3K1BkXuay87bCb1qpqahkk939fv1f",
+                "chapter": "Cell Cycle And Cell Division",
+                "year": 2018,
+                "question_text": "The stage during which separation of the paired\nhomologous chromosomes begins is",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "zygotene.",
+                    "pachytene",
+                    "diplotene",
+                    "diakinesis"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "zzNIZhiPnLT4Plj1aZ1qpqahkk9wpfeay",
+                "chapter": "Human Health And Diseases",
+                "year": 2018,
+                "question_text": "In which disease does mosquito transmitted\npathogen cause chronic inflammation of\nlymphatic vessels?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Elephantiasis",
+                    "Ascariasis",
+                    "Ringworm disease",
+                    "Amoebiasis"
+                ],
+                "correct_answer": "A"
+            }
+        ]
+    }
+}

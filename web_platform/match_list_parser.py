@@ -132,6 +132,13 @@ def parse_match_list(question_text: str) -> Optional[dict]:
     text = re.sub(r'\t+', '\n', text)            # tabs
     text = re.sub(r' {4,}', '\n', text)          # 4+ consecutive spaces
 
+    # Merge broken heading lines like "Match \n List - I \n with \n List - II \n"
+    text = re.sub(r'Match[\s\n]+List[\s\n\-]+I[\s\n]+with[\s\n]+List[\s\n\-]+II[\s\n\.]*', 'Match List-I with List-II.\n', text, flags=re.IGNORECASE)
+
+    # Force inline keys to their own lines (e.g. "(A) Phenol" -> "(A)\nPhenol")
+    text = re.sub(r'^\s*(\([A-Da-d]\)|[A-Da-d]\.)\s+', r'\1\n', text, flags=re.MULTILINE)
+    text = re.sub(r'^\s*(\([IiVv]{1,4}\)|[IiVv]{1,4}\.)\s+', r'\1\n', text, flags=re.MULTILINE)
+
     # ── Tokenize: split on newlines, strip blanks ──────────────────────────
     lines = [l.strip() for l in text.split('\n') if l.strip()]
 

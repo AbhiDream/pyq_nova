@@ -1,3 +1,4 @@
+from config import DB_PASS
 """
 fix_blank_options.py
 ────────────────────
@@ -19,7 +20,7 @@ import psycopg2
 from psycopg2.extras import RealDictCursor
 
 # ── Config ──────────────────────────────────────────────────────────────────
-DB = dict(dbname='neet_db', user='postgres', password='Dream@1234', host='localhost')
+DB = dict(dbname='neet_db', user='postgres', password=DB_PASS, host='localhost')
 IMAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                            '..', '..', 'neet_scrap', 'examside_data', 'images')
 IMAGES_DIR = os.path.normpath(IMAGES_DIR)

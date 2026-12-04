@@ -1,0 +1,102 @@
+{
+    "id": "ACTUAL_NEET_2014",
+    "title": "NEET 2014",
+    "total_questions": 6,
+    "duration_minutes": 200,
+    "sections": {
+        "Physics": [],
+        "Chemistry": [],
+        "Biology": [
+            {
+                "id": "1dTmmm64PTBS3PG1U2jf76htyjzjx3odr",
+                "chapter": "Principles Of Inheritance And Variation",
+                "year": 2014,
+                "question_text": "A man whose father was colour blind marries a women who had a colour blind mother and\nnormal father. What percentage of male children of this couple will be colour blind?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "50%",
+                    "25%",
+                    "0%",
+                    "75%"
+                ],
+                "correct_answer": "A"
+            },
+            {
+                "id": "CBlfC1UJMaWkLJF2UCjf76htyjzpzlmkf",
+                "chapter": "Evolution",
+                "year": 2014,
+                "question_text": "In a population of 1000 individuals 360 belong to genotype AA, 480 to Aa and the remaining\n160 to aa. Based on this data, the frequency of allele A in the population is :",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "0.4",
+                    "0.5",
+                    "0.6",
+                    "0.7"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "cFdgx3dkci2UtHnLiujf76htyjzjx4jvp",
+                "chapter": "Principles Of Inheritance And Variation",
+                "year": 2014,
+                "question_text": "A human female with Turner\u2019s syndrome :",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "is able to produce children with normal husband.",
+                    "has 45 chromosomes with XO.",
+                    "exhibits male characters.",
+                    "has one additional X chromosome."
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "eMltUVbTCATckYew77jf76htyjzpzmwnk",
+                "chapter": "Evolution",
+                "year": 2014,
+                "question_text": "Forelimbs of cat, lizard used in walking, forelimbs of whale used in swimming and forelimbs\nof bats used in flying are an example of:",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Analogous organs",
+                    "Homologous organs",
+                    "Convergent evolution",
+                    "Adaptive radiation"
+                ],
+                "correct_answer": "B"
+            },
+            {
+                "id": "lHb9H7eHDd8skeNepTjf76htyjzpzolfn",
+                "chapter": "Evolution",
+                "year": 2014,
+                "question_text": "Which one of the following are analogous structures?",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Flippers of Dolphin and Legs of Horse",
+                    "Thorns of Bougainvillea and Tendrils of Cucurbita",
+                    "Wings of Bat and Wings of Pigeon",
+                    "Gills of Prawn and Lungs of Man"
+                ],
+                "correct_answer": "C"
+            },
+            {
+                "id": "xjF6nS1bKXWPr8mi9zjf76htyjzjx2r7z",
+                "chapter": "Principles Of Inheritance And Variation",
+                "year": 2014,
+                "question_text": "Fruit colour in squash is an example of :",
+                "match_list_parsed": null,
+                "image_path": null,
+                "options": [
+                    "Recessive epistasis",
+                    "Dominant epistasis",
+                    "Complementary genes",
+                    "Inhibitory genes"
+                ],
+                "correct_answer": "B"
+            }
+        ]
+    }
+}
