@@ -102,7 +102,7 @@ if DEV_MODE:
         async def dispatch(self, request: Request, call_next):
             # Skip static assets
             if not request.url.path.startswith(("/static", "/characters", "/images", "/extracted_images")):
-                if not request.session.get("user"):
+                if not request.session.get("user") and not request.session.get("signed_out"):
                     request.session["user"] = DEV_USER
             return await call_next(request)
     app.add_middleware(DevAutoLoginMiddleware)

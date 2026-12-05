@@ -67,6 +67,7 @@ async def auth_callback(request: Request):
             user_id = user_row["id"]
 
         # Store basic info in secure session
+        request.session.pop("signed_out", None)
         request.session["user"] = {
             "id": user_id,
             "email": email,
@@ -82,5 +83,7 @@ async def auth_callback(request: Request):
 
 @router.get("/auth/logout")
 async def auth_logout(request: Request):
-    request.session.pop("user", None)
-    return RedirectResponse(url="/")
+    request.session.clear()
+    # Prevent the local development login bypass from immediately signing in again.
+    request.session["signed_out"] = True
+    return RedirectResponse(url="/login")
