@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Mock Tests{% endblock %}
+{% block page_id %}mock-hub{% endblock %}
+{% block content %}
+<main class="mh-shell">
+  <header><span class="mh-eyebrow">YOUR TEST SPACE</span><h1>Mock tests</h1><p>Practise at your pace, or take a previous-year paper in exam mode.</p></header>
+  <div class="mh-choices" role="group" aria-label="Choose mock test type">
+    <button type="button" class="mh-choice active" data-panel="custom" aria-pressed="true"><span class="mh-choice-icon">✎</span><span><strong>Create your own mock</strong><small>Pick your chapters, questions and time</small></span><span aria-hidden="true">→</span></button>
+    <button type="button" class="mh-choice" data-panel="papers" aria-pressed="false"><span class="mh-choice-icon">▤</span><span><strong>Previous-year papers</strong><small>Take a paper from our PYQ collection</small></span><span aria-hidden="true">→</span></button>
+  </div>
+  <section id="mh-custom" class="mh-panel" aria-labelledby="mh-custom-heading">
+    <div class="mh-section-title"><div><span class="mh-eyebrow">MAKE IT YOURS</span><h2 id="mh-custom-heading">Create your own mock</h2></div><span class="mh-chip">NEET PYQs</span></div>
+    <p>Choose chapters from any subject. Unseen questions are picked first when available.</p>
+    <div class="mh-step"><h3><span>1</span> Pick your chapters</h3>
+      <div class="mh-subjects" role="group" aria-label="Filter chapters by subject"><button type="button" data-subject="physics" class="active" aria-pressed="true">Physics</button><button type="button" data-subject="chemistry" aria-pressed="false">Chemistry</button><button type="button" data-subject="biology" aria-pressed="false">Biology</button></div>
+      <div class="mh-chapter-tools"><input id="mh-search" type="search" placeholder="Search chapters" aria-label="Search chapters"><button id="mh-pick-all" type="button">Select all in Physics</button></div>
+      <div id="mh-chapters" class="mh-chapters" aria-live="polite">Loading chapters…</div><p class="mh-picked" id="mh-picked">No chapters selected</p>
+    </div>
+    <div class="mh-step"><h3><span>2</span> Number of questions</h3><div class="mh-counts" role="group" aria-label="Question count"><button type="button" data-count="10">10</button><button type="button" data-count="20" class="active">20</button><button type="button" data-count="30">30</button><button type="button" data-count="45">45</button><label>Custom <input id="mh-count" type="number" min="1" max="180" value="20" aria-label="Custom question count"></label></div></div>
+    <div class="mh-step"><h3><span>3</span> Set your time</h3><label class="mh-time">Minutes <input id="mh-duration" type="number" min="5" max="240" value="50"> <span>5–240 minutes</span></label><p>Suggested: <span id="mh-suggested">50</span> minutes. Change it to suit your pace.</p></div>
+    <div class="mh-summary"><div><strong>Your mock</strong><p id="mh-summary">Pick at least one chapter to get started.</p><small>+4 correct · −1 wrong · 0 unanswered</small></div><button id="mh-start" type="button" disabled>Start test →</button></div>
+    <p id="mh-error" class="mh-error" role="alert" hidden></p>
+  </section>
+  <section id="mh-papers" class="mh-panel" aria-labelledby="mh-papers-heading" hidden>
+    <div class="mh-section-title"><div><span class="mh-eyebrow">PRACTISE WITH PYQS</span><h2 id="mh-papers-heading">Previous-year papers</h2></div></div>
+    <p>These papers are assembled from the question bank. Question counts may differ from the original paper.</p>
+    <div class="mh-paper-grid">
+      {% for paper in actual_papers %}<article class="mh-paper"><div class="mh-paper-top"><span class="mh-paper-icon">▤</span><span class="mh-chip">{{ paper.duration_minutes }} min</span></div><h3>{{ paper.title }}</h3><p>{{ paper.total_questions }} questions available{% if paper.total_questions < 170 %} · Partial paper{% endif %}</p><a href="/mock-tests/{{ paper.id }}">Start paper →</a></article>{% else %}<p>No previous-year papers are available yet.</p>{% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="/static/js/mock-hub.js?v=2"></script>{% endblock %}

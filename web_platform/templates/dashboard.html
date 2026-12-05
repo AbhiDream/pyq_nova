@@ -221,7 +221,7 @@
 
   <!-- Top bar -->
   <div class="d-topbar">
-    <h1 class="d-greeting-name">Hey, <span id="d-greeting-name">{{ (user.name or 'Student').split()[0] }}</span>!</h1>
+    <h1 class="d-greeting-name">Hello, <span id="d-greeting-name">{{ (user.name or 'Student').split()[0] }}</span>!</h1>
     <div class="d-topbar-right">
       <div class="d-trophy-badge">
         <i data-lucide="trophy" class="d-trophy-icon"></i> <span id="streak-count">125</span>
@@ -236,51 +236,51 @@
   <div class="d-hero-new">
     <img src="/characters/character_dashboard.png" alt="Nova Character" class="d-char" onerror="this.style.display='none'">
     <div class="d-hero-text">
-      <h1 class="d-hero-title">Master the Past,<br>Predict the Future</h1>
-      <p class="d-hero-sub">Practice past year questions to ace your exams.</p>
+      <span class="d-hero-eyebrow">YOUR NEET PRACTICE SPACE</span><h1 class="d-hero-title">A little practice.<br>A brighter future.</h1>
+      <p class="d-hero-sub">Build confidence, one question at a time.</p>
       <a href="/subject/physics" class="d-btn-start">Start Practicing</a>
     </div>
   </div>
 
   <!-- Practice PYQ -->
-  <h2 class="d-section-title">Practice PYQ</h2>
+  <div class="d-section-heading" id="subjects"><div><span class="d-overline">PICK A SUBJECT</span><h2 class="d-section-title">What will you practise today?</h2></div><span class="d-section-caption">Choose a subject to get started</span></div>
   <div class="d-practice-grid">
     <a href="/subject/physics" class="d-subj-card">
       <div class="d-subj-icon-wrap" style="background: rgba(96,165,250,0.1); color: #60A5FA;">
         <i data-lucide="globe"></i>
       </div>
-      <div class="d-subj-name">Physics</div>
+      <div class="d-subj-copy"><div class="d-subj-name">Physics</div><span>Explore chapters</span></div>
     </a>
     <a href="/subject/chemistry" class="d-subj-card">
       <div class="d-subj-icon-wrap" style="background: rgba(64,229,108,0.1); color: #40e56c;">
         <i data-lucide="flask-conical"></i>
       </div>
-      <div class="d-subj-name">Chemistry</div>
+      <div class="d-subj-copy"><div class="d-subj-name">Chemistry</div><span>Explore chapters</span></div>
     </a>
     <a href="/subject/biology" class="d-subj-card">
       <div class="d-subj-icon-wrap" style="background: rgba(255,107,53,0.1); color: #ff6b35;">
         <i data-lucide="microscope"></i>
       </div>
-      <div class="d-subj-name">Biology</div>
+      <div class="d-subj-copy"><div class="d-subj-name">Biology</div><span>Explore chapters</span></div>
     </a>
   </div>
 
-  <!-- Activity Log -->
-  <h2 class="d-section-title">Your activity log</h2>
-  <div style="background: var(--d-card); border-radius: 24px; padding: 30px; border: 1px solid var(--d-border);">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <span style="font-size:14px;color:var(--d-muted);font-weight:600">Last 8 weeks</span>
-      <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--d-muted)">
-        <span>Less</span>
-        <div style="width:12px;height:12px;border-radius:2px;background:rgba(26,115,232,0.15)"></div>
-        <div style="width:12px;height:12px;border-radius:2px;background:rgba(26,115,232,0.4)"></div>
-        <div style="width:12px;height:12px;border-radius:2px;background:rgba(26,115,232,0.7)"></div>
-        <div style="width:12px;height:12px;border-radius:2px;background:var(--d-blue)"></div>
-        <span>More</span>
-      </div>
+  <!-- A small lecture collection with chapter practice -->
+  <section class="d-tv-section" aria-labelledby="d-tv-heading">
+    <div class="d-tv-copy">
+      <span class="d-tv-label"><i data-lucide="play-circle" aria-hidden="true"></i> NOVA TV</span>
+      <h2 id="d-tv-heading">Watch a lesson.<br>Then put it to practice.</h2>
+      <p>Find a lecture, build your concepts, and practise questions from the same chapter.</p>
+      <a href="/nova-tv" class="d-tv-link">Explore lectures <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
     </div>
-    <div class="d-heatmap" id="d-heatmap"></div>
-  </div>
+    <div class="d-tv-art" aria-hidden="true">
+      <div class="d-tv-orbit d-tv-orbit-one"></div><div class="d-tv-orbit d-tv-orbit-two"></div>
+      <div class="d-tv-poster d-tv-poster-back"><img src="https://i.ytimg.com/vi/Y82AZF4CI2A/hqdefault.jpg" alt="" loading="lazy"><span>CHEMISTRY</span></div>
+      <div class="d-tv-poster d-tv-poster-mid"><img src="https://i.ytimg.com/vi/ADMopZB5eYE/hqdefault.jpg" alt="" loading="lazy"><span>BIOLOGY</span></div>
+      <div class="d-tv-poster d-tv-poster-front"><img src="https://i.ytimg.com/vi/e5M-8X-cYNU/hqdefault.jpg" alt="" loading="lazy"><span class="d-tv-poster-play">▶</span><span>PHYSICS · ONE SHOT</span></div>
+      <div class="d-tv-art-caption"><span class="d-tv-live-dot"></span> YOUR NEXT LESSON AWAITS</div>
+    </div>
+  </section>
 
   <!-- Trending Topics -->
   <h2 class="d-section-title" style="margin-top:40px;">🔥 Trending Topics</h2>
@@ -316,26 +316,6 @@
   const totalSolved = Progress.getTotalSolved();
   const countEl = document.getElementById('streak-count');
   if (countEl) countEl.textContent = totalSolved > 0 ? totalSolved : 125;
-})();
-
-// Activity heatmap
-(function() {
-  const heatmap = document.getElementById('d-heatmap');
-  if (!heatmap) return;
-
-  const activity = JSON.parse(localStorage.getItem('pyqnova_daily_activity') || '{}');
-  const now = new Date();
-  let cells = '';
-
-  for (let i = 55; i >= 0; i--) {
-    const d   = new Date(now);
-    d.setDate(now.getDate() - i);
-    const key = d.toISOString().slice(0, 10);
-    const cnt = activity[key] || 0;
-    const lvl = cnt === 0 ? 0 : cnt < 10 ? 1 : cnt < 25 ? 2 : cnt < 50 ? 3 : 4;
-    cells += '<div class="d-heatmap-cell lvl-' + lvl + '" title="' + key + ': ' + cnt + ' questions"></div>';
-  }
-  heatmap.innerHTML = cells;
 })();
 
 Progress.recordToday();

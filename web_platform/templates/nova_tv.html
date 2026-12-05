@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% block title %}Nova TV{% endblock %}
+{% block page_id %}nova-tv{% endblock %}
+
+{% block content %}
+<div class="tv-shell">
+  <header class="tv-header">
+    <a class="tv-back" href="/">Back to home</a>
+    <span class="tv-eyebrow">YOUR LECTURE LIBRARY</span>
+    <h1>Learn it. Then practise it.</h1>
+    <p>Find a one-shot for your chapter, then practise with NEET PYQs.</p>
+  </header>
+
+  <div class="tv-tabs" role="group" aria-label="Filter lectures by subject">
+    <button class="tv-filter active" data-subject="all" aria-pressed="true">All lectures</button>
+    <button class="tv-filter" data-subject="physics" aria-pressed="false">Physics</button>
+    <button class="tv-filter" data-subject="chemistry" aria-pressed="false">Chemistry</button>
+    <button class="tv-filter" data-subject="biology" aria-pressed="false">Biology</button>
+  </div>
+
+  <div class="tv-layout">
+    <section class="tv-player-panel" aria-labelledby="tv-current-title">
+      <div class="tv-player" id="tv-player">
+        <div class="tv-player-placeholder"><span>CHOOSE A LECTURE</span><p>Select a lesson to start watching.</p></div>
+      </div>
+      <div class="tv-player-info">
+        <span class="tv-kicker" id="tv-current-subject">LECTURE</span>
+        <h2 id="tv-current-title">Your next lesson starts here</h2>
+        <p id="tv-current-creator">Select a lecture from the list.</p>
+        <div class="tv-actions" id="tv-actions" hidden>
+          <a class="tv-primary" id="tv-practice" href="/">Practise this chapter</a>
+          <a class="tv-secondary" id="tv-youtube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+        </div>
+        <p class="tv-player-note" id="tv-player-note" hidden>Video unavailable here? Open it on YouTube.</p>
+      </div>
+      <section class="tv-quiz" id="tv-quiz" hidden aria-labelledby="tv-quiz-title">
+        <div class="tv-quiz-heading"><div><span class="tv-kicker">PRACTISE WHILE YOU WATCH</span><h3 id="tv-quiz-title">Chapter questions</h3></div><span id="tv-quiz-count"></span></div>
+        <p class="tv-quiz-note">PYQs from this chapter. These are not linked to a specific moment in the lecture yet.</p>
+        <div id="tv-quiz-content" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section class="tv-library" aria-labelledby="tv-library-heading">
+      <div class="tv-library-heading"><div><span class="tv-kicker">THE LIBRARY</span><h2 id="tv-library-heading">Pick a chapter</h2></div><span id="tv-count"></span></div>
+      <button type="button" id="tv-chapters-back" class="tv-chapters-back" hidden>← All chapters</button>
+      <label class="tv-search"><span class="sr-only">Search lectures</span><i data-lucide="search" aria-hidden="true"></i><input type="search" id="tv-search" placeholder="Search by chapter or teacher"></label>
+      <div class="tv-cards" id="tv-cards"></div>
+      <p class="tv-empty" id="tv-empty" hidden></p>
+      <a class="tv-youtube-search" id="tv-youtube-search" target="_blank" rel="noopener noreferrer" hidden>Search this chapter on YouTube ↗</a>
+    </section>
+  </div>
+  <p class="tv-credit">Lectures are hosted on YouTube and belong to their respective creators. Availability may change.</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  // Curated links; chapter names match the database chapter names used by practice.
+  const lectures = [
+    {id:'e5M-8X-cYNU', subject:'physics', chapter:'Current Electricity', teacher:'Rahul Jain', title:'Current Electricity: one-shot lecture'},
+    {id:'Y82AZF4CI2A', subject:'chemistry', chapter:'Chemical Bonding And Molecular Structure', teacher:'Rohit Saini', title:'Chemical Bonding: one-shot lecture'},
+    {id:'ADMopZB5eYE', subject:'biology', chapter:'Molecular Basis Of Inheritance', teacher:'Abhineet Sharma', title:'Molecular Basis of Inheritance: one-shot lecture'},
+    {id:'5hhMVicgPfQ', subject:'chemistry', chapter:'Thermodynamics', teacher:'PW NEET', title:'Thermodynamics: one-shot lecture'},
+    {id:'O4yY5wYwFKg', subject:'physics', chapter:'Atoms And Nuclei', teacher:'Vijay Sir · Tamil + English', title:'Atoms and Nuclei: one-shot lecture'},
+  ];
+  const cards = document.getElementById('tv-cards');
+  const search = document.getElementById('tv-search');
+  let activeSubject = 'all';
+  let selectedId = null;
+  let chapters = [], currentChapter = null, chapterVideos = [], chapterRequest = 0, chaptersFailed = false;
+  let quizQuestions = [], quizIndex = 0, quizRequest = 0;
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+  // Database content can contain markup; use text nodes and render mathematical notation with MathJax.
+  function plainText(value) {
+    const doc = new DOMParser().parseFromString(String(value || ''), 'text/html');
+    return doc.body.textContent || '';
+  }
+  function renderQuiz() {
+    const area = document.getElementById('tv-quiz-content');
+    const count = document.getElementById('tv-quiz-count');
+    area.replaceChildren();
+    if (!quizQuestions.length) { count.textContent = ''; area.textContent = 'No answerable questions available for this chapter.'; return; }
+    const q = quizQuestions[quizIndex];
+    count.textContent = `${quizIndex + 1} / ${quizQuestions.length}`;
+    const meta = document.createElement('div'); meta.className = 'tv-quiz-meta'; meta.textContent = `NEET ${q.year || 'PYQ'}`; area.appendChild(meta);
+    const question = document.createElement('div'); question.className = 'tv-question-text'; question.textContent = plainText(q.question_text); area.appendChild(question);
+    if (q.image_url) { const img = document.createElement('img'); img.className = 'tv-question-image'; img.src = q.image_url; img.alt = 'Question figure'; area.appendChild(img); }
+    const options = document.createElement('div'); options.className = 'tv-quiz-options'; area.appendChild(options);
+    const feedback = document.createElement('p'); feedback.className = 'tv-quiz-feedback';
+    Object.entries(q.options).forEach(([key, value]) => {
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'tv-quiz-option';
+      const label = document.createElement('span'); label.className = 'tv-option-label'; label.textContent = key; button.appendChild(label);
+      const content = document.createElement('span'); const text = plainText(value);
+      if (/^(?:https?:\/\/[^\s]+|\/?(?:extracted_images|images\/questions)\/[^\s]+|[^\s/]+)\.(?:png|jpe?g|webp)(?:\?[^\s]*)?$/i.test(text)) {
+        const img = document.createElement('img'); img.className = 'tv-question-image'; img.alt = `Option ${key}`; img.src = text.startsWith('http') || text.startsWith('/') ? text : (text.startsWith('extracted_images/') ? '/' + text : '/images/questions/' + text); content.appendChild(img);
+      } else content.textContent = text;
+      button.appendChild(content);
+      button.addEventListener('click', () => {
+        const correct = key.toUpperCase() === String(q.correct_answer).trim().toUpperCase();
+        options.querySelectorAll('button').forEach(b => { b.disabled = true; if (b.dataset.key === String(q.correct_answer).trim().toUpperCase()) b.classList.add('correct'); });
+        if (!correct) button.classList.add('incorrect');
+        feedback.textContent = correct ? 'Correct answer' : `Not quite. Correct answer: ${q.correct_answer}`;
+        next.textContent = quizIndex + 1 < quizQuestions.length ? 'Next question' : 'Start again';
+      });
+      button.dataset.key = key.toUpperCase(); options.appendChild(button);
+    });
+    area.appendChild(feedback);
+    const next = document.createElement('button'); next.type = 'button'; next.className = 'tv-quiz-next'; next.textContent = 'Skip question';
+    next.addEventListener('click', () => { quizIndex = (quizIndex + 1) % quizQuestions.length; renderQuiz(); }); area.appendChild(next);
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([area]).catch(() => {});
+  }
+  async function loadQuiz(lecture) {
+    const request = ++quizRequest; quizQuestions = []; quizIndex = 0;
+    document.getElementById('tv-quiz').hidden = false;
+    document.getElementById('tv-quiz-count').textContent = '';
+    const area = document.getElementById('tv-quiz-content'); area.textContent = 'Loading chapter questions…';
+    try {
+      const response = await fetch('/api/questions/' + encodeURIComponent(lecture.chapter) + '?page=1&limit=20');
+      if (!response.ok) throw new Error('Unable to load questions');
+      const data = await response.json(); if (request !== quizRequest) return;
+      quizQuestions = (data.questions || []).filter(q => q.options && Object.entries(q.options).filter(([,v]) => v && !/^(?:N\/A|Missing|Parse Error)$/i.test(v)).length >= 2 && Object.keys(q.options).some(k => k.toUpperCase() === String(q.correct_answer || '').trim().toUpperCase()));
+      renderQuiz();
+    } catch (_) { if (request === quizRequest) area.textContent = 'Could not load questions. Please try selecting the lecture again.'; }
+  }
+
+  function render() {
+    const query = search.value.trim().toLowerCase();
+    const visible = currentChapter ? chapterVideos.filter(l => `${l.title} ${l.teacher}`.toLowerCase().includes(query)) : chapters.filter(c => (activeSubject === 'all' || c.subject === activeSubject) && c.name.toLowerCase().includes(query));
+    document.getElementById('tv-count').textContent = `${visible.length} ${currentChapter ? 'lectures' : 'chapters'}`;
+    const empty = document.getElementById('tv-empty');
+    empty.hidden = visible.length > 0;
+    empty.textContent = currentChapter ? 'No lectures available here yet. Search YouTube for this chapter.' : (chaptersFailed ? 'Could not load chapters. Please refresh and try again.' : 'No chapters match your search.');
+    cards.replaceChildren();
+    visible.forEach(item => {
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'tv-card';
+      const copy = document.createElement('span'); copy.className = 'tv-card-copy';
+      const subject = document.createElement('span'); subject.className = 'tv-card-subject'; subject.textContent = cap(currentChapter ? currentChapter.subject : item.subject); copy.appendChild(subject);
+      const title = document.createElement('strong'); title.textContent = currentChapter ? item.title : item.name; copy.appendChild(title);
+      const detail = document.createElement('span'); detail.textContent = currentChapter ? item.teacher : `${item.count} questions · Find lectures`; copy.appendChild(detail);
+      if (currentChapter) {
+        button.dataset.videoId = item.id; button.classList.toggle('selected', selectedId === item.id); button.setAttribute('aria-pressed', String(selectedId === item.id));
+        const thumb = document.createElement('span'); thumb.className = 'tv-thumb';
+        const img = document.createElement('img'); img.src = `https://i.ytimg.com/vi/${item.id}/mqdefault.jpg`; img.alt = ''; img.loading = 'lazy'; thumb.appendChild(img);
+        const play = document.createElement('span'); play.className = 'tv-play'; play.setAttribute('aria-hidden', 'true'); play.textContent = '▶'; thumb.appendChild(play); button.appendChild(thumb);
+      } else { button.dataset.chapter = item.slug; button.dataset.subject = item.subject; }
+      button.appendChild(copy); cards.appendChild(button);
+    });
+  }
+
+  async function openChapter(chapter) {
+    currentChapter = chapter; const request = ++chapterRequest; search.value = '';
+    document.getElementById('tv-library-heading').textContent = chapter.name;
+    document.getElementById('tv-chapters-back').hidden = false;
+    const link = document.getElementById('tv-youtube-search'); link.hidden = false;
+    link.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(`${chapter.slug} ${chapter.subject} NEET one shot`);
+    chapterVideos = lectures.filter(l => l.subject === chapter.subject && l.chapter === chapter.slug);
+    render();
+    const empty = document.getElementById('tv-empty'); if (!chapterVideos.length) { empty.hidden = false; empty.textContent = 'Looking for lectures…'; }
+    try {
+      const res = await fetch(`/api/lectures/${encodeURIComponent(chapter.subject)}/${encodeURIComponent(chapter.slug)}`);
+      if (!res.ok) throw new Error();
+      const data = await res.json(); if (request !== chapterRequest) return;
+      const found = (data.videos || []).map(v => ({...v, chapter: chapter.slug, subject: chapter.subject}));
+      if (found.length) chapterVideos = [...found, ...chapterVideos.filter(v => !found.some(f => f.id === v.id))];
+      render();
+      if (data.status !== 'ok') { empty.hidden = false; empty.textContent = data.status === 'not_configured' ? 'Popular lectures are not configured yet. Use YouTube search for more results.' : 'Popular lectures are temporarily unavailable. Try YouTube search.'; }
+    } catch (_) { if (request === chapterRequest) { render(); empty.hidden = false; empty.textContent = 'Could not load popular lectures. Try YouTube search.'; } }
+  }
+
+  async function loadChapters() {
+    const results = await Promise.allSettled(['physics', 'chemistry', 'biology'].map(async subject => {
+      const res = await fetch('/api/chapters/' + subject); if (!res.ok) throw new Error();
+      const data = await res.json(); return data.chapters.map(c => ({...c, subject}));
+    }));
+    chapters = results.flatMap(r => r.status === 'fulfilled' ? r.value : []);
+    chaptersFailed = results.some(r => r.status === 'rejected');
+    render();
+    if (chaptersFailed && chapters.length) { const empty = document.getElementById('tv-empty'); empty.hidden = false; empty.textContent = 'Some subjects could not be loaded. Refresh to try again.'; }
+  }
+
+  function selectLecture(lecture) {
+    selectedId = lecture.id;
+    document.getElementById('tv-current-subject').textContent = `${lecture.subject.toUpperCase()} · YOUTUBE LECTURE`;
+    document.getElementById('tv-current-title').textContent = lecture.title;
+    document.getElementById('tv-current-creator').textContent = lecture.teacher;
+    document.getElementById('tv-practice').href = '/practice/' + encodeURIComponent(lecture.chapter);
+    document.getElementById('tv-youtube').href = 'https://www.youtube.com/watch?v=' + lecture.id;
+    document.getElementById('tv-actions').hidden = false;
+    document.getElementById('tv-player-note').hidden = false;
+    const player = document.getElementById('tv-player');
+    player.innerHTML = '';
+    const frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + lecture.id;
+    frame.title = lecture.title;
+    frame.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.appendChild(frame);
+    loadQuiz(lecture);
+    render();
+    if (window.matchMedia('(max-width: 800px)').matches) player.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  document.querySelectorAll('.tv-filter').forEach(button => button.addEventListener('click', () => {
+    activeSubject = button.dataset.subject;
+    currentChapter = null; chapterRequest++; document.getElementById('tv-library-heading').textContent = 'Pick a chapter'; document.getElementById('tv-chapters-back').hidden = true; document.getElementById('tv-youtube-search').hidden = true; search.value = '';
+    document.querySelectorAll('.tv-filter').forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', String(b === button)); });
+    render();
+  }));
+  search.addEventListener('input', render);
+  cards.addEventListener('click', event => {
+    const chapterButton = event.target.closest('[data-chapter]');
+    if (chapterButton) { const chapter = chapters.find(c => c.slug === chapterButton.dataset.chapter && c.subject === chapterButton.dataset.subject); if (chapter) openChapter(chapter); return; }
+    const button = event.target.closest('[data-video-id]');
+    if (!button) return;
+    const lecture = chapterVideos.find(l => l.id === button.dataset.videoId);
+    if (lecture) selectLecture(lecture);
+  });
+  document.getElementById('tv-chapters-back').addEventListener('click', () => { currentChapter = null; chapterRequest++; search.value = ''; document.getElementById('tv-library-heading').textContent = 'Pick a chapter'; document.getElementById('tv-chapters-back').hidden = true; document.getElementById('tv-youtube-search').hidden = true; render(); });
+  loadChapters();
+})();
+</script>
+{% endblock %}

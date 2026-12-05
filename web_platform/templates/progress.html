@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Progress{% endblock %}
+{% block page_id %}progress{% endblock %}
+{% block content %}
+<div class="pg-shell">
+  <header class="pg-header"><span class="pg-eyebrow">YOUR STUDY SPACE</span><h1>Your progress</h1><p>Every question is a step forward. See your progress and share it your way.</p></header>
+  <div id="pg-error" class="pg-error" role="alert" hidden>Couldn’t load your progress. <button type="button" onclick="location.reload()">Try again</button></div>
+  <div class="pg-metrics" aria-label="Overall progress">
+    <div class="pg-metric"><span>Questions answered</span><strong id="pg-total">—</strong><small>Latest saved answers</small></div>
+    <div class="pg-metric"><span>Correct answers</span><strong id="pg-correct">—</strong><small>Across your practice</small></div>
+    <div class="pg-metric"><span>Accuracy</span><strong id="pg-accuracy">—</strong><small>Based on latest answers</small></div>
+  </div>
+  <div class="pg-layout">
+    <section class="pg-week" aria-labelledby="pg-week-heading">
+      <div class="pg-section-head"><div><span class="pg-eyebrow">A LITTLE EACH DAY</span><h2 id="pg-week-heading">Your last 7 days</h2></div><span id="pg-date-range"></span></div>
+      <p>Questions whose latest saved answers were made each day.</p>
+      <div class="pg-bars" id="pg-bars" aria-label="Questions by day"></div>
+      <div class="pg-week-foot"><span><strong id="pg-week-count">—</strong> answers saved</span><a href="/">Find a chapter <span aria-hidden="true">→</span></a></div>
+      <p class="pg-data-note">Each question appears once, on the date of its latest saved answer. Repeated attempts and Nova TV answers are not counted separately.</p>
+    </section>
+    <section class="pg-share" aria-labelledby="pg-share-heading">
+      <div class="pg-section-head"><div><span class="pg-eyebrow">MADE TO SHARE</span><h2 id="pg-share-heading">Your progress card</h2></div></div>
+      <p>Make it yours, then save it or share it with your friends.</p>
+      <div class="pg-card-wrap"><canvas id="pg-canvas" width="720" height="900" role="img" aria-label="Preview of your PYQ Nova progress card"></canvas></div>
+      <div class="pg-options"><fieldset><legend>Card colour</legend><div class="pg-colours">
+        <label><input type="radio" name="pg-colour" value="mint" checked><span class="pg-swatch mint"></span>Mint</label>
+        <label><input type="radio" name="pg-colour" value="lavender"><span class="pg-swatch lavender"></span>Lavender</label>
+        <label><input type="radio" name="pg-colour" value="peach"><span class="pg-swatch peach"></span>Peach</label>
+        <label><input type="radio" name="pg-colour" value="blue"><span class="pg-swatch blue"></span>Blue</label>
+      </div></fieldset>
+      <label class="pg-toggle"><span>Show my first name</span><input id="pg-show-name" type="checkbox" checked></label>
+      <label class="pg-toggle"><span>Show answer stats</span><input id="pg-show-stats" type="checkbox" checked></label>
+      <label class="pg-toggle"><span>Show daily activity</span><input id="pg-show-bars" type="checkbox" checked></label></div>
+      <div class="pg-actions"><button id="pg-save" type="button" disabled>Save card</button><button id="pg-share-button" type="button" disabled>Share card</button></div>
+      <p class="pg-status" id="pg-status" aria-live="polite"></p>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>window.progressFirstName = {{ (user.name or 'Student').split(' ')[0] | tojson }};</script>
+<script src="/static/js/progress-page.js?v=3"></script>
+{% endblock %}

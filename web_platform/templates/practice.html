@@ -359,89 +359,18 @@
     </div>
   </div>
 
-  <!-- Notebook Panel Overlay -->
-  <div id="nb-overlay" onclick="NotebookPanel.close()" 
-       style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:800"></div>
-
-  <!-- Notebook Panel (right side slide-in) -->
-  <div id="nb-panel" style="
-    display:none;position:fixed;top:0;right:0;height:100vh;width:400px;
-    background:var(--surface);border-left:1px solid rgba(255,255,255,0.08);
-    z-index:801;flex-direction:column;overflow:hidden;
-    transform:translateX(100%);transition:transform 0.28s cubic-bezier(0.4,0,0.2,1);
-  ">
-    <!-- Header -->
-    <div style="padding:20px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center">
-      <div>
-        <div style="font-size:17px;font-weight:700;color:#E8EDF5">Add to Notebook</div>
-        <div style="font-size:12px;color:#7A869A;margin-top:2px" id="nb-q-info">Loading...</div>
-      </div>
-      <button onclick="NotebookPanel.close()" style="background:rgba(255,255,255,0.08);border:none;color:#E8EDF5;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:18px">✕</button>
+  <!-- Save question drawer -->
+  <div id="nb-overlay" onclick="NotebookPanel.close()" style="display:none"></div>
+  <section id="nb-panel" class="nb-drawer" role="dialog" aria-modal="true" aria-labelledby="nb-panel-title" aria-hidden="true" style="display:none;transform:translateX(100%)">
+    <header class="nb-drawer-header"><div><span class="nb-drawer-eyebrow">SAVE FOR REVISION</span><h2 id="nb-panel-title">Add to notebook</h2><p id="nb-q-info">Loading…</p></div><button class="nb-drawer-close" type="button" onclick="NotebookPanel.close()" aria-label="Close">×</button></header>
+    <div class="nb-drawer-body">
+      <div class="nb-drawer-section"><div class="nb-drawer-label"><label for="nb-note">Your note <span>Optional</span></label><button type="button" class="nb-drawer-text-btn" onclick="document.getElementById('nb-note').value=''">Clear</button></div><textarea id="nb-note" maxlength="5000" placeholder="What would you like to remember?"></textarea><p class="nb-drawer-hint">Add a reminder to help you revise this question.</p></div>
+      <div class="nb-drawer-section"><div class="nb-drawer-label"><span>Choose notebooks</span></div><div id="nb-list" class="nb-drawer-list"></div><button type="button" class="nb-drawer-new" onclick="NotebookPanel.showCreate()">+ Create a notebook</button><div id="nb-create-wrap" class="nb-drawer-create" style="display:none"><label class="nb-drawer-sr" for="nb-new-name">Notebook name</label><input id="nb-new-name" maxlength="80" placeholder="Notebook name"><button type="button" onclick="NotebookPanel.createNotebook()">Add</button></div></div>
+      <div class="nb-drawer-section"><div class="nb-drawer-label"><span>Labels <span>Optional</span></span></div><div id="nb-tags-row" class="nb-drawer-tags"></div></div>
+      <p id="nb-drawer-message" class="nb-drawer-message" role="status" aria-live="polite"></p>
     </div>
-    
-    <!-- Body -->
-    <div style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:20px">
-      <!-- Note -->
-      <div>
-        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-          <label style="font-size:14px;font-weight:600;color:#E8EDF5">Add your note <span style="color:#7A869A;font-weight:400">(Optional)</span></label>
-          <button onclick="document.getElementById('nb-note').value=''" style="background:none;border:none;color:#FF6B35;font-size:12px;cursor:pointer">Clear Note</button>
-        </div>
-        <textarea id="nb-note" placeholder="Add note to your question..." style="
-          width:100%;height:90px;background:rgba(255,255,255,0.05);
-          border:1px solid rgba(255,255,255,0.1);border-radius:10px;
-          color:#E8EDF5;padding:12px;font-size:13px;resize:none;
-          font-family:'Plus Jakarta Sans',sans-serif;outline:none;
-        "></textarea>
-        <div style="font-size:11px;color:#7A869A;margin-top:4px">Your note can help you in revising the question</div>
-      </div>
-      
-      <!-- Notebooks -->
-      <div>
-        <div style="font-size:14px;font-weight:600;color:#E8EDF5;margin-bottom:12px">Select Notebook(S)</div>
-        <div id="nb-list" style="display:flex;flex-direction:column;gap:8px">
-          <!-- JS se fill hoga -->
-        </div>
-        <button onclick="NotebookPanel.showCreate()" style="
-          background:none;border:none;color:#1DD4C0;font-size:13px;
-          cursor:pointer;margin-top:10px;display:flex;align-items:center;gap:6px;padding:0
-        ">+ Create New Notebook</button>
-        <!-- Create new input (hidden by default) -->
-        <div id="nb-create-wrap" style="display:none;margin-top:10px;display:flex;gap:8px">
-          <input id="nb-new-name" placeholder="Notebook name..." style="
-            flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);
-            border-radius:8px;padding:8px 12px;color:#E8EDF5;font-size:13px;outline:none;
-            font-family:'Plus Jakarta Sans',sans-serif
-          ">
-          <button onclick="NotebookPanel.createNotebook()" style="
-            background:#1DD4C0;color:#111520;border:none;border-radius:8px;
-            padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px
-          ">Add</button>
-        </div>
-      </div>
-      
-      <!-- Tags -->
-      <div>
-        <div style="font-size:14px;font-weight:600;color:#E8EDF5;margin-bottom:12px">Add Tags <span style="color:#7A869A;font-weight:400">(Optional)</span></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap" id="nb-tags-row">
-          <!-- Tags JS se render honge -->
-        </div>
-      </div>
-    </div>
-    
-    <!-- Footer -->
-    <div style="padding:16px 20px;border-top:1px solid rgba(255,255,255,0.08);display:flex;gap:10px">
-      <button onclick="NotebookPanel.close()" style="
-        flex:1;padding:12px;border:1px solid rgba(255,255,255,0.15);
-        background:transparent;color:#E8EDF5;border-radius:10px;
-        font-weight:600;cursor:pointer;font-size:14px
-      ">Cancel</button>
-      <button onclick="NotebookPanel.save()" style="
-        flex:1;padding:12px;background:#1DD4C0;color:#111520;
-        border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px
-      ">Add to Notebook</button>
-    </div>
-  </div>
+    <footer class="nb-drawer-footer"><button type="button" class="nb-drawer-cancel" onclick="NotebookPanel.close()">Cancel</button><button id="nb-save-button" type="button" class="nb-drawer-save" onclick="NotebookPanel.save()">Save question</button></footer>
+  </section>
 </div><!-- /practice-shell -->
 
 <!-- ═══ TEST MODE OVERLAY ═══════════════════════════════════════ -->
@@ -450,7 +379,7 @@
   <!-- Header -->
   <div class="tm-hdr">
     <div class="tm-hdr-logo">
-      <div class="tm-hdr-logo-icon">🏆</div>
+      <div class="tm-hdr-logo-icon"><i data-lucide="book-open" aria-hidden="true"></i></div>
       PYQ Nova
     </div>
     <div class="tm-hdr-title" id="tm-title">Chapter Test</div>
@@ -483,9 +412,9 @@
 
   <!-- Footer -->
   <div class="tm-footer">
-    <button class="tm-btn tm-btn-prev" onclick="Practice._testNav(-1)">&#8592; Previous</button>
-    <button class="tm-btn tm-btn-mark" onclick="Practice._testMarkForReview()">&#128278; Mark for Review</button>
-    <button class="tm-btn tm-btn-save" onclick="Practice._testSaveAndNext()">Save &amp; Next &#8594;</button>
+    <button class="tm-btn tm-btn-prev" onclick="Practice._testNav(-1)">Previous</button>
+    <button class="tm-btn tm-btn-mark" onclick="Practice._testMarkForReview()">Mark for Review</button>
+    <button class="tm-btn tm-btn-save" onclick="Practice._testSaveAndNext()">Save &amp; Next</button>
   </div>
 
 </div><!-- /test-mode-root -->

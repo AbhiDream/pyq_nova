@@ -24,7 +24,7 @@ DEV_MODE = os.getenv("DEV_MODE", "false").lower() == "true" and not os.getenv("V
 ENABLE_RAG = os.getenv("ENABLE_RAG", "false").lower() == "true" and not os.getenv("VERCEL")
 
 from database import create_pool, close_pool, db_cursor
-from routers import subjects, chapters, questions, analyze, notebooks, auth, progress, trends, ai_questions
+from routers import subjects, chapters, questions, analyze, notebooks_v2 as notebooks, auth, progress, trends, ai_questions, lectures, custom_mock
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s | %(name)s | %(message)s")
 logger = logging.getLogger("pyqnova")
@@ -137,6 +137,8 @@ app.include_router(auth.router)
 app.include_router(progress.router)
 app.include_router(trends.router)
 app.include_router(ai_questions.router)
+app.include_router(lectures.router)
+app.include_router(custom_mock.router)
 if ENABLE_RAG:
     from routers import rag_router
     app.include_router(rag_router.router)
@@ -167,7 +169,7 @@ def trends_page(request: Request):
 def notebooks_page(request: Request):
     if not request.session.get("user"):
         return RedirectResponse(url="/login")
-    return templates.TemplateResponse("notebooks.html", {"request": request, "user": request.session.get("user")})
+    return templates.TemplateResponse("notebook_space.html", {"request": request, "user": request.session.get("user")})
 
 @app.get("/mock-tests")
 def mock_tests_list_page(request: Request):
@@ -207,7 +209,7 @@ def mock_tests_list_page(request: Request):
                     })
             except: pass
 
-    return templates.TemplateResponse("mock_tests_list.html", {
+    return templates.TemplateResponse("mock_hub.html", {
         "request": request,
         "user": request.session.get("user"),
         "mocks": mocks,
@@ -227,6 +229,14 @@ def mock_test_cbt_page(request: Request, test_id: str):
         "request": request,
         "user": request.session.get("user"),
         "test_id": test_id
+    })
+
+@app.get("/mock-tests/custom/run")
+def custom_mock_run(request: Request):
+    if not request.session.get("user"):
+        return RedirectResponse(url="/login")
+    return templates.TemplateResponse("mock_test_cbt.html", {
+        "request": request, "user": request.session.get("user"), "test_id": "custom"
     })
 
 @app.get("/")
@@ -252,6 +262,25 @@ def dashboard(request: Request):
         "total_questions": TOTAL_QUESTIONS,
         "total_in_db":    sum(subject_counts.values()) or TOTAL_QUESTIONS,
         "user":           request.session.get("user"),
+    })
+
+
+@app.get("/nova-tv")
+def nova_tv(request: Request):
+    if not request.session.get("user"):
+        return RedirectResponse(url="/login")
+    return templates.TemplateResponse("nova_tv.html", {
+        "request": request,
+        "user": request.session.get("user"),
+    })
+
+
+@app.get("/progress")
+def progress_page(request: Request):
+    if not request.session.get("user"):
+        return RedirectResponse(url="/login")
+    return templates.TemplateResponse("progress.html", {
+        "request": request, "user": request.session.get("user"),
     })
 
 

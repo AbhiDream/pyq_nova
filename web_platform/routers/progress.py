@@ -6,6 +6,38 @@ import logging
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["progress"])
 
+@router.get("/api/progress/summary")
+async def progress_summary(request: Request):
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Not logged in")
+    try:
+        with db_cursor() as cur:
+            cur.execute("""
+                SELECT COUNT(*) FILTER (WHERE status IN ('correct', 'wrong')) AS answered,
+                       COUNT(*) FILTER (WHERE status = 'correct') AS correct
+                FROM user_progress WHERE user_id = %s
+            """, (user["id"],))
+            totals = cur.fetchone()
+            cur.execute("""
+                SELECT last_attempt_at::date AS day, COUNT(*) AS answered,
+                       COUNT(*) FILTER (WHERE status = 'correct') AS correct
+                FROM user_progress
+                WHERE user_id = %s AND status IN ('correct', 'wrong')
+                  AND last_attempt_at::date BETWEEN CURRENT_DATE - 6 AND CURRENT_DATE
+                GROUP BY last_attempt_at::date ORDER BY day
+            """, (user["id"],))
+            days = cur.fetchall()
+            cur.execute("SELECT CURRENT_DATE AS today")
+            today = cur.fetchone()["today"]
+        return {"answered": totals["answered"], "correct": totals["correct"],
+                "today": today.isoformat(), "days": [
+                    {"date": row["day"].isoformat(), "answered": row["answered"], "correct": row["correct"]}
+                    for row in days]}
+    except Exception:
+        logger.exception("Error loading progress summary")
+        raise HTTPException(status_code=500, detail="Could not load progress")
+
 @router.post("/api/progress/upsert")
 async def upsert_progress(request: Request, data: dict = Body(...)):
     user = request.session.get("user")

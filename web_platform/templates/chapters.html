@@ -356,8 +356,9 @@
     </div>
     <div class="ch-header-row">
       <div>
+        <span class="ch-eyebrow">NEET PRACTICE</span>
         <h1 class="ch-title">{{ subject_name }}</h1>
-        <p class="ch-sub">Select a chapter to start practicing.</p>
+        <p class="ch-sub">Choose a chapter and practise at your own pace.</p>
       </div>
       <div class="ch-search-box">
         <i data-lucide="search"></i>
@@ -366,6 +367,7 @@
     </div>
   </div>
 
+  <div class="ch-list-heading"><h2>Chapters</h2><span>Choose a chapter to begin</span></div>
   <div class="ch-grid" id="chapter-list">
     <!-- Skeleton placeholders -->
     {% for i in range(9) %}
@@ -382,7 +384,7 @@
     <!-- Left: chapter info -->
     <div class="mm-left">
       <div class="mm-logo">
-        <div class="mm-logo-icon">🏆</div>
+        <div class="mm-logo-icon"><i data-lucide="book-open"></i></div>
         PYQ Nova
       </div>
       <div class="mm-q-badge" id="mm-q-badge">— Questions Available</div>
@@ -398,7 +400,7 @@
       <div class="mm-card">
         <div class="mm-card-hdr">
           <div style="display:flex;align-items:flex-start;gap:12px">
-            <div class="mm-card-icon blue">⏱️</div>
+            <div class="mm-card-icon blue"><i data-lucide="timer"></i></div>
             <div>
               <p class="mm-card-title">Test Mode</p>
               <p class="mm-card-sub">Simulate a real exam environment with a countdown timer.</p>
@@ -407,7 +409,7 @@
         </div>
 
         <!-- Duration -->
-        <div class="mm-section-lbl">🕐 Duration</div>
+        <div class="mm-section-lbl">Duration</div>
         <div class="mm-chips" id="mm-dur-chips">
           <button class="mm-chip" onclick="selectDuration(this,30)">30m</button>
           <button class="mm-chip active" onclick="selectDuration(this,45)">45m</button>
@@ -415,11 +417,11 @@
         </div>
 
         <!-- Year filter -->
-        <div class="mm-section-lbl">📅 Select Years <span style="font-size:10px;color:#8b909f;font-weight:400;text-transform:none">(optional — leave all for all years)</span></div>
+        <div class="mm-section-lbl">Select Years <span style="font-size:10px;color:#8b909f;font-weight:400;text-transform:none">(optional — leave all for all years)</span></div>
         <div class="mm-chips" id="mm-year-chips"></div>
 
         <button class="mm-btn-primary" onclick="startTest()">
-          Start Test &rarr;
+          Start Test
         </button>
       </div>
 
@@ -427,14 +429,14 @@
       <div class="mm-card">
         <div class="mm-card-hdr">
           <div style="display:flex;align-items:flex-start;gap:12px;flex:1">
-            <div class="mm-card-icon grey">📖</div>
+            <div class="mm-card-icon grey"><i data-lucide="book-open"></i></div>
             <div style="flex:1">
               <p class="mm-card-title">Practice Mode</p>
               <p class="mm-card-sub">Solve at your own pace with immediate feedback and detailed solutions.</p>
             </div>
           </div>
           <button class="mm-btn-secondary" onclick="startPractice()">
-            Start Practice &nbsp;✏️
+            Start Practice
           </button>
         </div>
       </div>
@@ -449,7 +451,7 @@
 <script>
 const SUBJECT = "{{ subject }}";
 // In screenshot, Physics bars are green. Let's default to a nice green.
-const SUBJECT_COLOR = "#40e56c";
+const SUBJECT_COLOR = "#147b6c";
 let allChapters = [];
 let localProgress = {};
 let trendLabelMap = {};  // normalised name → { label, css }
@@ -521,20 +523,22 @@ function renderChapters(chapters) {
       badgeText = c.weightage || 'Medium Weightage';
     }
 
+    badgeText = badgeText.replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u2190-\u21FF]/gu, '').trim();
     const safeName = c.name.replace(/"/g, '&quot;');
 
     return `
-      <div class="ch-card" style="animation-delay:${i*30}ms"
+      <div class="ch-card" role="button" tabindex="0" aria-label="${safeName}, ${c.count} questions" style="animation-delay:${i*30}ms"
            data-slug="${c.slug}" data-name="${safeName}"
            data-count="${c.count}" data-year="${c.max_year||2026}"
-           onclick="openModeModal(this.dataset.slug, this.dataset.name, +this.dataset.count, +this.dataset.year)">
+           onclick="openModeModal(this.dataset.slug, this.dataset.name, +this.dataset.count, +this.dataset.year)"
+           onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }">
         <div class="ch-card-top">
           <span class="ch-badge ${badgeCss}">${badgeText}</span>
-          <i data-lucide="more-vertical" class="ch-card-menu"></i>
+          <i data-lucide="chevron-right" class="ch-card-menu" aria-hidden="true"></i>
         </div>
         <div class="ch-card-body">
           <h3 class="ch-card-title">${c.name}</h3>
-          <p class="ch-card-desc">Total ${c.count} previous year questions covering ${c.max_year} and older exams.</p>
+          <p class="ch-card-desc">${c.count} previous year questions · up to ${c.max_year || 2026}</p>
         </div>
         <div class="ch-card-footer">
           <div class="ch-prog-text">

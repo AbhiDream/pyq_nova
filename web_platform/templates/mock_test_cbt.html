@@ -113,6 +113,14 @@
 
         .question-text { font-size: 16px; line-height: 1.6; color: #333; }
         .radio-custom { width: 16px; height: 16px; margin-right: 8px; margin-top: 2px; }
+        #mobilePaletteToggle { display:none; }
+        @media (max-width: 700px) {
+            #mobilePaletteToggle { display:block; border:1px solid #cbd5e1; border-radius:6px; padding:7px 10px; font-size:12px; background:white; }
+            #testPalette { position:fixed; top:96px; right:0; bottom:0; z-index:50; width:min(300px,85vw); box-shadow:-8px 0 25px #0002; transform:translateX(105%); transition:transform .2s ease; }
+            #testPalette.open { transform:translateX(0); }
+            #testActions { overflow-x:auto; justify-content:flex-start; }
+            #testActions .btn-action { white-space:nowrap; }
+        }
     </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden bg-white">
@@ -132,20 +140,11 @@
                 <div class="flex items-center gap-2">
                     <span class="text-gray-600">Remaining Time : </span>
                     <span class="bg-blue-400 text-white font-bold px-3 py-0.5 rounded-full shadow-inner" id="timer">00:00</span>
-                    <div class="flex items-center gap-1 text-gray-700 ml-2 cursor-pointer border border-gray-300 px-2 py-0.5 rounded bg-gray-50 hover:bg-gray-100">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        <span class="text-xs font-semibold">Pause Test</span>
-                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="z-10 mr-4">
-            <select class="border border-gray-300 text-sm px-4 py-1.5 rounded shadow-sm focus:outline-none">
-                <option>English</option>
-                <option>Hindi</option>
-            </select>
-        </div>
+        <button id="mobilePaletteToggle" class="z-10 mr-4" type="button" aria-controls="testPalette" aria-expanded="false" onclick="togglePalette()">Questions</button>
     </header>
 
     <!-- Main Content -->
@@ -157,9 +156,6 @@
             <!-- Question Header -->
             <div class="bg-white border-b border-gray-300 px-4 py-2 flex items-center justify-between shrink-0 shadow-sm z-10">
                 <h2 class="text-[17px] font-bold text-gray-700" style="font-family: 'Times New Roman', serif;">Question No <span id="qNum">1</span></h2>
-                <div class="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center text-white cursor-pointer shadow">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg>
-                </div>
             </div>
 
             <!-- Question Content -->
@@ -176,7 +172,7 @@
             </div>
 
             <!-- Bottom Actions -->
-            <div class="bg-white border-t border-gray-300 px-4 py-3 flex items-center justify-between shrink-0">
+            <div id="testActions" class="bg-white border-t border-gray-300 px-4 py-3 flex items-center justify-between shrink-0">
                 <div class="flex gap-2">
                     <button onclick="saveAndNext()" class="btn-action btn-green shadow-sm">SAVE & NEXT</button>
                     <button onclick="clearResponse()" class="btn-action btn-white shadow-sm">CLEAR</button>
@@ -196,11 +192,8 @@
         </div>
 
         <!-- Right Side: Palette & Collapse Button -->
-        <div class="w-[300px] bg-white flex flex-col shrink-0 relative">
+        <div id="testPalette" class="w-[300px] bg-white flex flex-col shrink-0 relative">
             <!-- Collapse Handle -->
-            <div class="absolute -left-[14px] top-1/2 -translate-y-1/2 w-[14px] h-[34px] bg-black text-white flex items-center justify-center cursor-pointer border border-black rounded-l shadow-md z-20">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
-            </div>
 
             <!-- Legend Box -->
             <div class="p-3 shrink-0">
@@ -236,8 +229,16 @@
 
     </div>
 
+    <dialog id="submitDialog" style="border:0;border-radius:14px;padding:24px;max-width:340px;box-shadow:0 20px 60px #0003">
+        <h2 style="font-size:19px;font-weight:700;margin-bottom:8px">Submit your test?</h2>
+        <p style="font-size:14px;color:#64748b;margin-bottom:20px">Your answers will be evaluated now.</p>
+        <div style="display:flex;gap:10px;justify-content:flex-end">
+            <button type="button" class="btn-action btn-white" onclick="document.getElementById('submitDialog').close()">Keep working</button>
+            <button type="button" class="btn-action btn-green" onclick="submitTest(true)">Submit test</button>
+        </div>
+    </dialog>
     <script>
-        const testId = "{{ test_id }}";
+        const testId = {{ test_id | tojson }};
         let testData = null;
         let allQuestions = [];
         let currentQIndex = 0;
@@ -245,11 +246,30 @@
 
         let qStates = [];
         let qAnswers = [];
+        let timerId = null, deadline = null, submitted = false;
+        const attemptKey = 'pyqnova_attempt_' + testId;
+
+        function saveAttempt() {
+            try { sessionStorage.setItem(attemptKey, JSON.stringify({deadline, currentQIndex, qStates, qAnswers})); } catch (_) {}
+        }
+
+        function togglePalette(force) {
+            const palette = document.getElementById('testPalette');
+            const open = typeof force === 'boolean' ? force : !palette.classList.contains('open');
+            palette.classList.toggle('open', open);
+            document.getElementById('mobilePaletteToggle').setAttribute('aria-expanded', String(open));
+        }
 
         async function init() {
             try {
-                const res = await fetch(`/static/mock_tests/${testId}.json`);
-                testData = await res.json();
+                if (testId === 'custom') {
+                    testData = JSON.parse(sessionStorage.getItem('pyqnova_custom_mock') || 'null');
+                    if (!testData) throw new Error('Create a custom mock first.');
+                } else {
+                    const res = await fetch(`/static/mock_tests/${testId}.json`);
+                    if (!res.ok) throw new Error('Paper unavailable.');
+                    testData = await res.json();
+                }
                 document.getElementById('examNameText').innerText = testData.title;
                 if (testData.duration_minutes) {
                     timeLeft = testData.duration_minutes * 60;
@@ -274,8 +294,16 @@
                     }
                 }
 
+                if (!allQuestions.length) throw new Error('This paper contains no questions.');
+                try {
+                    const saved = JSON.parse(sessionStorage.getItem(attemptKey) || 'null');
+                    if (saved && Number.isFinite(saved.deadline) && saved.qStates?.length === allQuestions.length && saved.qAnswers?.length === allQuestions.length) {
+                        deadline = saved.deadline; qStates = saved.qStates; qAnswers = saved.qAnswers;
+                        currentQIndex = Number.isInteger(saved.currentQIndex) && saved.currentQIndex >= 0 && saved.currentQIndex < allQuestions.length ? saved.currentQIndex : 0;
+                    }
+                } catch (_) {}
                 startTimer();
-                renderQuestion(0);
+                if (!submitted) renderQuestion(currentQIndex);
 
             } catch(e) {
                 alert("Error loading mock test. Please check the console.");
@@ -292,6 +320,7 @@
             }
 
             currentQIndex = index;
+            if (window.matchMedia('(max-width: 700px)').matches) togglePalette(false);
             const q = allQuestions[index];
 
             document.getElementById('qNum').innerText = q.localNum;
@@ -345,7 +374,7 @@
 
             if(q.options && q.options.length > 0) {
                 q.options.forEach((opt, i) => {
-                    const isChecked = qAnswers[index] === opt ? 'checked' : '';
+                    const isChecked = qAnswers[index] === i ? 'checked' : '';
                     const imageOption = typeof opt === 'string' && /\.(png|jpe?g|webp)(?:[?#].*)?$/i.test(opt);
                     const optionSrc = imageOption && !opt.startsWith('http') && !opt.startsWith('/')
                         ? (opt.startsWith('extracted_images/') ? '/' + opt : '/images/questions/' + opt.split('/').pop()) : opt;
@@ -366,12 +395,14 @@
 
             if(window.MathJax) MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
             renderPalette();
+            saveAttempt();
         }
 
         function selectOption(qIdx, optIdx) {
             const q = allQuestions[qIdx];
-            qAnswers[qIdx] = q.options[optIdx];
+            qAnswers[qIdx] = optIdx;
             renderPalette();
+            saveAttempt();
         }
 
         function saveAndNext() {
@@ -407,6 +438,7 @@
             const radios = document.querySelectorAll('input[name="opt"]');
             radios.forEach(r => r.checked = false);
             renderPalette();
+            saveAttempt();
         }
 
         function jumpToSection(subj) {
@@ -457,26 +489,33 @@
             document.getElementById('cntAnswered').innerText = totalCounts.answered;
             document.getElementById('cntMarked').innerText = totalCounts.marked;
             document.getElementById('cntMarkedAns').innerText = totalCounts.markedAns;
+            saveAttempt();
         }
 
         function startTimer() {
-            setInterval(() => {
+            if (!deadline) deadline = Date.now() + timeLeft * 1000;
+            const tick = () => {
+                timeLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
                 if(timeLeft <= 0) {
-                    submitTest();
+                    submitTest(true);
                     return;
                 }
-                timeLeft--;
                 const h = Math.floor(timeLeft / 3600).toString().padStart(2, '0');
                 const m = Math.floor((timeLeft % 3600) / 60).toString().padStart(2, '0');
                 const s = (timeLeft % 60).toString().padStart(2, '0');
                 // Format: 149:55 as shown in image (mins:secs if less than hour? Image shows 149:55 which is minutes)
                 const totalMins = Math.floor(timeLeft / 60);
                 document.getElementById('timer').innerText = `${totalMins}:${s}`;
-            }, 1000);
+            };
+            tick(); if (!submitted) { timerId = setInterval(tick, 1000); saveAttempt(); }
         }
 
-        function submitTest() {
-            if(!confirm("Are you sure you want to submit the test?")) return;
+        function submitTest(automatic = false) {
+            if (submitted) return;
+            if(!automatic) { document.getElementById('submitDialog').showModal(); return; }
+            submitted = true;
+            clearInterval(timerId);
+            try { sessionStorage.removeItem(attemptKey); } catch (_) {}
 
             let score = 0;
             let correct = 0, wrong = 0, skipped = 0;
@@ -485,7 +524,9 @@
                 const ans = qAnswers[i];
                 if(ans === null) {
                     skipped++;
-                } else if(ans === q.correct_answer) {
+                } else if((typeof q.correct_answer === 'string' && /^[A-D]$/i.test(q.correct_answer.trim())
+                    ? ans === q.correct_answer.trim().toUpperCase().charCodeAt(0) - 65
+                    : q.options[ans] === q.correct_answer)) {
                     correct++;
                     score += 4;
                 } else {

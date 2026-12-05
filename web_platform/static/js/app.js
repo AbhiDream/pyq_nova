@@ -670,14 +670,14 @@ const Practice = {
         const borderB = !isLast ? 'border-bottom: 1px solid rgba(71,85,105,0.5);' : '';
 
         rowsHtml += `
-            <div style="display: grid; grid-template-columns: 1fr 1fr; ${borderB} ${rowBg}">
-                <div style="display: flex; align-items: start; gap: 12px; padding: 14px 20px; border-right: 1px solid rgba(71,85,105,0.5);">
+            <div class="match-row" style="display: grid; grid-template-columns: 1fr 1fr; ${borderB} ${rowBg}">
+                <div class="match-cell" style="display: flex; align-items: start; gap: 12px; padding: 14px 20px; border-right: 1px solid rgba(71,85,105,0.5);">
                     ${row.left_key ? `<span style="flex-shrink:0; width:28px; height:28px; border-radius:50%; background:rgba(20,184,166,0.15); border:1px solid rgba(20,184,166,0.3); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:var(--teal)">${row.left_key}</span>` : ''}
-                    <span style="font-size:14px; color:#F1F5F9; line-height:1.6; padding-top:4px;">${unescapeLatex(row.left_val)}</span>
+                    <span class="match-value" style="font-size:14px; color:#F1F5F9; line-height:1.6; padding-top:4px;">${unescapeLatex(row.left_val || '')}</span>
                 </div>
-                <div style="display: flex; align-items: start; gap: 12px; padding: 14px 20px;">
+                <div class="match-cell" style="display: flex; align-items: start; gap: 12px; padding: 14px 20px;">
                     ${row.right_key ? `<span style="flex-shrink:0; width:28px; height:28px; border-radius:50%; background:rgba(168,85,247,0.15); border:1px solid rgba(168,85,247,0.3); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:#c084fc">${row.right_key}</span>` : ''}
-                    <span style="font-size:14px; color:#F1F5F9; line-height:1.6; padding-top:4px;">${unescapeLatex(row.right_val)}</span>
+                    <span class="match-value" style="font-size:14px; color:#F1F5F9; line-height:1.6; padding-top:4px;">${unescapeLatex(row.right_val || '')}</span>
                 </div>
             </div>`;
       });
@@ -689,15 +689,16 @@ const Practice = {
                 <span style="font-size:12px; font-weight:600; letter-spacing:0.1em; color:#fbbf24; text-transform:uppercase;">Match The Column</span>
             </div>
 
-            <div style="border-radius:12px; overflow:hidden; border:1px solid rgba(71,85,105,0.4); box-shadow:0 10px 15px -3px rgba(0,0,0,0.1); margin-bottom: 12px;">
+            ${p.heading ? `<p class="match-heading">${unescapeLatex(p.heading)}</p>` : ''}
+            <div class="match-table" style="border-radius:12px; overflow:hidden; border:1px solid rgba(71,85,105,0.4); box-shadow:0 10px 15px -3px rgba(0,0,0,0.1); margin-bottom: 12px;">
                 <div style="display: grid; grid-template-columns: 1fr 1fr;">
                     <div style="background: rgba(13,148,136,0.15); padding: 12px 20px; border-bottom: 1px solid rgba(71,85,105,0.4); border-right: 1px solid rgba(71,85,105,0.4);">
                         <p style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:var(--teal); text-transform:uppercase;">List — I</p>
-                        <p style="font-size:12px; color:#94a3b8; margin-top:4px">${p.col1_header}</p>
+                        <p style="font-size:12px; color:#94a3b8; margin-top:4px">${p.col1_header || ''}</p>
                     </div>
                     <div style="background: rgba(168,85,247,0.15); padding: 12px 20px; border-bottom: 1px solid rgba(71,85,105,0.4);">
                         <p style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#c084fc; text-transform:uppercase;">List — II</p>
-                        <p style="font-size:12px; color:#94a3b8; margin-top:4px">${p.col2_header}</p>
+                        <p style="font-size:12px; color:#94a3b8; margin-top:4px">${p.col2_header || ''}</p>
                     </div>
                 </div>
                 ${rowsHtml}
@@ -1208,10 +1209,11 @@ const Practice = {
     const pct = total > 0 ? Math.round(correct / total * 100) : 0;
 
     const ov = document.createElement('div');
+    ov.className = 'test-results-overlay';
     ov.style.cssText = 'position:fixed;inset:0;background:rgba(2,11,35,0.95);backdrop-filter:blur(12px);z-index:9999;display:flex;align-items:center;justify-content:center;font-family:Plus Jakarta Sans,sans-serif';
     ov.innerHTML = `
       <div style="background:#0d1628;border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:40px 36px;max-width:440px;width:90%;text-align:center;box-shadow:0 40px 80px rgba(0,0,0,0.6)">
-        <div style="font-size:52px;margin-bottom:12px">🏁</div>
+        <div class="test-results-eyebrow">TEST SUMMARY</div>
         <h2 style="color:#dae2fd;font-size:24px;font-weight:800;margin:0 0 6px">Test Complete!</h2>
         <p style="color:#8b909f;font-size:14px;margin:0 0 28px">Here's how you performed</p>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px">
@@ -1330,7 +1332,7 @@ const Practice = {
   _updateTestTimerEl(text, urgent = false) {
     const el = document.getElementById('tm-timer');
     if (!el) return;
-    el.textContent = '🕐 ' + text;
+    el.textContent = text;
     el.className = 'tm-hdr-timer' + (urgent ? ' urgent' : '');
   },
 
@@ -1384,14 +1386,14 @@ const Practice = {
         const rowBg  = (i % 2 !== 0) ? 'background:rgba(30,41,59,0.5)' : 'background:rgba(30,41,59,0.25)';
         const borderB = !isLast ? 'border-bottom:1px solid rgba(71,85,105,0.5);' : '';
         rowsHtml += `
-          <div style="display:grid;grid-template-columns:1fr 1fr;${borderB}${rowBg}">
-            <div style="display:flex;align-items:start;gap:12px;padding:14px 20px;border-right:1px solid rgba(71,85,105,0.5)">
+          <div class="match-row" style="display:grid;grid-template-columns:1fr 1fr;${borderB}${rowBg}">
+            <div class="match-cell" style="display:flex;align-items:start;gap:12px;padding:14px 20px;border-right:1px solid rgba(71,85,105,0.5)">
               ${row.left_key ? `<span style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:rgba(20,184,166,0.15);border:1px solid rgba(20,184,166,0.3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#14b8a6">${row.left_key}</span>` : ''}
-              <span style="font-size:14px;color:#F1F5F9;line-height:1.6;padding-top:4px">${unescapeLatex(row.left_val)}</span>
+              <span class="match-value" style="font-size:14px;color:#F1F5F9;line-height:1.6;padding-top:4px">${unescapeLatex(row.left_val || '')}</span>
             </div>
-            <div style="display:flex;align-items:start;gap:12px;padding:14px 20px">
+            <div class="match-cell" style="display:flex;align-items:start;gap:12px;padding:14px 20px">
               ${row.right_key ? `<span style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#c084fc">${row.right_key}</span>` : ''}
-              <span style="font-size:14px;color:#F1F5F9;line-height:1.6;padding-top:4px">${unescapeLatex(row.right_val)}</span>
+              <span class="match-value" style="font-size:14px;color:#F1F5F9;line-height:1.6;padding-top:4px">${unescapeLatex(row.right_val || '')}</span>
             </div>
           </div>`;
       });
@@ -1401,7 +1403,8 @@ const Practice = {
             <svg style="width:14px;height:14px;color:#fbbf24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
             <span style="font-size:12px;font-weight:600;letter-spacing:0.1em;color:#fbbf24;text-transform:uppercase">Match The Column</span>
           </div>
-          <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(71,85,105,0.4);margin-bottom:12px">
+          ${p.heading ? `<p class="match-heading">${unescapeLatex(p.heading)}</p>` : ''}
+          <div class="match-table" style="border-radius:12px;overflow:hidden;border:1px solid rgba(71,85,105,0.4);margin-bottom:12px">
             <div style="display:grid;grid-template-columns:1fr 1fr">
               <div style="background:rgba(13,148,136,0.15);padding:12px 20px;border-bottom:1px solid rgba(71,85,105,0.4);border-right:1px solid rgba(71,85,105,0.4)">
                 <p style="font-size:12px;font-weight:700;letter-spacing:0.1em;color:#14b8a6;text-transform:uppercase">List — I</p>
@@ -1450,7 +1453,7 @@ const Practice = {
     main.innerHTML = `
       <div class="tm-q-meta">
         <div class="tm-q-num">Question ${idx + 1} of ${this.testAllQuestions.length}</div>
-        <div class="tm-q-type">⊙ Single Choice</div>
+        <div class="tm-q-type">Single choice</div>
         <div class="tm-mark-pos">+4 Marks</div>
         <div class="tm-mark-neg">-1 Mark</div>
       </div>
@@ -1698,16 +1701,23 @@ const NotebookPanel = {
   selectedTags: new Set(),
   allTags: ['Easy', 'Tricky', 'Do Again', 'Hard'],
   notebooks: [],
+  closeTimer: null,
 
   async open(questionId) {
     if (!questionId) { toast('Question load ho raha hai...', 'warn'); return; }
+    clearTimeout(this.closeTimer);
     this.currentQuestionId = questionId;
     this.selectedNotebooks = new Set();
     this.selectedTags = new Set();
+    document.getElementById('nb-drawer-message').textContent = '';
+    document.getElementById('nb-create-wrap').style.display = 'none';
+    document.getElementById('nb-new-name').value = '';
 
-    // Check if already saved
+    // Do not overwrite saved notebook selections if their state could not be loaded.
+    let stateLoaded = false;
     try {
       const res = await fetch(`/api/notebooks/question/${questionId}`);
+      if (!res.ok) throw new Error('Could not load saved state');
       const data = await res.json();
       if (data.saved) {
         data.entries.forEach(e => {
@@ -1718,60 +1728,69 @@ const NotebookPanel = {
       } else {
         document.getElementById('nb-note').value = '';
       }
-    } catch(e) {}
+      stateLoaded = true;
+    } catch(e) { document.getElementById('nb-note').value = ''; }
 
     // Q info update karo
     const q = Practice.questions[Practice.currentIndex];
     document.getElementById('nb-q-info').textContent = 
       q ? `Q${Practice.currentIndex + 1} · NEET ${q.year || ''}` : questionId;
 
-    await this.loadNotebooks();
+    const notebooksLoaded = await this.loadNotebooks();
+    document.getElementById('nb-save-button').disabled = !stateLoaded || !notebooksLoaded;
+    if (!stateLoaded || !notebooksLoaded) document.getElementById('nb-drawer-message').textContent = 'Could not load saved notebooks. Please close and try again.';
     this.renderTags();
 
     // Panel show karo
-    document.getElementById('nb-overlay').style.display = 'block';
+    const overlay = document.getElementById('nb-overlay');
     const panel = document.getElementById('nb-panel');
+    // Keep the fixed drawer above the app's separate mobile navigation stack.
+    if (panel.parentElement !== document.body) document.body.append(overlay, panel);
+    overlay.style.display = 'block';
     panel.style.display = 'flex';
+    panel.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('nb-drawer-open');
     requestAnimationFrame(() => { panel.style.transform = 'translateX(0)'; });
-
-    // Bookmark icon filled karo
-    const icon = document.getElementById('bookmark-icon');
-    if (icon) icon.setAttribute('fill', 'currentColor');
+    panel.querySelector('.nb-drawer-close').focus();
   },
 
   close() {
     const panel = document.getElementById('nb-panel');
     if (panel) {
       panel.style.transform = 'translateX(100%)';
-      setTimeout(() => {
+      panel.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('nb-drawer-open');
+      this.closeTimer = setTimeout(() => {
         panel.style.display = 'none';
         document.getElementById('nb-overlay').style.display = 'none';
       }, 280);
+      document.getElementById('btn-bookmark')?.focus();
     }
   },
 
   async loadNotebooks() {
     try {
       const res = await fetch('/api/notebooks/');
+      if (!res.ok) throw new Error('Could not load notebooks');
       const data = await res.json();
       this.notebooks = data.notebooks || [];
       this.renderNotebooks();
-    } catch(e) { console.error('Notebooks load failed', e); }
+      return true;
+    } catch(e) { this.notebooks = []; this.renderNotebooks(); return false; }
   },
 
   renderNotebooks() {
     const list = document.getElementById('nb-list');
     if (!list) return;
-    list.innerHTML = this.notebooks.map(nb => {
-      const checked = this.selectedNotebooks.has(nb.id);
-      return `<label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07)">
-        <input type="checkbox" value="${nb.id}" ${checked ? 'checked' : ''}
-          onchange="NotebookPanel.toggleNotebook(${nb.id}, this.checked)"
-          style="width:16px;height:16px;accent-color:#1DD4C0;cursor:pointer">
-        <span style="font-size:14px;color:#E8EDF5;font-weight:500">${nb.name}</span>
-        <span style="margin-left:auto;width:10px;height:10px;border-radius:50%;background:${nb.color}"></span>
-      </label>`;
-    }).join('');
+    list.replaceChildren();
+    if (!this.notebooks.length) { const empty = document.createElement('p'); empty.className = 'nb-drawer-empty'; empty.textContent = 'No notebooks yet. Create one below to save this question.'; list.append(empty); return; }
+    this.notebooks.forEach(nb => {
+      const label = document.createElement('label'); label.className = 'nb-drawer-notebook';
+      const input = document.createElement('input'); input.type = 'checkbox'; input.checked = this.selectedNotebooks.has(nb.id); input.addEventListener('change', () => this.toggleNotebook(nb.id, input.checked));
+      const name = document.createElement('span'); name.className = 'nb-drawer-notebook-name'; name.textContent = nb.name;
+      const dot = document.createElement('span'); dot.className = 'nb-drawer-dot'; dot.style.backgroundColor = /^#[0-9a-f]{6}$/i.test(nb.color) ? nb.color : '#21866b'; dot.setAttribute('aria-hidden', 'true');
+      label.append(input, name, dot); list.append(label);
+    });
   },
 
   toggleNotebook(id, checked) {
@@ -1782,16 +1801,12 @@ const NotebookPanel = {
   renderTags() {
     const row = document.getElementById('nb-tags-row');
     if (!row) return;
-    row.innerHTML = this.allTags.map(tag => {
-      const active = this.selectedTags.has(tag);
-      return `<button onclick="NotebookPanel.toggleTag('${tag}')" id="tag-btn-${tag}" style="
-        padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;
-        border:1.5px solid ${active ? '#1DD4C0' : 'rgba(255,255,255,0.15)'};
-        background:${active ? 'rgba(29,212,192,0.15)' : 'rgba(255,255,255,0.04)'};
-        color:${active ? '#1DD4C0' : '#A0AABA'};
-        transition:all 0.15s;font-family:'Plus Jakarta Sans',sans-serif
-      ">${tag}</button>`;
-    }).join('');
+    row.replaceChildren();
+    [...new Set([...this.allTags, ...this.selectedTags])].forEach(tag => {
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'nb-drawer-tag';
+      const active = this.selectedTags.has(tag); button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); button.textContent = tag;
+      button.addEventListener('click', () => this.toggleTag(tag)); row.append(button);
+    });
   },
 
   toggleTag(tag) {
@@ -1808,30 +1823,34 @@ const NotebookPanel = {
   async createNotebook() {
     const nameEl = document.getElementById('nb-new-name');
     const name = nameEl.value.trim();
-    if (!name) { toast('Notebook ka naam do!', 'warn'); return; }
+    if (!name) { document.getElementById('nb-drawer-message').textContent = 'Please enter a notebook name.'; nameEl.focus(); return; }
+    const button = document.querySelector('#nb-create-wrap button'); button.disabled = true;
     try {
       const res = await fetch('/api/notebooks/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, color: '#1DD4C0' })
+        body: JSON.stringify({ name, color: '#21866b' })
       });
+      if (!res.ok) throw new Error('Could not create notebook');
       const nb = await res.json();
       this.notebooks.push(nb);
       this.selectedNotebooks.add(nb.id);
       this.renderNotebooks();
       nameEl.value = '';
       document.getElementById('nb-create-wrap').style.display = 'none';
-      toast(`"${name}" notebook bana diya! ✅`, 'success');
-    } catch(e) { toast('Error creating notebook', 'error'); }
+      document.getElementById('nb-drawer-message').textContent = 'Notebook created and selected.';
+    } catch(e) { document.getElementById('nb-drawer-message').textContent = 'Could not create notebook. Please try again.'; }
+    finally { button.disabled = false; }
   },
 
   async save() {
     if (this.selectedNotebooks.size === 0) {
-      toast('Koi notebook select karo!', 'warn'); return;
+      document.getElementById('nb-drawer-message').textContent = 'Choose at least one notebook.'; return;
     }
     const note = document.getElementById('nb-note').value.trim();
+    const button = document.getElementById('nb-save-button'); button.disabled = true;
     try {
-      await fetch('/api/notebooks/save-question', {
+      const response = await fetch('/api/notebooks/save-question', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1841,14 +1860,28 @@ const NotebookPanel = {
           tags: [...this.selectedTags]
         })
       });
+      if (!response.ok) throw new Error('Could not save question');
       toast('Saved to Notebook! 🔖', 'success');
       this.close();
       // Bookmark icon filled rakhna
       const icon = document.getElementById('bookmark-icon');
       if (icon) icon.setAttribute('fill', 'currentColor');
-    } catch(e) { toast('Save failed!', 'error'); }
+    } catch(e) { document.getElementById('nb-drawer-message').textContent = 'Could not save. Please try again.'; }
+    finally { button.disabled = false; }
   }
 };
+
+document.addEventListener('keydown', event => {
+  const panel = document.getElementById('nb-panel');
+  if (!panel || panel.getAttribute('aria-hidden') !== 'false') return;
+  if (event.key === 'Escape') { event.preventDefault(); NotebookPanel.close(); return; }
+  if (event.key !== 'Tab') return;
+  const controls = [...panel.querySelectorAll('button:not([disabled]),input:not([disabled]),textarea:not([disabled]),a[href]')].filter(el => el.getClientRects().length);
+  if (!controls.length) return;
+  const first = controls[0], last = controls[controls.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
 
 document.addEventListener('DOMContentLoaded', () => {
   // Background Sync to PostgreSQL for first-time login
